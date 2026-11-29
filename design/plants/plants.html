@@ -81,7 +81,7 @@ code { font: 13px var(--f-code); }
 
   <h2>What prints</h2>
   <p class="note">A printer with a 0.4&nbsp;mm nozzle at its finest lays layers 0.08&nbsp;mm tall (Bambu Studio&rsquo;s 0.08&nbsp;mm Extra Fine and High Quality profiles), so a step is a whole layer of 0.08&nbsp;mm. Across, it is far finer than a line: an outline is placed to about 0.012&nbsp;mm, so its shape (a point, a scallop, a serration, a curve) prints. Its walls are laid by Arachne as beads of varying width. A feature narrower than 0.1&nbsp;mm (the Minimum feature size) is skipped. One 0.1 to 0.34&nbsp;mm wide is laid as one bead about 0.34&nbsp;mm wide (the Minimum wall width), so a point keeps its outline but stands at least a bead across. A gap narrower than about 0.3&nbsp;mm closes up. A twist, a fold or a groove finer than these does not exist in the print. A narrow ridge is laid as beads running along it, so the way a ridge runs is the print&rsquo;s grain.</p>
-  <p class="note"><b>Sliced</b> shows this. It takes the print file&rsquo;s closed shells (the same ones Save STL writes), finds for every 0.035&nbsp;mm pixel where each shell is entered and left, and cuts their union at the middle of each layer. In each layer it closes the gaps narrower than 0.3&nbsp;mm, takes away what is narrower than the Minimum feature size (everything a disc of half of it cannot reach while staying inside), and widens what is left narrower than the Minimum wall width to that width about its own middle. What is left is drawn at 0.1&nbsp;mm as stepped layers, each a shade lighter or darker than the next. Plants overhang nothing by rule, so a layer is laid whatever is under it. <b>Layer height</b> (0.08&nbsp;mm by default), <b>Minimum feature size</b> and <b>Minimum wall width</b> (under Print) set the printer. It takes about 7&nbsp;s on a meadow at 0.08&nbsp;mm layers (on a 0.025&nbsp;mm grid it took 12&nbsp;s) and runs only while Sliced is on.</p>
+  <p class="note"><b>Sliced</b> shows this. It takes the print file&rsquo;s closed shells (the same ones Save STL writes), finds for every 0.035&nbsp;mm pixel where each shell is entered and left, and cuts their union at the middle of each layer. In each layer it closes the gaps narrower than 0.3&nbsp;mm, takes away what is narrower than the Minimum feature size (everything a disc of half of it cannot reach while staying inside), and widens what is left narrower than the Minimum wall width to that width about its own middle. What is left is drawn at 0.1&nbsp;mm as stepped layers, each a shade lighter or darker than the next, in the paint its part has at that height. Plants overhang nothing by rule, so a layer is laid whatever is under it. <b>Layer height</b> (0.08&nbsp;mm by default), <b>Minimum feature size</b> and <b>Minimum wall width</b> (under Print) set the printer. Each layer&rsquo;s closing, opening and widening reads distances only as far as its discs reach, so it takes about 3.5&nbsp;s on a meadow at 0.08&nbsp;mm layers, and runs only while Sliced is on.</p>
   <p class="note">The line under the picture then gives the print measures. <i>Lost</i>: the share of the grass where the printed top differs from the model&rsquo;s by more than 0.1&nbsp;mm (both taken to whole layers, so the ground&rsquo;s own terraces do not count). <i>Detail</i>: the spread of the printed top about a 3&nbsp;mm blur of it, and the share of the grass within 1&nbsp;mm of a riser two layers or more tall that is not a ground terrace. Then how many regions were too narrow to lay, how many were widened to one bead and how many gaps fused, and how many layers a standing column is laid as one line alone, which is weak.</p>
 
   <h2>The meadow</h2>
@@ -100,9 +100,9 @@ code { font: 13px var(--f-code); }
   <h2>The plants</h2>
   <p class="note">Each plant can be seen alone in One cluster. They grow in the meadow and in the rock-and-water edge.</p>
   <ul class="note">
-    <li><b>Tuft</b>: a tussock of lying leaves combed with the meadow&rsquo;s flow over a low hump, with a fan of six to twelve fine shoots (0.38 to 0.5&nbsp;mm, of many heights, each narrowing to a point) rising from its heart. In the meadow only two or three, and they arch over with the comb, so they read as its leaves and not as horns.</li>
+    <li><b>Tuft</b>: a tussock of lying leaves combed with the meadow&rsquo;s flow over a low hump, with five to seven fine shoots (0.38 to 0.5&nbsp;mm, of many heights, each narrowing to a point) rooted on a ring round its heart and splayed out all round, so they part within a millimetre. In the meadow only two or three, and they arch over with the comb, so they read as its leaves and not as horns.</li>
     <li><b>Rosette</b>: a dandelion-like ring of broad lobed leaves on the ground (six alone, 7 to 10 in the meadow), with a few young leaves standing in its heart. Each notch between lobes is a line deep and two lines wide half way down, so it prints; a leaf too short for that has fewer lobes.</li>
-    <li><b>Flower</b>: a thin curving stem with leaves at its foot and one of three heads. A <b>daisy</b> is a button 2 to 2.5&nbsp;mm across with 10 to 14 narrow round-ended petals, each notch about 0.45&nbsp;mm deep (the gaps are under a bead and close, so it prints as a deeply scalloped disc), the petal layer 0.3&nbsp;mm thick so it is laid as a layer of its own. A <b>buttercup</b> is a half-closed gold cup held by five sepals. A <b>spike</b> is small florets set in a spiral up a 2&nbsp;mm spike. A head sits on its stem where the stem is still full width, and its neck starts at the stem&rsquo;s own width. A side shoot is rooted inside the stem and leaves it nearly along it, bending out over its first 0.8&nbsp;mm; a bud starts at its shoot&rsquo;s width and swells a little. The small stem leaf peels off the stem the same way, one line wide at its base.</li>
+    <li><b>Flower</b>: a thin curving stem with its leaves splayed from a narrow crown and one of three heads. Parts that should stand apart are at least 0.4&nbsp;mm apart where they part, since a slicer closes a gap under 0.3&nbsp;mm; they join only at their base. A <b>daisy</b> is a flat star of 10 to 12 rays (10 in the meadow), each 0.36&nbsp;mm wide with a round end, round a yellow eye, on a cone that widens at 53&deg;. The head is 3.2 to 3.8&nbsp;mm across, as wide as it must be for the rays&rsquo; tips to part. It has a flat rosette of 4 to 6 narrow leaves on the ground, and a side shoot carries a closed bud. A <b>buttercup</b> is an open cup of five rounded, pointed petals leaning out 40 to 50&deg;, round a dome of stamens; it has one or two side shoots, each with a smaller cup, so a plant has two or three blooms. A <b>spike</b> is 8 to 14 pointed florets in a spiral up a 2.6 to 3.4&nbsp;mm spike, shorter toward its top; florets in the same layer are at least 85&deg; apart. A side shoot leaves the stem at 18&deg; and bends out to 37 to 45&deg; within 0.6&nbsp;mm. A shoot&rsquo;s head ends 0.4&nbsp;mm under the main head.</li>
     <li><b>Rushes</b>: a bed of two or three stands along the bank, with a small sedge between them. Each stand is a fountain of slender blades out of a low crown of mud and old sheaths (1.2 to 2.4&nbsp;mm tall, fluted, made of two or three clumps fused at the foot). Twenty to thirty blades leave the crown at many heights, flat leaves and round stems, each 0.4 to 0.7&nbsp;mm at its foot and narrowing all the way to a sharp point. They lean out 4 to 24&deg; at the foot and arch outward; one in five bends over to 50&deg;. Each is drawn 2.5 to 7.5&nbsp;mm long past the crown and shortened only as far as the standing rule needs, so the points stand 3 to 9&nbsp;mm high. One stem in a big stand may carry a cattail&rsquo;s head, with a spike over it; a stout stem with no head is not drawn. Strap leaves lie out from the foot onto the mud, most toward the water, and one to three more bow out and down to the mud from low on the crown.</li>
     <li><b>Sedge</b>: a low tussock, the same build at a smaller size. Its body is a mound 2.6 to 3.4&nbsp;mm across, its grooves swept round as combed leaves are, leaning the way it has flopped. Many leaves leave it all over as free points 1.4 to 2.6&nbsp;mm long, arching out to 50&deg; at their tips, so its top is points and not a fluted dome, and long leaves lie out from it, mostly to one side.</li>
     <li><b>Fern</b>: five fronds lying on the ground. Each is a rachis a line and a little wide with 4 to 6 pinnae a side, by turns left and right: each pinna a pointed lying leaf a line and a little wide, leaving the rachis 55&deg; forward, with a line&rsquo;s gap to the next on its side.</li>
@@ -282,18 +282,17 @@ function body3(o, out, what) {
 const leaves3 = (bd, at, psi, lean, far = 10) => { const w = way3(at, psi, far, s => lean(s * far)); for (let u = 0; u < far; u += 0.05) if (!bd.inside(w(u).p)) return u; return far; };
 /* a head lofted through rings round an upright axis: each ring { s, z, star, col } is the outline rad(θ) (1 at its widest) scaled by s·R and blended from a circle by star, at height z;
    rings scaled about one axis keep every face's downward lean no more than the steepest the outline's widest point climbs between two rings, so a cone kept under 55 degrees there hangs nowhere */
-function loft3(c, z0, R, rad, rings, out, what) { const n = 96, th = []; for (let k = 0; k < n; k++) th.push(TAU * k / n);
+/* n: how many points round each ring (a fine outline, as a daisy's rays, needs more) */
+function loft3(c, z0, R, rad, rings, out, what, n = 96) { const th = []; for (let k = 0; k < n; k++) th.push(TAU * k / n);
   /* rmin (mm) keeps a ring round its middle: the top of a head narrows in to a disc without folding over its own notches */
   const rr = th.map(rad), rs = rings.map(g => th.map((t, k) => { const r = Math.max(g.rmin || 0, g.s * R * (1 + g.star * (rr[k] - 1))); return [c[0] + Math.max(0.005, r) * Math.cos(t), c[1] + Math.max(0.005, r) * Math.sin(t), z0 + g.z]; }));
   const m = ringMesh(rs); out.add(m.pos, m.tris, m.pos.map((q, i) => { const g = rings[Math.min(rings.length - 1, Math.floor(i / n))]; return typeof g.col === 'function' ? g.col(rr[i % n]) : g.col; }), what); }
-/* a star of petals: p petals, each half as wide as its share of the circle times wid, its inner end at rin of the widest; pt 0 rounds each end, more draws it to a point (its flanks straight lines meeting at the tip, where they cut inside the round end) */
-const petals3 = (p, rin, wid, rot, pt = 0) => t => { const sec = TAU / p, a = ((t - rot) % sec + sec) % sec - sec / 2, f = Math.abs(a) / (wid * sec / 2); return rin + (1 - rin) * Math.max(0, Math.min(Math.sqrt(Math.max(0, 1 - f * f)), 1 - pt * f)); };
-/* how wide a petal of petals3 is one line in from its tip (where every Round 3 tip starts to close), R its widest radius: the thinnest it makes */
-const petalW3 = (p, rin, wid, R) => { const r = R - P3.TIP, f = (r / R - rin) / (1 - rin); return f >= 1 ? 0 : 2 * r * Math.sin(wid * Math.PI / p * Math.sqrt(1 - f * f)); };
-/* the three blooms: how much taller than the Height drawn, the head's widest radius (a range), the steepest its cone widens from upright, how far its top stands over the cone's rim (a spike: how far below the top the stem ends, and its length), the head's colours */
-/* small, as wild flowers in a lawn are: from across the table a head is a speck of colour in the grass, not a sticker on it. Heads 1.7 to 2.2 mm across (a buttercup's least is where its petal is still a line wide one line in from its tip), the spike 2 mm long,
-   and the colours a painter's, a little off the pure white, yellow and violet, so they sit in the grass's light and do not shout */
-const FLOWER3 = { daisy: { tall: 0.62, R: [1.0, 1.25], cone: 53, top: 0.53, colours: [[0.90, 0.88, 0.80], [0.88, 0.66, 0.70], [0.90, 0.88, 0.80]] }, cup: { tall: 0.85, R: [0.88, 1.1], cone: 45, top: 0.12, tilt: 0, colours: [[0.72, 0.60, 0.22], [0.74, 0.64, 0.30]] }, spike: { tall: 1.15, head: 1.6, spike: 2.0, colours: [[0.52, 0.42, 0.70], [0.44, 0.46, 0.72], [0.70, 0.48, 0.64]] } };
+/* a daisy's rays: p straps of half width hw (mm) round a head of widest radius R, each with a round end; between them the disc's edge at rin (a share of R). The outline's radius at angle t, as a share of R */
+const rays3 = (p, hw, R, rin, rot) => t => { const sec = TAU / p, a = Math.abs((((t - rot) % sec) + sec) % sec - sec / 2), s = Math.sin(a), c0 = R - hw, end = c0 * s <= hw ? c0 * Math.cos(a) + Math.sqrt(hw * hw - (c0 * s) ** 2) : 0;
+  return Math.max(rin, Math.min(s > 1e-9 ? hw / s : Infinity, end) / R); };
+/* the three blooms: how much taller than the Height drawn; a daisy's cone (the steepest it widens from upright) and how far its top stands over the cone's rim; a buttercup's petal length and a spike's length (ranges, mm); the head's colours.
+   The colours a painter's, a little off the pure white, yellow and violet, so they sit in the grass's light and do not shout */
+const FLOWER3 = { daisy: { tall: 0.9, cone: 53, top: 0.5, colours: [[0.90, 0.88, 0.80], [0.88, 0.66, 0.70], [0.90, 0.88, 0.80]] }, cup: { tall: 0.85, petal: [0.95, 1.15], colours: [[0.72, 0.60, 0.22], [0.74, 0.64, 0.30]] }, spike: { tall: 1.15, spike: [2.6, 3.4], colours: [[0.52, 0.42, 0.70], [0.44, 0.46, 0.72], [0.70, 0.48, 0.64]] } };
 /* a strap leaf's outline: even for the share even of its length, then narrowing straight to one line where its point starts, so it ends in a point, not a blunt end */
 const strap3 = (W, L, even = 0.5) => u => { const s = u / L, e = 1 - P3.LEAF_TIP / L; return s < even ? W / 2 : W / 2 + (P3.BEAD / 2 - W / 2) * clamp((s - even) / Math.max(1e-6, e - even), 0, 1); };
 /* one Round 3 plant at c: P holds the cluster stages' amounts (count, fan, fountain, jitter) and its look; each part draws from a stream keyed by the plant and the part */
@@ -347,10 +346,11 @@ function cluster3(P, kind, c, ground, key, out) {
        and a short blade one line thick reads as a horn or an agave's wedge; upright, it can be long and slim */
     /* in the meadow only 2 or 3 (from the tuft's own stream): a shoot is a line thick however it is drawn, and close up four or more bright ones stood out of the lawn as horns.
        There they also arch over with the comb (18 to 28 degrees at the root, out to the most a part may lean, pulled three times harder toward the heading) and are painted a little darker than alone (a shoot's fold catches the lamp, and painted as the lying leaves are they shone as yellow sabres), so the standing rule keeps them short and they read as the tussock's leaves bending over, not dark horns standing up */
-    const ns = P.combFlow ? 2 + Math.floor(2 * stream(P.seed, 'tuft3-shoots', key)()) : Math.round(clamp(0.25 * n, 6, 12));
-    /* each leans out the way it stands from the heart, pulled toward the heading by a little more than that, so the sheaf leans with the comb: turned all about the heading, the sheaf lay in one plane and read from low as a dark flag */
-    for (let i = 0; i < ns; i++) { const v = stream(P.seed, 'tuft3-stand', key, i), jit = clamp(v.normal(0, 0.25), -0.6, 0.6), r = 0.4 * Math.sqrt(v()), a0 = TAU * (i + 0.5 * v()) / ns, pull = P.combFlow ? 3 : 1.1, psi = Math.atan2(Math.sin(a0) + pull * Math.sin(hd), Math.cos(a0) + pull * Math.cos(hd)) + jit, q = [c[0] + r * Math.cos(a0), c[1] + r * Math.sin(a0)], at = [q[0], q[1], low(q, 0.5) - P3.SINK],
-        l0 = (P.combFlow ? 18 : 5) + 10 * v(), lf = s => l0 + ((P.combFlow ? P3.MAXLEAN : 30) - l0) * s01(s / 0.9), W = v.uni(0.38, 0.5), LL0 = fit3(v.range(P.len3) * tall * v.uni(0.45, 1.0) + z - at[2], lf, Math.max(2 * mr, 0.8 * W)), LL = Math.min(LL0, onTile(at, psi, 0.77 * LL0) / 0.77); /* a standing leaf leans at most 50 degrees, so it reaches out at most 0.77 of its length: cut to stay over the tile; and no further than REACH from its foot */
+    const ns = P.combFlow ? 2 + Math.floor(2 * stream(P.seed, 'tuft3-shoots', key)()) : 5 + Math.floor(3 * stream(P.seed, 'tuft3-shoots', key)());
+    /* each is rooted on a ring 0.3 to 0.45 mm out from the heart, the way it leans, and leans out that way, pulled a little toward the heading (in the meadow, toward the comb), so the shoots splay from a narrow crown and stand apart within a millimetre of it:
+       pulled hard toward the heading, they stood side by side and sliced into one block */
+    for (let i = 0; i < ns; i++) { const v = stream(P.seed, 'tuft3-stand', key, i), jit = clamp(v.normal(0, 0.12), -0.3, 0.3), r = 0.3 + 0.15 * v(), a0 = TAU * (i + 0.5 * v()) / ns, pull = P.combFlow ? 1.5 : 0.35, psi = Math.atan2(Math.sin(a0) + pull * Math.sin(hd), Math.cos(a0) + pull * Math.cos(hd)) + jit, q = [c[0] + r * Math.cos(psi), c[1] + r * Math.sin(psi)], at = [q[0], q[1], low(q, 0.5) - P3.SINK],
+        l0 = (P.combFlow ? 18 : 30) + 10 * v(), lf = s => l0 + (P3.MAXLEAN - l0) * s01(s / 0.9), W = v.uni(0.38, 0.5), LL0 = fit3(v.range(P.len3) * tall * v.uni(0.45, 1.0) + z - at[2], lf, Math.max(2 * mr, 0.8 * W)), LL = Math.min(LL0, onTile(at, psi, 0.77 * LL0) / 0.77); /* a standing leaf leans at most 50 degrees, so it reaches out at most 0.77 of its length: cut to stay over the tile; and no further than REACH from its foot */
       if (LL < 1.2) continue;
       strand3(way3(at, psi, LL, lf), LL, psi, u => { const s = u / LL, e = 1 - P3.LEAF_TIP / LL; return W / 2 + (mr - W / 2) * clamp((s - 0.12) / Math.max(1e-6, e - 0.12), 0, 1) ** 0.8; }, () => mr, s => tuftPaint(0.1 + 0.65 * s, P.combFlow ? 0.7 : 0.8), out, 'tuft leaf', point3(LL), 0.3); } }
   if (kind === 'rosette3') {
@@ -376,91 +376,76 @@ function cluster3(P, kind, c, ground, key, out) {
     for (let i = 0; i < ni; i++) { const v = stream(P.seed, 'rosette3-heart', key, i), psi = head + TAU * (i + 0.5) / ni + jit * v.normal(0, 0.2), L = 0.5 * v.range(P.len3), Wi = 0.55 * P.wid3, r = 0.25, q = [c[0] + r * Math.cos(psi), c[1] + r * Math.sin(psi)], at = [q[0], q[1], low(q, 0.4) - P3.SINK], LL = L + z - at[2], l0 = 25 + 8 * jit * v();
       strand3(way3(at, psi, LL, s => l0 + (45 - l0) * s), LL, psi, u => { const s = u / LL; return Math.max(mr, Wi / 2 * (s < 0.4 ? 0.55 + 0.45 * Math.sin(Math.PI / 2 * s / 0.4) : 1 - 0.6 * ((s - 0.4) / 0.6) ** 1.2)); }, () => mr, s => leafPaint(0.15 + 0.85 * s, 0.4), out, 'rosette leaf', point3(LL)); } }
   if (kind === 'flower3') {
-    /* a meadow flower, one of three blooms that differ in size, height and head: a daisy (a flat star of pointed petals round a dome), a buttercup (five broad petals in a steep cup), a spike (florets stacked up a tapering cone).
-       All stand on a round stem that tapers from 0.8 to 0.55 mm; a part that stands leans at most 50 degrees, and the spike's florets swell from the stem no steeper than 47, so nothing hangs. Four narrow leaves stand out from its foot and a small one from its stem. */
+    /* a meadow flower, one of three blooms: a daisy (a flat star of narrow rays round a yellow eye), a buttercup (five rounded petals in an open cup), a spike (pointed florets set in a spiral up a tapering spike).
+       Each is drawn so that it prints as a plant: parts that should stand apart are at least GAP apart where they part, since a slicer fuses a gap under 0.3 mm; they fuse only at their base. All stand on a round stem just over a line thick; a part that stands leans at most 50 degrees, so nothing hangs */
+    const GAP = 0.4;
     const bloom = P.bloom === 'mixed' ? (k => k < 0.45 ? 'daisy' : k < 0.8 ? 'cup' : 'spike')(stream(P.seed, 'bloom3', key)()) : P.bloom || 'daisy';
     /* the head's own sizes from its own stream, so heads vary without moving the stem's draws */
-    /* a head drawn smaller (headScale, in the meadow) is never so small that its petals' least count is under a line wide one line in from their tips */
-    const hs = stream(P.seed, 'head3', key), B = FLOWER3[bloom], hsc = P.headScale || 1, HR = B.R ? (r => { if (bloom === 'cup') while (petalW3(5, 0.5, 0.92, r) < P3.BEAD) r += 0.01; return Math.max(0.8, r); })(hsc * hs.range(B.R)) : 0, CONE = B.cone ? Math.tan(B.cone * D2R) : 1;
-    /* a buttercup's head is tilted at most FLOWER3.cup.tilt degrees (0: level), all of a meadow's the same way give or take 20 (toward the table's near side). Level, as now: tilted 8 to 13 toward the player its five-petal face was the loudest thing in the meadow. Its own stream.
-       What holds it: a face under the head leans at most its own slope plus the tilt, so the bowl's slopes are drawn that much steeper. A daisy stays level: tilted, its cone had to be so much steeper that it read as a tulip */
-    const tl = stream(P.seed, 'tilt3', key), tau = bloom === 'cup' ? tl.uni(0, 1) * FLOWER3.cup.tilt : 0, phi = Math.atan2(-1.25, -0.55) + tl.normal(0, 0.35), z1 = (HR - 0.3) / CONE;
-    const H = Math.max(bloom === 'daisy' ? (P.headScale ? 1.6 : 2) : 0, base.range(P.fl3) * B.tall), lean = Math.abs(6 * jit * base.normal(0, 1)), psi = base.uni(0, TAU), zl = low(c, 0.5), L = H - (bloom === 'spike' ? B.head : z1 + B.top) + z - zl + P3.SINK;
+    const hs = stream(P.seed, 'head3', key), B = FLOWER3[bloom], hsc = P.headScale || 1, CONE = Math.tan(FLOWER3.daisy.cone * D2R);
+    /* a daisy's rays: 10 to 12 (10 in the meadow), a line and a little wide; the head is as wide as it must be for the rays to stand GAP apart over their last FREE mm, so their tips part when sliced */
+    const nRay = P.headScale ? 10 : 10 + Math.floor(3 * hs()), hwRay = Math.max(0.18, mr), sinR = Math.sin(Math.PI / nRay), FREE = 0.4, rSep = (GAP + 2 * hwRay) / (2 * sinR);
+    /* how big the head is: a daisy's widest radius, a buttercup's petal length, a spike's length */
+    const HR = bloom === 'daisy' ? rSep + FREE : bloom === 'cup' ? hsc * hs.range(B.petal) : hsc * hs.range(B.spike);
+    /* how far the head stands over the stem's top */
+    const headH = bloom === 'daisy' ? (HR - 0.3) / CONE + B.top : bloom === 'cup' ? 0.75 * HR : HR;
+    const H = Math.max(bloom === 'daisy' ? (P.headScale ? 1.9 : 2.4) : 0, base.range(P.fl3) * B.tall), lean = Math.abs(6 * jit * base.normal(0, 1)), psi = base.uni(0, TAU), zl = low(c, 0.5), L = Math.max(1.2, H - headH + z - zl + P3.SINK);
     /* the stem curves: it leaves the ground leaning (6 to 20 degrees, from the plant's own stream) and comes up to the drawn lean under its head, so it reads as a growing stalk and not a post */
     const bow = jit * base.uni(6, 20), w = way3([c[0], c[1], zl - P3.SINK], psi, L, s => lean + bow * (1 - s01(s / 0.85)));
-    /* the stem: 0.5 mm at its foot to 0.46 at the head, just over one line, the thinnest a free stem 3 to 5 mm tall holds upright; painted a lighter green than the leaves' roots, so in shade it still reads as a stem */
+    /* the stem: 0.42 mm at its foot to 0.38 at the head, just over one line; painted a lighter green than the leaves' roots, so in shade it still reads as a stem */
     strand3(w, L, psi, u => 0.21 - 0.02 * u / L, u => 0.21 - 0.02 * u / L, grad([0.26, 0.48, 0.14], [0.36, 0.56, 0.18]), out, 'stem');
     const pc = B.colours[Math.floor(base() * B.colours.length)];
-    /* one head at T, its widest radius hr (a spike: its length sl); a head starts as a point inside the stem's top and widens to the stem's width, so its foot is no flat disc looking down (a face inside the stem still counts) */
-    /* where a head sits: on the stem where it is still full width, one point's length under its top (on the stem's narrowing point it sat on a pinch, a step under it); its neck starts at the stem's own width (rTop) and only then widens, so it grows out of the stem with no collar */
+    /* a head starts as a point inside the stem's top and widens from the stem's own width (rTop), so its foot is no flat disc looking down and it grows out of the stem with no collar */
     const rTop = Math.max(0.19, mr);
-    const drawHead = (T, hr, sl, tilt = 0) => { const from = out.p.length / 3, z1 = (hr - 0.3) / CONE, neck = [{ s: 0.01 / hr, z: -0.6, star: 0, col: C3.sepal }, { s: rTop / hr, z: -0.15, star: 0, col: C3.sepal }, { s: Math.max(0.3, rTop + 0.04) / hr, z: 0, star: 0, col: C3.sepal }];
+    /* one head at T (on the stem where it is still full width, one point's length under its top), its size hr */
+    const drawHead = (T, hr) => {
       if (bloom === 'daisy') {
-        /* a daisy as it is in a lawn, a button 1.7 to 2.2 mm across: a true daisy's free rays would have to be a line wide one line in from their tips, which no head under about 3 mm allows, and at 3 mm it read as a sticker.
-           So the head is a low disc on a cone that widens at 53 degrees, its rim cut into 10 to 14 narrow round-ended petals, each notch about 0.45 mm deep (an outline is placed to about 0.012 mm, so the scallops print; the gaps between petals are narrower than a bead and fuse, so the rim prints as a deeply scalloped disc), and each petal white down its middle to the eye and shaded at its notches.
-           The disc stands 0.3 mm over the cone's edge, over one whole layer, so the petals are laid as a layer of their own, and rises only 0.08 more toward a low yellow eye; shallow scallops 0.26 of the radius deep sliced to a plain stepped disc */
-        let p = 14; while (p > 10 && TAU * hr / p < 1.3 * P3.BEAD) p--; const rin = Math.max(0.45, 1 - 1.3 * P3.BEAD / hr), wid = 0.72, rad = petals3(p, rin, wid, head), shade = mix(pc, C3.sepal, 0.35), notch = mix(pc, C3.deep, 0.55), ray = rr => mix(notch, pc, s01((rr - rin - 0.03) / 0.1));
+        /* the daisy: a cone widening at 53 degrees from the stem to the head's rim, its top a flat star of rays 0.3 mm thick (a layer of their own) round a low yellow eye. The rays are straps with round ends;
+           between them the disc's edge is at rin, where neighbouring rays are 0.2 mm apart and fuse, and they part to GAP by FREE from their tips. The cone is cut to the same star, so each ray stands on a rib at the cone's slope and nothing hangs */
+        const z1 = (hr - 0.3) / CONE, rin = Math.max(0.45, (2 * hwRay + 0.2) / (2 * sinR) / hr), rad = rays3(nRay, hwRay, hr, rin, head), shade = mix(pc, C3.sepal, 0.35), notch = mix(pc, C3.deep, 0.55), ray = rr => mix(notch, pc, s01((rr - rin - 0.03) / 0.1));
+        const neck = [{ s: 0.01 / hr, z: -0.6, star: 0, col: C3.sepal }, { s: rTop / hr, z: -0.15, star: 0, col: C3.sepal }, { s: Math.max(0.3, rTop + 0.04) / hr, z: 0, star: 0, col: C3.sepal }];
         loft3(T, T[2], hr, rad, [...neck, { s: 0.6, z: (0.6 * hr - 0.3) / CONE, star: 0.5, col: C3.sepal }, { s: 0.9, z: (0.9 * hr - 0.3) / CONE, star: 1, col: mix(C3.sepal, shade, 0.6) }, { s: 1, z: z1, star: 1, col: shade }, { s: 1, z: z1 + 0.3, star: 1, col: ray },
-          { s: 0.75, z: z1 + 0.35, star: 1, rmin: 0.3 * hr, col: ray }, { s: 0.45, z: z1 + 0.38, star: 1, rmin: 0.28 * hr, col: rr => mix(ray(rr), [0.95, 0.85, 0.45], 0.25) }, { s: 0.3, z: z1 + 0.39, star: 0, col: C3.centre }, { s: 0.24, z: z1 + 0.48, star: 0, col: C3.centre }, { s: 0.005, z: z1 + 0.53, star: 0, col: mix(C3.centre, [0.6, 0.4, 0.1], 0.3) }], out, 'flower');
-        /* a calyx of five short bracts hugging the cone (leaning 50 degrees, about as steep as the cone), so from the side the underside reads as green leaves tucked under the disc and not as a lampshade */
-        for (let k = 0; k < 5; k++) { const a = head + (k + 0.5) * TAU / 5, Lb = Math.max(0.7, 0.7 * (z1 + 0.15) / Math.cos(50 * D2R)), at = [T[0] + 0.3 * Math.cos(a), T[1] + 0.3 * Math.sin(a), T[2] - 0.3];
-          strand3(way3(at, a, Lb, () => 50), Lb, a, strap3(0.48, Lb, 0.2), () => mr, s => mix(C3.sepal, [0.30, 0.46, 0.14], s), out, 'flower leaf', Math.min(P3.LEAF_TIP, 0.5 * Lb)); }
-        /* its thinnest: a petal half way down its notch */
-        out.thinnest(hr * (1 + rin) * Math.sin(0.866 * wid * Math.PI / p), 0.3, 'petal'); }
+          { s: rin - 0.03, z: z1 + 0.33, star: 0, col: pc }, { s: 0.3, z: z1 + 0.36, star: 0, col: C3.centre }, { s: 0.22, z: z1 + 0.45, star: 0, col: C3.centre }, { s: 0.005, z: z1 + 0.5, star: 0, col: mix(C3.centre, [0.6, 0.4, 0.1], 0.3) }], out, 'flower', 360);
+        out.thinnest(2 * hwRay, 0.3, 'petal'); }
       if (bloom === 'cup') {
-        /* a buttercup: five broad petals in a cup whose side rounds up (53 degrees from upright at its foot, 40 then 28 toward the rim: at under 2.2 mm an open bowl showed its whole face and read as a flat yellow sticker; a half-closed cup shows a rim of gold, as a buttercup in a lawn does), yellow outside (green only at its foot), the rim a line thick, the bowl inside falling deep to a dome of stamens, so it reads as a cup of petals, not a funnel on a pole */
-        const rad = petals3(5, 0.5, 0.92, head, 0.7), glow = mix(pc, [1, 1, 0.8], 0.25), shade = mix(pc, C3.sepal, 0.3), wall = Math.max(0.05, 1 - P3.BEAD / hr);
-        const za = (0.6 * hr - 0.3) / Math.tan((53 - tilt) * D2R), zb = za + 0.25 * hr / Math.tan(Math.min(40, 53 - tilt) * D2R), zc = zb + 0.15 * hr / Math.tan(Math.min(28, 53 - tilt) * D2R), zf = Math.min(zb - 0.1, zc - 0.36); /* the bowl's floor: never above where its inner wall comes down to, so the floor never rises inward as a ledge looking down */
-        loft3(T, T[2], hr, rad, [...neck, { s: 0.6, z: za, star: 0.5, col: mix(C3.sepal, shade, 0.4) }, { s: 0.85, z: zb, star: 1, col: shade }, { s: 1, z: zc, star: 1, col: pc }, { s: 1, z: zc + 0.12, star: 1, col: glow },
-          { s: wall, z: zc + 0.12, star: 1, col: glow }, { s: wall * 0.85, z: zc - 0.3, star: 1, col: pc }, { s: 0.36, z: zf, star: 0.5, col: mix(pc, C3.centre, 0.5) }, { s: 0.25, z: zf, star: 0, col: C3.centre }, { s: 0.2, z: zf + 0.2, star: 0, col: C3.centre }, { s: 0.005, z: zf + 0.28, star: 0, col: C3.centre }], out, 'flower');
-        /* five green sepals cupping the bowl between its petals (each leaning 48 degrees once the head is tilted, so none leans past 50 and none stands so upright that its root's end, inside the stem, looks down; reaching nearly to the top of its side), as a buttercup's are, so from the side its underside reads as a calyx holding the petals and not as a smooth yellow funnel */
-        for (let k = 0; k < 5; k++) { const a = head + k * TAU / 5, lb = 48 - tilt * Math.cos(a - phi), Lb = Math.max(0.8, 0.95 * zb / Math.cos(lb * D2R)), at = [T[0] + 0.25 * Math.cos(a), T[1] + 0.25 * Math.sin(a), T[2] - 0.3];
-          strand3(way3(at, a, Lb, () => lb), Lb, a, strap3(0.7, Lb, 0.3), () => mr, s => mix(C3.sepal, [0.50, 0.58, 0.16], s), out, 'flower leaf', Math.min(P3.LEAF_TIP, 0.5 * Lb)); }
-        out.thinnest(petalW3(5, 0.5, 0.92, hr), 0.25, 'petal'); }
+        /* the buttercup: an open cup of five petals, each rooted in a small green receptacle round a dome of stamens and leaning out 40 degrees at its root to 50 at its tip, a line thick, rounded (widest 0.5 mm two fifths of the way) and closing to a point;
+           neighbours touch low in the cup and part by GAP over the last 0.3 mm or so, so the five petals print as five */
+        revolve3(T, T[2], [[0.01, -0.5], [rTop, -0.15], [0.3, 0.05], [0.3, 0.2], [0.24, 0.32], [0.01, 0.42]], s => mix(C3.sepal, C3.centre, s01((s - 0.55) / 0.2)), out, 'flower');
+        const glow = mix(pc, [1, 1, 0.8], 0.25), WP = 0.5, ROOT = 0.25;
+        for (let k = 0; k < 5; k++) { const a = head + k * TAU / 5, Lp = hr + ROOT, at = [T[0] + 0.08 * Math.cos(a), T[1] + 0.08 * Math.sin(a), T[2] + 0.05], wp = way3(at, a, Lp, s => 40 + 10 * s01((s * Lp - ROOT) / (Lp - ROOT)));
+          strand3(wp, Lp, a, u => { const s = clamp((u - ROOT) / hr, 0, 1); return s < 0.4 ? mr + (WP / 2 - mr) * Math.sin(Math.PI / 2 * s / 0.4) : WP / 2 * Math.sqrt(Math.max(0, 1 - ((s - 0.4) / 0.6) ** 2)); }, () => mr,
+            s => mix(mix(C3.sepal, pc, s01((s - 0.15) / 0.2)), glow, 0.6 * s01((s - 0.6) / 0.4)), out, 'flower', 0.3, 0, ROOT); }
+        out.thinnest(2 * mr, 2 * mr, 'petal'); }
       if (bloom === 'spike') {
-        /* a spike, as a bugle, a speedwell or lavender: a slim core (the stem going on, 0.5 mm tapering to one line and a pointed bud at its top) with small florets set one by one in a spiral up it, each a turn of the golden angle on and
-           0.15 mm higher (so the spike is slim, not a cone of florets), so florets on one side are 0.4 to 1.2 mm apart and the core shows between them. A floret is a short pointed bud, one line and a little thick (0.45 to 0.55 mm), rooted inside the core and leaning out
-           45 degrees at the foot of the spike and 38 at its top (no less, so its root's end, inside the core, looks down no steeper than 52), and shorter toward the top, so the spike tapers to a closed point; nothing hangs. Each floret its own shade, so it reads as a crowd of florets, not a threaded rod */
-        const len = sl, dh = 0.15, kn = Math.max(4, Math.floor((len - 0.55) / dh)), dark = mix(pc, [0.10, 0.06, 0.20], 0.35), lite = mix(pc, [0.95, 0.92, 1], 0.35);
-        /* the core starts as a point inside the stem's top (so its foot is no flat disc looking down) and closes to its pointed bud over its last 0.45 mm */
-        revolve3(T, T[2], [[0.01, -Math.max(0.4, 0.12 + rTop / 0.9)], [rTop, -0.12], [Math.max(0.255, rTop), 0], [Math.max(0.24, rTop), 0.4 * len], [mr, len - P3.TIP], [0.15, len - 0.25], [0.01, len]], s => mix(mix(C3.sepal, dark, s01((s - 0.2) / 0.3)), pc, s01((s - 0.75) / 0.25)), out, 'flower');
-        for (let k = 0; k < kn; k++) { const hk = 0.12 + k * dh, f = hk / len, a = head + k * 2.399963, lf = 45 - 7 * f, Lf = 0.48 + 0.3 * (1 - f) * (0.85 + 0.3 * ((k * 0.618034) % 1)), sh = (k * 0.381966) % 1, pk = sh < 0.5 ? mix(dark, pc, 2 * sh) : mix(pc, lite, 2 * sh - 1);
-          strand3(way3([T[0] + 0.06 * Math.cos(a), T[1] + 0.06 * Math.sin(a), T[2] + hk], a, Lf, () => lf), Lf, a, u => mr + 0.05 * Math.sin(Math.PI * clamp(u / Math.max(0.1, Lf - 0.3), 0, 1)), () => mr + 0.02, s => mix(mix(C3.sepal, pk, s01((s - 0.1) / 0.35)), lite, 0.25 * s01((s - 0.7) / 0.3)), out, 'flower', Math.min(P3.TIP, 0.6 * Lf)); } }
-      /* the tilt: everything the head made turned by tilt degrees about a level axis through T, so its face looks out toward phi */
-      if (tilt) { const ta = tilt * D2R, ct = Math.cos(ta), st = Math.sin(ta), k = [-Math.sin(phi), Math.cos(phi), 0], P_ = out.p;
-        for (let i = from; i < P_.length / 3; i++) { const v = [P_[3 * i] - T[0], P_[3 * i + 1] - T[1], P_[3 * i + 2] - T[2]], kv = k[0] * v[0] + k[1] * v[1], cx = [k[1] * v[2], -k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
-          for (let d = 0; d < 3; d++) P_[3 * i + d] = T[d] + v[d] * ct + cx[d] * st + k[d] * kv * (1 - ct); } } };
-    const spikeLen = hsc * B.spike * hs.uni(0.85, 1.25);
-    drawHead(w(L - P3.TIP).p, HR, spikeLen, tau);
-    /* side shoots, from a stream of their own: none, one or two (a quarter, a half and a quarter of plants), one line thick, so thinner than the main stem, leaving it 37 to 45 degrees from upright (so the end of a branch inside the stem looks down no steeper than 53) and turning up toward their end (so the point under a bud or head is near upright and hangs over nothing), ending lower than the main head in a slim closed bud or a smaller head (a spike: a shorter spike), so a plant carries several heads as wild flowers do */
-    const br = stream(P.seed, 'branch3', key), nbU = br(), nb = nbU < 0.25 ? 0 : nbU < 0.8 ? 1 : 2;
-    for (let i = 0; i < nb; i++) { const ub = L * br.uni(0.25, 0.45), a = psi + Math.PI + (i ? -1 : 1) * br.uni(0.4, 1.1), lb = br.uni(37, 45), Lb = Math.max(1.5, (L - ub) * br.uni(0.6, 0.85)), budU = br();
-      /* it is rooted ROOT down inside the stem and leaves it nearly along it (4 degrees), bending out to its own lean over its first 0.8 mm, so it peels off the stem as a branch does; leaving at its full lean from the stem's axis it stood out as a rod with an elbow */
-      const ROOT = 0.35, Lb2 = Lb + ROOT, wb = way3(w(ub - ROOT).p, a, Lb2, s => 4 + (lb * (1 - 0.7 * s) - 4) * s01(s * Lb2 / 0.8));
+        /* the spike, as a bugle or a speedwell: a slim core (the stem going on, closing to a pointed bud) with 8 to 14 pointed florets set in a spiral up it, each a turn of the golden angle on and DH higher, a line thick, leaning out 45 degrees at the foot and 38 at the top
+           and shorter toward the top, so the spike tapers to a point. Florets that share a layer are at least 85 degrees apart round the core, so their tips stand GAP or more apart and only their roots fuse into the core; each its own shade */
+        const len = hr, DH = 0.24, kn = clamp(Math.round((len - 0.45) / DH), 5, 14), dark = mix(pc, [0.10, 0.06, 0.20], 0.35), lite = mix(pc, [0.95, 0.92, 1], 0.35);
+        revolve3(T, T[2], [[0.01, -Math.max(0.4, 0.12 + rTop / 0.9)], [rTop, -0.12], [rTop, 0.6 * len], [mr, len - P3.TIP], [0.12, len - 0.2], [0.01, len]], s => mix(mix(C3.sepal, dark, s01((s - 0.2) / 0.3)), pc, s01((s - 0.75) / 0.25)), out, 'flower');
+        for (let k = 0; k < kn; k++) { const hk = 0.1 + k * (len - 0.45) / kn, f = k / kn, a = head + k * 2.399963, lf = 45 - 7 * f, Lf = 0.5 + 0.4 * (1 - f) * (0.85 + 0.3 * ((k * 0.618034) % 1)), sh = (k * 0.381966) % 1, pk = sh < 0.5 ? mix(dark, pc, 2 * sh) : mix(pc, lite, 2 * sh - 1);
+          strand3(way3([T[0] + 0.05 * Math.cos(a), T[1] + 0.05 * Math.sin(a), T[2] + hk], a, Lf, () => lf), Lf, a, u => mr + 0.03 * Math.sin(Math.PI * clamp(u / Math.max(0.1, Lf - 0.3), 0, 1)), () => mr, s => mix(mix(C3.sepal, pk, s01((s - 0.1) / 0.35)), lite, 0.25 * s01((s - 0.7) / 0.3)), out, 'flower', Math.min(P3.TIP, 0.6 * Lf)); } } };
+    const T0 = w(L - P3.TIP).p;
+    drawHead(T0, HR);
+    /* side shoots, from a stream of their own, one line thick, leaving the stem at 18 degrees and bending out to 37 to 45 over their first 0.6 mm (so they peel off the stem and part from it within a millimetre), turning up toward their end:
+       a daisy's carry a slim closed bud (a second head would touch the first); a buttercup has one or two, each with a smaller cup, so a plant carries two or three blooms; a spike none, one or two, each a shorter spike.
+       A shoot's head ends GAP under the main head's foot, so the two never touch */
+    const br = stream(P.seed, 'branch3', key), nbU = br(), nb = bloom === 'cup' ? (nbU < 0.5 ? 1 : 2) : nbU < 0.25 ? 0 : nbU < 0.8 ? 1 : 2;
+    for (let i = 0; i < nb; i++) { const ub = L * (bloom === 'cup' ? br.uni(0.15, 0.3) : br.uni(0.25, 0.45)), a = psi + Math.PI + (i ? -1 : 1) * br.uni(0.5, 1.2), lb = br.uni(37, 45), hb = bloom === 'daisy' ? 0.95 : bloom === 'cup' ? 0.75 * 0.8 * HR : 0.62 * HR, ROOT = 0.35;
+      const lfb = s => 18 + (lb * (1 - 0.6 * s) - 18) * s01(s / 0.35), w0 = w(ub - ROOT).p, cs = (() => { let m = 0; for (let k = 0; k < 20; k++) m += Math.cos(lfb((k + 0.5) / 20) * D2R) / 20; return m; })();
+      const Lb = Math.max(1.2, Math.min((L - ub) * br.uni(0.6, 0.85), (T0[2] - GAP - hb - w0[2]) / cs)), Lb2 = Lb + ROOT, wb = way3(w0, a, Lb2, lfb);
       strand3(wb, Lb2, a, () => mr, () => mr, grad([0.28, 0.50, 0.15], [0.36, 0.56, 0.18]), out, 'stem', P3.TIP, 0, ROOT);   /* braced in the stem for ROOT: measured from there, its buried end a steep cone */
-      /* what it carries sits where it is still full width, one point's length under its top, so a bud or head grows out of it, not off a pinch */
       const Tb = wb(Lb2 - P3.TIP).p, rS = standR(out), rb = Math.max(0.26, rS + 0.035);
-      if (bloom === 'spike') drawHead(Tb, 0, spikeLen * 0.62);
-      /* a bud: slim and pointed (0.52 mm across, 0.95 mm tall, small beside a head under 2.2 mm), green with the petals' colour showing at its point; it starts at its shoot's own width and swells a little (about 9 degrees), so it tapers out of the shoot; its buried foot is a cone no flatter than 42 degrees from upright however thick the shoot */
-      else if (budU < 0.5 || i) revolve3(Tb, Tb[2], [[0.01, -Math.max(0.3, rS / 0.9)], [rS, 0], [rb, 0.25], [rb - 0.01, 0.45], [0.15, 0.7], [0.01, 0.95]], s => mix(C3.sepal, pc, (bloom === 'daisy' ? 0.55 : 0.85) * s01((s - 0.35) / 0.4)), out, 'flower');
-      else { let r = Math.max(0.8, 0.8 * HR); if (bloom === 'cup') while (petalW3(5, 0.5, 0.92, r) < P3.BEAD) r += 0.01; drawHead(Tb, r, 0); } }
-    /* its leaves, as a meadow flower's: three to five at its foot, each its own. About half lie on the ground as narrow pointed leaves (0.6 to 0.8 mm wide, 1.6 to 2.8 mm long, curling a little, domed across to the ground at their edges), and the others arch up out of the foot,
-       leaving it at 15 to 35 degrees and bending out to 50, lance-shaped (narrow at the root, widest a third of the way, then a long point), so the foot is a loose spray of leaves of several lengths and not a collar of equal spikes; and one small leaf up the stem leaning out 35 to 50 degrees */
-    const leafPaint = s => mix(mix(C3.deep, C3.leaf, s01(s / 0.35)), C3.light, 0.45 * s01((s - 0.5) / 0.5)), nfl = 3 + Math.floor(3 * stream(P.seed, 'flowerleaves3', key)());
-    /* a daisy sits low in its own rosette, as a lawn daisy does: a ring of 6 to 8 leaves arching up out of its foot (12 to 22 degrees at the root, 46 by nine tenths of the way), each its own length so its point stands
-       just under the petals' rim (0.15 to 0.6 mm under it), so from the side the head's cone is hidden among leaves and the petals sit on them, not a lampshade on a post; and two or three short leaves lying between them.
-       In the meadow (a head drawn smaller) the head stands at least 1.6 mm (not 2) so the grass hides its cone and stem, and the ring is only 3 or 4 leaves, their points a further 0.4 mm down: a full ring there stood round each head as a cabbage */
-    if (bloom === 'daisy') { const T = w(L - P3.TIP).p, rim = T[2] + (HR - 0.3) / CONE, dv = stream(P.seed, 'daisyring3', key), nr = (P.headScale ? 3 : 6) + Math.floor((P.headScale ? 2 : 3) * dv()), a0 = dv.uni(0, TAU);
-      for (let i = 0; i < nr; i++) { const v = stream(P.seed, 'daisyleaf3', key, i), a = a0 + TAU * (i + 0.25 * jit * v.normal(0, 1)) / nr, l0 = v.uni(12, 22), q = [c[0] + 0.18 * Math.cos(a), c[1] + 0.18 * Math.sin(a)], at = [q[0], q[1], low(q, 0.3) - P3.SINK], lf = s => l0 + (46 - l0) * s01(s / 0.9);
-        let cs = 0; for (let k = 0; k < 20; k++) cs += Math.cos(lf((k + 0.5) / 20) * D2R) / 20; const Wl = v.uni(0.66, 0.84), LL = fit3((rim - at[2] - v.uni(0.15, 0.6) - (P.headScale ? 0.4 : 0)) / cs, lf, 2 * mr);
-        const Lr = Math.min(LL, onTile(at, a, 0.77 * LL) / 0.77); if (Lr < 1.2) continue;
-        strand3(way3(at, a, Lr, lf), Lr, a, u => { const s = u / Lr; return Math.max(mr, Wl / 2 * (s < 0.3 ? 0.6 + 0.4 * Math.sin(Math.PI / 2 * s / 0.3) : 1 - 0.55 * ((s - 0.3) / 0.7) ** 1.1)); }, () => mr, leafPaint, out, 'flower leaf', point3(Lr), 0.9); } }
-    for (let i = 0; i < (bloom === 'daisy' ? Math.min(nfl, 3) : nfl); i++) { const v = stream(P.seed, 'flowerleaf3', key, i), a = psi + TAU * (i + 0.3 * jit * v.normal(0, 1)) / nfl, lies = v() < 0.5, Ll = v.uni(1.6, 2.8), Wl = v.uni(0.6, 0.8), l0 = v.uni(15, 35), cu = v.normal(0, 25) * jit, q = [c[0] + 0.15 * Math.cos(a), c[1] + 0.15 * Math.sin(a)], at = [q[0], q[1], low(q, 0.3) - P3.SINK], lf = s => l0 + (P3.MAXLEAN - l0) * s01(s / 0.9), LL = fit3(Ll + z - at[2], lf, 2 * mr);
+      /* a bud: slim and pointed (0.52 mm across, 0.95 mm tall), green with the petals' colour showing at its point; it starts at its shoot's own width and swells a little, so it tapers out of the shoot */
+      if (bloom === 'daisy') revolve3(Tb, Tb[2], [[0.01, -Math.max(0.3, rS / 0.9)], [rS, 0], [rb, 0.25], [rb - 0.01, 0.45], [0.15, 0.7], [0.01, 0.95]], s => mix(C3.sepal, pc, 0.55 * s01((s - 0.35) / 0.4)), out, 'flower');
+      else drawHead(Tb, bloom === 'cup' ? 0.8 * HR : 0.62 * HR); }
+    /* its leaves, splayed from a narrow crown so they part within a millimetre of it. A daisy's are a flat rosette of 4 to 6 narrow pointed leaves lying on the ground, evenly round it, as a lawn daisy's are.
+       A buttercup's and a spike's are three to five, about half lying and the others arching up out of the foot at 38 to 46 degrees and on to 50, narrow and pointed, so the foot is a loose spray and not a collar round the stem; and one small leaf up the stem */
+    const leafPaint = s => mix(mix(C3.deep, C3.leaf, s01(s / 0.35)), C3.light, 0.45 * s01((s - 0.5) / 0.5)), lv = stream(P.seed, 'flowerleaves3', key), nfl = bloom === 'daisy' ? 4 + Math.floor(3 * lv()) : 3 + Math.floor(3 * lv());
+    for (let i = 0; i < nfl; i++) { const v = stream(P.seed, 'flowerleaf3', key, i), a = psi + TAU * (i + 0.3 * jit * v.normal(0, 1)) / nfl, lies = bloom === 'daisy' || v() < 0.5, Ll = v.uni(1.6, 2.6), Wl = bloom === 'daisy' ? v.uni(0.55, 0.7) : v.uni(0.5, 0.65), l0 = v.uni(38, 46), cu = v.normal(0, 25) * jit,
+        q = [c[0] + 0.15 * Math.cos(a), c[1] + 0.15 * Math.sin(a)], at = [q[0], q[1], low(q, 0.3) - P3.SINK], lf = s => l0 + (P3.MAXLEAN - l0) * s01(s / 0.9), LL = fit3(Ll + z - at[2], lf, 2 * mr);
       if (lies) { const Lt = onTile([c[0] + 0.2 * Math.cos(a), c[1] + 0.2 * Math.sin(a)], a, Ll); if (Lt) pad3([c[0] + 0.2 * Math.cos(a), c[1] + 0.2 * Math.sin(a)], a, cu, Lt, s => Wl / 2 * (s < 0.3 ? 0.55 + 0.45 * Math.sin(Math.PI / 2 * s / 0.3) : 1 - 0.6 * ((s - 0.3) / 0.7) ** 1.2), (s, x) => 0.45 * (s < 0.25 ? 0.6 + 0.4 * s / 0.25 : 1 - 0.7 * ((s - 0.25) / 0.75)) * Math.pow(Math.max(0, 1 - x * x), 0.6) - 0.08 * Math.exp(-((x / 0.2) ** 2)) * (1 - s), ground, (s, x) => mix(leafPaint(0.3 + 0.7 * s), C3.deep, 0.35 * x * x), out, 'flower leaf', ground, 0.03, 9); }
       else strand3(way3(at, a, LL, lf), LL, a, u => { const s = u / LL; return Math.max(mr, Wl / 2 * (s < 0.33 ? 0.7 + 0.3 * Math.sin(Math.PI / 2 * s / 0.33) : 1 - 0.55 * ((s - 0.33) / 0.67) ** 1.1)); }, () => mr, leafPaint, out, 'flower leaf', point3(LL), 0.9); }
-    { const v = stream(P.seed, 'stemleaf3', key), us = L * v.uni(0.3, 0.45), a = psi + v.uni(-0.6, 0.6), Ls = v.uni(1.0, 1.4) + 0.3;
-      /* the stem leaf is rooted 0.3 mm down inside the stem, leaves it nearly along it and bends out to 35 to 50 degrees over 0.6 mm, one line wide at its base and widening as it leaves, as a leaf does; it came out of the stem's axis at full width */
-      strand3(way3(w(us - 0.3).p, a, Ls, s => 8 + (27 + 15 * s) * s01(s * Ls / 0.6)), Ls, a, u => strap3(0.55, Ls, 0.3)(u) * (0.55 + 0.45 * s01((u - 0.2) / 0.4)), () => mr, s => leafPaint(0.4 + 0.6 * s), out, 'flower leaf', point3(Ls, 0.3), 0, 0.3); } }
+    if (bloom !== 'daisy') { const v = stream(P.seed, 'stemleaf3', key), us = L * v.uni(0.3, 0.45), a = psi + v.uni(-0.6, 0.6), Ls = v.uni(1.0, 1.4) + 0.3;
+      /* the stem leaf is rooted 0.3 mm down inside the stem, leaves it at 18 degrees and bends out to 35 to 50 over 0.4 mm, one line wide at its base and widening as it leaves, as a leaf does */
+      strand3(way3(w(us - 0.3).p, a, Ls, s => 18 + (17 + 15 * s) * s01(s * Ls / 0.4)), Ls, a, u => strap3(0.55, Ls, 0.3)(u) * (0.55 + 0.45 * s01((u - 0.2) / 0.4)), () => mr, s => leafPaint(0.4 + 0.6 * s), out, 'flower leaf', point3(Ls, 0.3), 0, 0.3); } }
   if (kind === 'fern3') {
     /* a fern seen from above, as a tabletop is: fronds that lie, since a frond that stands must hold its pinnae up at 40 degrees and reads as a fir twig. Each frond is a rachis a line and a little wide, rising from a dark crown to 0.7 mm a quarter of the way out and arching down to the ground at its point,
        with 4 to 6 pinnae a side, by turns left and right, in the printer's units: each a lying leaf a line and a little wide, pointed, leaving the rachis 55 degrees forward, and far enough from the next on its side that a line's gap lies between them (cut into the frond's outline, as before, they fused into a star).
@@ -1449,7 +1434,12 @@ function printMesh(S) { const t0 = performance.now(), { out, info } = build({ ..
   /* each part's shell keeps its mean paint, for the Sliced view */
   for (const p of out.parts) { const pp = out.p.slice(3 * p.from, 3 * (p.from + p.n)); for (let k = 2; k < pp.length; k += 3) pp[k] -= z0; const pt = out.t.slice(3 * p.tf, 3 * (p.tf + p.nt)).map(v => v - p.from), col = [0, 1, 2].map(c => { let a = 0; for (let i = p.from; i < p.from + p.n; i++) a += out.c[3 * i + c]; return a / Math.max(1, p.n); }); /* a grass leaf is painted in Sliced by height: its colour is its upper corners' (the lit roof, straw toward its point), darkening to the groove's at its foot, so each printed leaf reads by its outline */
     let zlo = Infinity, zhi = -Infinity; if (p.kind === 'grass leaf') { for (let k = 2; k < pp.length; k += 3) { zlo = Math.min(zlo, pp[k]); zhi = Math.max(zhi, pp[k]); } const up = zhi - 0.4 * (zhi - zlo), m = [0, 0, 0]; let c = 0; for (let i = 0; i < p.n; i++) if (pp[3 * i + 2] >= up) { for (let q = 0; q < 3; q++) m[q] += out.c[3 * (p.from + i) + q]; c++; } if (c) col.splice(0, 3, ...m.map(v => v / c)); }
-    shells.push({ what: p.kind, col, zlo, zhi, ...closeShell(pp, pt) }); }
+    /* any other part keeps its mean paint in bands BAND mm tall, so in Sliced a flower's head is white or gold over its green stem and cone, not one mean olive */
+    let bands = null; if (p.kind !== 'grass leaf') { for (let k = 2; k < pp.length; k += 3) { zlo = Math.min(zlo, pp[k]); zhi = Math.max(zhi, pp[k]); } const nb = Math.max(1, Math.ceil((zhi - zlo) / BAND)), sum = new Float64Array(4 * nb);
+      for (let i = 0; i < p.n; i++) { const b = Math.min(nb - 1, Math.floor((pp[3 * i + 2] - zlo) / BAND)); for (let q = 0; q < 3; q++) sum[4 * b + q] += out.c[3 * (p.from + i) + q]; sum[4 * b + 3]++; }
+      bands = []; for (let b = 0; b < nb; b++) bands.push(sum[4 * b + 3] ? [0, 1, 2].map(q => sum[4 * b + q] / sum[4 * b + 3]) : null);
+      for (let b = 1; b < nb; b++) if (!bands[b]) bands[b] = bands[b - 1]; for (let b = nb - 2; b >= 0; b--) if (!bands[b]) bands[b] = bands[b + 1]; }
+    shells.push({ what: p.kind, col, zlo, zhi, bands, ...closeShell(pp, pt) }); }
   let tris = 0; const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; for (const s of shells) { tris += s.tri.length / 3; for (let k = 0; k < s.pos.length; k++) { box[k % 3] = Math.min(box[k % 3], s.pos[k]); box[3 + k % 3] = Math.max(box[3 + k % 3], s.pos[k]); } }
   /* binary STL: an 80-byte header, the count, then 50 bytes a triangle (its normal, three corners, no attribute), little-endian, millimetres, z up */
   const buf = new ArrayBuffer(84 + 50 * tris), dv = new DataView(buf); new Uint8Array(buf).set(new TextEncoder().encode('dharmatiles plants bench, mm, z up'.padEnd(80, ' ')));
@@ -1462,7 +1452,11 @@ function printMesh(S) { const t0 = performance.now(), { out, info } = build({ ..
 // ---------- the Sliced view: the print mesh resolved into layers, as a slicer lays them ----------
 /* SLICE: PX the grid the print is resolved on (mm): the slicer places an outline to about 0.012 mm, so the grid is as fine as the time allows (0.035 mm: a meadow slices in about 6 s; at 0.025 it took 12); CLOSE a gap narrower than this (mm) fuses shut, as two beads that close to touching do;
    LINE the line width of the 0.08 mm profiles (mm); TOL how far the printed surface may stand from the model's before a pixel counts as lost (mm: what the eye reads on a painted tile, whatever the layer), ONE a standing column whose widest inscribed circle is under this many lines is laid as one line alone; BLUR, NEAR the printed-detail measures' blur and reach (mm); SHOW the step the sliced surface is drawn at (mm) */
+/* BAND: the height of a band of a part's paint in the Sliced view (mm) */
+const BAND = 0.1;
 const SLICE = { PX: 0.035, CLOSE: 0.3, TOL: 0.1, LINE: 0.42, ONE: 1.5, BLUR: 3, NEAR: 1, SHOW: 0.1 };
+/* how far, in pixels, a layer's distance to the outside is kept: 10 pixels is a part 0.7 mm across, wider than one line (SLICE.ONE lines of SLICE.LINE) */
+const OUT_R = 10;
 /* the squared distance (in pixels) from every pixel to the nearest feature pixel (f 0 there, BIG elsewhere): Felzenszwalb and Huttenlocher's exact transform, down the columns and then along the rows */
 const BIG = 1e10;
 function edt(f, w, h) { const m = Math.max(w, h), v = new Int32Array(m), z = new Float64Array(m + 1), g = new Float64Array(m);
@@ -1475,26 +1469,57 @@ function edt(f, w, h) { const m = Math.max(w, h), v = new Int32Array(m), z = new
   return f; }
 /* the squared distance from each pixel to the nearest pixel where mask is val */
 const distTo = (mask, w, h, val) => { const f = new Float64Array(w * h); for (let k = 0; k < w * h; k++) f[k] = mask[k] === val ? 0 : BIG; return edt(f, w, h); };
-/* connected regions (4-neighbours) of mask: a label per pixel and each region's area */
-function regions(mask, w, h) { const lab = new Int32Array(w * h).fill(-1), area = [], st = new Int32Array(w * h);
-  for (let s0 = 0; s0 < w * h; s0++) { if (!mask[s0] || lab[s0] >= 0) continue; const id = area.length; let top = 0, a = 0; st[top++] = s0; lab[s0] = id;
-    while (top) { const k = st[--top], i = k % w; a++; for (const nb of [i > 0 ? k - 1 : -1, i < w - 1 ? k + 1 : -1, k - w, k + w]) if (nb >= 0 && nb < w * h && mask[nb] && lab[nb] < 0) { lab[nb] = id; st[top++] = nb; } }
+/* connected regions (4-neighbours) of mask: a label per pixel and each region's area; buf holds the labels and the stack, made once for a slice, and the labels hold until the next call */
+function regions(mask, w, h, buf) { const n = w * h, lab = buf.lab.subarray(0, n).fill(-1), area = [], st = buf.st;
+  for (let s0 = 0; s0 < n; s0++) { if (!mask[s0] || lab[s0] >= 0) continue; const id = area.length; let top = 0, a = 0; st[top++] = s0; lab[s0] = id;
+    while (top) { const k = st[--top], i = k % w; a++;
+      if (i > 0 && mask[k - 1] && lab[k - 1] < 0) { lab[k - 1] = id; st[top++] = k - 1; }
+      if (i < w - 1 && mask[k + 1] && lab[k + 1] < 0) { lab[k + 1] = id; st[top++] = k + 1; }
+      if (k >= w && mask[k - w] && lab[k - w] < 0) { lab[k - w] = id; st[top++] = k - w; }
+      if (k + w < n && mask[k + w] && lab[k + w] < 0) { lab[k + w] = id; st[top++] = k + w; } }
     area.push(a); }
   return { lab, area }; }
+/* The slicer's discs are a few pixels across, so its distances are needed only that far. Down the columns, the distance in pixels to the nearest pixel where mask is val, held at R + 1 past R
+   (two sweeps along the rows, so memory is read in order); then along each row the least dx² + v² over |dx| ≤ R. That is the exact squared distance wherever it is at most R², as the full transform gives */
+function colNear(mask, w, h, val, R, v) { const cap = R + 1, n = w * h;
+  for (let q = 0; q < w; q++) v[q] = mask[q] === val ? 0 : cap;
+  for (let q = w; q < n; q++) v[q] = mask[q] === val ? 0 : Math.min(cap, v[q - w] + 1);
+  for (let q = n - w - 1; q >= 0; q--) if (v[q + w] + 1 < v[q]) v[q] = v[q + w] + 1; }
+/* out[q] = 1 where a pixel with mask val lies within squared distance r2 (in pixels). A pixel v down from a val pixel reaches A[v] = ⌊√(r2 − v²)⌋ either way along its row,
+   so one sweep each way along the row, carrying the farthest reach left, marks what is within */
+function within(mask, w, h, val, r2, out, v) { const R = Math.floor(Math.sqrt(r2));
+  /* a disc of radius 1 that reaches the diagonals is the 3 by 3 square: along the rows, then down the columns */
+  if (R === 1 && r2 >= 2) { const n = w * h; for (let j = 0; j < h; j++) { const o = j * w; for (let i = 0; i < w; i++) v[o + i] = mask[o + i] === val || (i > 0 && mask[o + i - 1] === val) || (i < w - 1 && mask[o + i + 1] === val) ? 1 : 0; }
+    for (let q = 0; q < n; q++) out[q] = v[q] || (q >= w && v[q - w]) || (q + w < n && v[q + w]) ? 1 : 0; return out; }
+  colNear(mask, w, h, val, R, v); const A = new Int8Array(R + 2);
+  for (let d = 0; d <= R + 1; d++) A[d] = d * d <= r2 ? Math.floor(Math.sqrt(r2 - d * d)) : -1;
+  for (let j = 0; j < h; j++) { const o = j * w; let reach = -1; for (let i = 0; i < w; i++) { reach = Math.max(reach - 1, A[v[o + i]]); out[o + i] = reach >= 0 ? 1 : 0; }
+    reach = -1; for (let i = w - 1; i >= 0; i--) { reach = Math.max(reach - 1, A[v[o + i]]); if (reach >= 0) out[o + i] = 1; } }
+  return out; }
+/* the squared distance from each pixel where only is set to the nearest pixel where mask is val, exact up to R² and (R + 1)² past it; 0 where only is not set */
+function near2(mask, w, h, val, R, only, out, v) { colNear(mask, w, h, val, R, v); const far = (R + 1) * (R + 1);
+  /* first, which pixels have any column within R of a val pixel R or fewer columns away: the rest are far, with no search */
+  for (let j = 0; j < h; j++) { const o = j * w; let reach = -1; for (let i = 0; i < w; i++) { reach = Math.max(reach - 1, v[o + i] <= R ? R : -1); out[o + i] = reach >= 0 ? 1 : 0; }
+    reach = -1; for (let i = w - 1; i >= 0; i--) { reach = Math.max(reach - 1, v[o + i] <= R ? R : -1); if (reach >= 0) out[o + i] = 1; } }
+  for (let j = 0, q = 0; j < h; j++) for (let i = 0; i < w; i++, q++) { if (!only[q]) { out[q] = 0; continue; } if (!out[q]) { out[q] = far; continue; } let best = Math.min(far, v[q] * v[q]);
+    for (let dx = 1; dx * dx < best && dx <= R; dx++) { if (i >= dx) best = Math.min(best, dx * dx + v[q - dx] * v[q - dx]); if (i + dx < w) best = Math.min(best, dx * dx + v[q + dx] * v[q + dx]); }
+    out[q] = best; }
+  return out; }
 /* the scene sliced: every closed shell of the print mesh scan-converted once into columns (for each pixel the heights where a shell is entered and left), their union cut at each layer's middle height,
    and in each layer, as Arachne lays it: gaps narrower than CLOSE fused shut (a closing), what is narrower than the Minimum feature size taken away (an opening by a disc of half of it),
    and what is left narrower than the Minimum wall width widened to it about its own middle (the thin parts' middle line, grown by half the wall), since a feature that narrow is laid as one bead no narrower than that.
    The printed surface is, at each pixel, the top of the highest layer laid there. Plants and reeds overhang nothing by rule, so a layer is laid whatever is under it */
 function sliceScene(S) { const t0 = performance.now(), pm = printMesh(S), { shells, z0, info } = pm, W = info.W, PX = SLICE.PX, N = Math.round(W / PX), NN = N * N, LH = S.layer, MF = S.minFeat, MW = S.minWall, ox = 0.0013, oy = 0.0007;
-  /* pass 1 counts each pixel's crossings, pass 2 writes them (height, +1 entering a shell from below, -1 leaving it, and the shell) */
-  const cnt = new Int32Array(NN + 1);
-  const each = (fn) => { shells.forEach((sh, si) => { const P = sh.pos, T = sh.tri; for (let t = 0; t < T.length; t += 3) { const a = 3 * T[t], b = 3 * T[t + 1], c = 3 * T[t + 2], ax = P[a], ay = P[a + 1], bx = P[b], by = P[b + 1], cx = P[c], cy = P[c + 1], den = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(den) < 1e-14) continue;
+  /* one pass writes every crossing (pixel, height, +1 entering a shell from below, -1 leaving it, and the shell), then a counting sort groups them by pixel, keeping their order */
+  let nX = 0, xk = new Int32Array(1 << 20), xz = new Float32Array(1 << 20), xs = new Int8Array(1 << 20), xh = new Int32Array(1 << 20);
+  const put = (k, z, sg, si) => { if (nX === xk.length) { const grow = (a, T) => { const b = new T(2 * a.length); b.set(a); return b; }; xk = grow(xk, Int32Array); xz = grow(xz, Float32Array); xs = grow(xs, Int8Array); xh = grow(xh, Int32Array); } xk[nX] = k; xz[nX] = z; xs[nX] = sg; xh[nX++] = si; };
+  shells.forEach((sh, si) => { const P = sh.pos, T = sh.tri; for (let t = 0; t < T.length; t += 3) { const a = 3 * T[t], b = 3 * T[t + 1], c = 3 * T[t + 2], ax = P[a], ay = P[a + 1], bx = P[b], by = P[b + 1], cx = P[c], cy = P[c + 1], den = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(den) < 1e-14) continue;
     const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - ox) / PX - 0.5)), i1 = Math.min(N - 1, Math.floor((Math.max(ax, bx, cx) - ox) / PX - 0.5)), j0 = Math.max(0, Math.ceil((Math.min(ay, by, cy) - oy) / PX - 0.5)), j1 = Math.min(N - 1, Math.floor((Math.max(ay, by, cy) - oy) / PX - 0.5));
     for (let j = j0; j <= j1; j++) { const y = (j + 0.5) * PX + oy; for (let i = i0; i <= i1; i++) { const x = (i + 0.5) * PX + ox, l1 = ((bx - x) * (cy - y) - (cx - x) * (by - y)) / den, l2 = ((cx - x) * (ay - y) - (ax - x) * (cy - y)) / den, l3 = 1 - l1 - l2; if (l1 < 0 || l2 < 0 || l3 < 0) continue;
-      fn(j * N + i, l1 * P[a + 2] + l2 * P[b + 2] + l3 * P[c + 2], den > 0 ? -1 : 1, si); } } } }); };
-  each(k => { cnt[k + 1]++; }); for (let k = 0; k < NN; k++) cnt[k + 1] += cnt[k];
-  const fill = cnt.slice(0, NN), cz = new Float32Array(cnt[NN]), cs = new Int8Array(cnt[NN]), csh = new Int32Array(cnt[NN]);
-  each((k, z, sg, si) => { const o = fill[k]++; cz[o] = z; cs[o] = sg; csh[o] = si; });
+      put(j * N + i, l1 * P[a + 2] + l2 * P[b + 2] + l3 * P[c + 2], den > 0 ? -1 : 1, si); } } } });
+  const cnt = new Int32Array(NN + 1); for (let x = 0; x < nX; x++) cnt[xk[x] + 1]++; for (let k = 0; k < NN; k++) cnt[k + 1] += cnt[k];
+  const fill = cnt.slice(0, NN), cz = new Float32Array(nX), cs = new Int8Array(nX), csh = new Int32Array(nX);
+  for (let x = 0; x < nX; x++) { const o = fill[xk[x]]++; cz[o] = xz[x]; cs[o] = xs[x]; csh[o] = xh[x]; }
   /* each pixel's crossings in height order, walked with a count of the shells it is inside: the union's spans, the model's top, and which shell that top is */
   const Hm = new Float32Array(NN), top = new Int32Array(NN).fill(-1), spans = [], sOff = new Int32Array(NN + 1); let zmax = 0;
   for (let k = 0; k < NN; k++) { const a = cnt[k], b = cnt[k + 1];
@@ -1503,33 +1528,39 @@ function sliceScene(S) { const t0 = performance.now(), pm = printMesh(S), { shel
     sOff[k + 1] = spans.length; zmax = Math.max(zmax, Hm[k]); }
   const L = Math.ceil(zmax / LH), P = new Float32Array(NN), rO = MF / 2 / PX, rC = SLICE.CLOSE / 2 / PX, rW = MW / 2 / PX, col = 40 * (SLICE.LINE / PX) ** 2;
   const st = { layers: L, dropped: 0, droppedMm2: 0, fused: 0, fusedMm2: 0, widened: 0, widenedMm2: 0, oneLine: 0, oneRun: 0, least: Infinity };
-  const run = new Uint16Array(NN), layerAt = (k, l) => { const zc = (l - 0.5) * LH; for (let x = sOff[k]; x < sOff[k + 1]; x += 3) if (spans[x] <= zc && zc <= spans[x + 1]) return 1; return 0; };
+  const V = new Uint8Array(NN), RB = { lab: new Int32Array(NN), st: new Int32Array(NN) }, run = new Uint16Array(NN);
   /* what each layer lays, kept for drawing (a part that stands over space, a flower's head over its stem, is drawn so, not as a column), and from the first layer that is not whole */
-  const laidAt = [], full = [];
-  for (let l = 1; l <= L; l++) { const m = new Uint8Array(NN); let area = 0; for (let k = 0; k < NN; k++) if (Hm[k] >= (l - 0.5) * LH && (m[k] = layerAt(k, l))) area++;
+  const laidAt = [], full = []; let pb = [0, 0, -1, -1];
+  /* each pixel's first span that may still hold a layer's middle: the layers go up, so a span below one is below every later one */
+  const cur = Int32Array.from(sOff.subarray(0, NN));
+  for (let l = 1; l <= L; l++) { const m = new Uint8Array(NN), zc = (l - 0.5) * LH; let area = 0;
+    for (let k = 0; k < NN; k++) { let x = cur[k]; const e = sOff[k + 1]; while (x < e && spans[x + 1] < zc) x += 3; cur[k] = x; if (x < e && spans[x] <= zc) { m[k] = 1; area++; } }
     if (!area) continue; if (area === NN) { P.fill(l * LH); full[l] = true; continue; }
     /* the work is done on the box round what the layer holds, with a margin wider than the disc (outside it the layer is empty, and nothing there changes) */
-    let bx0 = N, by0 = N, bx1 = -1, by1 = -1; for (let k = 0; k < NN; k++) if (m[k]) { const i = k % N, j = (k - i) / N; if (i < bx0) bx0 = i; if (i > bx1) bx1 = i; if (j < by0) by0 = j; if (j > by1) by1 = j; }
+    let bx0 = N, by0 = N, bx1 = -1, by1 = -1; for (let j = 0; j < N; j++) { const o = j * N; let i0 = 0, i1 = N - 1; while (i0 < N && !m[o + i0]) i0++; if (i0 === N) continue; while (!m[o + i1]) i1--; if (i0 < bx0) bx0 = i0; if (i1 > bx1) bx1 = i1; if (j < by0) by0 = j; by1 = j; }
     const pad = Math.ceil(Math.max(rC, rW)) + 3; bx0 = Math.max(0, bx0 - pad); by0 = Math.max(0, by0 - pad); bx1 = Math.min(N - 1, bx1 + pad); by1 = Math.min(N - 1, by1 + pad);
-    const w = bx1 - bx0 + 1, h = by1 - by0 + 1, WH = w * h, at = q => (by0 + Math.floor(q / w)) * N + bx0 + q % w, sm = new Uint8Array(WH); for (let q = 0; q < WH; q++) sm[q] = m[at(q)];
+    const w = bx1 - bx0 + 1, h = by1 - by0 + 1, WH = w * h, sm = new Uint8Array(WH); for (let j = 0; j < h; j++) sm.set(m.subarray((by0 + j) * N + bx0, (by0 + j) * N + bx0 + w), j * w);
     /* the closing: grown by rC and shrunk back; what it adds is a gap that fuses */
-    const dIn = distTo(sm, w, h, 1), grown = new Uint8Array(WH); for (let q = 0; q < WH; q++) grown[q] = dIn[q] <= rC * rC ? 1 : 0;
-    const dOut = distTo(grown, w, h, 0), closed = new Uint8Array(WH), fusedM = new Uint8Array(WH); let fusedPx = 0; for (let q = 0; q < WH; q++) { closed[q] = dOut[q] > rC * rC ? 1 : sm[q]; if (closed[q] && !sm[q]) { fusedM[q] = 1; fusedPx++; } }
+    const grown = within(sm, w, h, 1, rC * rC, new Uint8Array(WH), V), shut = within(grown, w, h, 0, rC * rC, new Uint8Array(WH), V);
+    const closed = new Uint8Array(WH), fusedM = new Uint8Array(WH); let fusedPx = 0; for (let q = 0; q < WH; q++) { closed[q] = shut[q] ? sm[q] : 1; if (closed[q] && !sm[q]) { fusedM[q] = 1; fusedPx++; } }
     /* the opening: shrunk by half the minimum feature and grown back; what it takes away is narrower than that, and is skipped */
-    const dE = distTo(closed, w, h, 0), core = new Uint8Array(WH); for (let q = 0; q < WH; q++) core[q] = dE[q] > rO * rO ? 1 : 0;
-    const dD = distTo(core, w, h, 1), opened = new Uint8Array(WH); for (let q = 0; q < WH; q++) opened[q] = closed[q] && dD[q] <= rO * rO ? 1 : 0;
-    /* the widening: a pixel on the middle line of what is left (its distance to the outside no less than its four neighbours') where the part is narrower than the wall is grown by half the wall, so a thin part is laid as a bead of the wall's width about its own middle */
-    const dO = distTo(opened, w, h, 0), mid = new Uint8Array(WH); let nMid = 0;
+    const core = within(closed, w, h, 0, rO * rO, new Uint8Array(WH), V); for (let q = 0; q < WH; q++) core[q] = 1 - core[q];
+    const opened = within(core, w, h, 1, rO * rO, new Uint8Array(WH), V); for (let q = 0; q < WH; q++) opened[q] &= closed[q];
+    /* the widening: a pixel on the middle line of what is left (its distance to the outside no less than its four neighbours') where the part is narrower than the wall is grown by half the wall, so a thin part is laid as a bead of the wall's width about its own middle.
+       Distances to the outside are kept to OUT_R pixels: past the wall they only say a region is too wide to be one line, which OUT_R already says */
+    const dO = near2(opened, w, h, 0, OUT_R, opened, new Uint8Array(WH), V), mid = new Uint8Array(WH); let nMid = 0;
     for (let q = 0; q < WH; q++) { if (!opened[q] || dO[q] >= rW * rW) continue; const i = q % w, d = dO[q]; if ((i > 0 && dO[q - 1] > d) || (i < w - 1 && dO[q + 1] > d) || (q >= w && dO[q - w] > d) || (q + w < WH && dO[q + w] > d)) continue; mid[q] = 1; nMid++; }
-    const dM = nMid ? distTo(mid, w, h, 1) : null, laid = new Uint8Array(WH); let widePx = 0; for (let q = 0; q < WH; q++) { laid[q] = opened[q] || (dM && dM[q] <= rW * rW) ? 1 : 0; if (laid[q] && !opened[q]) widePx++; }
+    const laid = nMid ? within(mid, w, h, 1, rW * rW, new Uint8Array(WH), V) : new Uint8Array(WH); let widePx = 0; for (let q = 0; q < WH; q++) { laid[q] |= opened[q]; if (laid[q] && !opened[q]) widePx++; }
     /* each small region's widest inscribed circle (at least the wall: a widened part is a bead that wide) tells whether it is laid as one line alone */
-    const R = regions(laid, w, h), widest = new Float64Array(R.area.length); for (let q = 0; q < WH; q++) if (R.lab[q] >= 0) widest[R.lab[q]] = Math.max(widest[R.lab[q]], dO[q]);
+    const R = regions(laid, w, h, RB), widest = new Float64Array(R.area.length); for (let q = 0; q < WH; q++) if (R.lab[q] >= 0) widest[R.lab[q]] = Math.max(widest[R.lab[q]], dO[q]);
     const sec = id => Math.max(MW, 2 * Math.sqrt(widest[id]) * PX), one = R.area.map((a, id) => a < col && sec(id) < SLICE.ONE * SLICE.LINE);
     R.area.forEach((a, id) => { if (a < col) { st.least = Math.min(st.least, sec(id)); if (one[id]) st.oneLine++; } });
     const lost = new Uint8Array(WH), kept = new Uint8Array(NN); let lostPx = 0;
-    for (let q = 0; q < WH; q++) { const id = R.lab[q], k = at(q); if (id >= 0) { kept[k] = 1; P[k] = l * LH; run[k] = one[id] ? run[k] + 1 : 0; st.oneRun = Math.max(st.oneRun, run[k]); } else if (closed[q]) { lost[q] = 1; lostPx++; } }
-    for (let k = 0; k < NN; k++) if (!kept[k]) run[k] = 0;
-    if (lostPx) st.dropped += regions(lost, w, h).area.filter(a => a >= 4).length; if (fusedPx) st.fused += regions(fusedM, w, h).area.filter(a => a >= 4).length; if (widePx) st.widened += regions(mid, w, h).area.length;
+    for (let j = 0, q = 0; j < h; j++) for (let i = 0, k = (by0 + j) * N + bx0; i < w; i++, q++, k++) { const id = R.lab[q]; if (id >= 0) { kept[k] = 1; P[k] = l * LH; run[k] = one[id] ? run[k] + 1 : 0; if (run[k] > st.oneRun) st.oneRun = run[k]; } else { run[k] = 0; if (closed[q]) { lost[q] = 1; lostPx++; } } }
+    /* a run ends where nothing is laid: outside this box, only the last box can still hold one */
+    for (let j = pb[1]; j <= pb[3]; j++) for (let i = pb[0]; i <= pb[2]; i++) if (j < by0 || j > by1 || i < bx0 || i > bx1) run[j * N + i] = 0;
+    pb = [bx0, by0, bx1, by1];
+    if (lostPx) st.dropped += regions(lost, w, h, RB).area.filter(a => a >= 4).length; if (fusedPx) st.fused += regions(fusedM, w, h, RB).area.filter(a => a >= 4).length; if (widePx) st.widened += regions(mid, w, h, RB).area.length;
     st.droppedMm2 += lostPx * PX * PX; st.fusedMm2 += fusedPx * PX * PX; st.widenedMm2 += widePx * PX * PX; laidAt[l] = kept; }
   /* the print measures, over the grass (land that is not bare earth, water, or a tile's last millimetre); the ground's own terraces are what the field's solid, taken to whole layers, steps by */
   const F = info.field, fAt = k => { const i = k % N, j = (k - i) / N; return clamp(Math.round(((j + 0.5) * PX) / F.g), 0, F.n - 1) * F.n + clamp(Math.round(((i + 0.5) * PX) / F.g), 0, F.n - 1); };
@@ -1551,7 +1582,7 @@ function slicedObjects(r) { const { laidAt, full, spans, sOff, shells, z0, N, PX
   /* a cell takes the paint of a shell found at any of its pixels, or failing that of the cells round it (up to two cells off): a bead widened past the model holds no shell where it was widened, and painted as the ground there it showed brown */
   /* shellAt: the last shell (the tile's own is 0) met in a box of pixels at a layer's height, -1 when there is none */
   const shellAt = (zc, i0, j0, i1, j1) => { let sh = -1; for (let j = Math.max(0, j0); j < Math.min(N, j1); j++) for (let i = Math.max(0, i0); i < Math.min(N, i1); i++) { const k = j * N + i; for (let x = sOff[k]; x < sOff[k + 1]; x += 3) if (spans[x] <= zc + LH && zc - LH <= spans[x + 1]) sh = spans[x + 2]; } return sh; };
-  const paint = (l, i, j) => { const zc = (l - 0.5) * LH, own = shellAt(zc, i * s, j * s, i * s + s, j * s + s), sh = own >= 0 ? own : shellAt(zc, (i - 2) * s, (j - 2) * s, (i + 3) * s, (j + 3) * s); if (sh > 0 && shells[sh].col) { const q = shells[sh]; return q.what === 'grass leaf' ? mix(P7.groove, q.col, 0.35 + 0.65 * s01((zc - q.zlo) / Math.max(1e-6, q.zhi - q.zlo))) : q.col; }
+  const paint = (l, i, j) => { const zc = (l - 0.5) * LH, own = shellAt(zc, i * s, j * s, i * s + s, j * s + s), sh = own >= 0 ? own : shellAt(zc, (i - 2) * s, (j - 2) * s, (i + 3) * s, (j + 3) * s); if (sh > 0 && shells[sh].col) { const q = shells[sh]; return q.bands ? q.bands[clamp(Math.floor((zc - q.zlo) / BAND), 0, q.bands.length - 1)] : mix(P7.groove, q.col, 0.35 + 0.65 * s01((zc - q.zlo) / Math.max(1e-6, q.zhi - q.zlo))); }
     if (!F) return PAINT.dirt; const f = clamp(Math.round((j + 0.5) * D / F.g), 0, F.n - 1) * F.n + clamp(Math.round((i + 0.5) * D / F.g), 0, F.n - 1); return F.C.subarray(3 * f, 3 * f + 3); };
   const pos = [], cl = [], quad = (a, b, c, d, k) => { pos.push(...a, ...b, ...c, ...a, ...c, ...d); for (let q = 0; q < 6; q++) cl.push(...k); };
   for (let l = 1; l <= L; l++) { if (!grid[l]) continue; const za = (l - 1) * LH + z0, zb = l * LH + z0, f = l % 2 ? 0.93 : 1.05;
