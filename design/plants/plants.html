@@ -1450,7 +1450,7 @@ function printMesh(S) { const t0 = performance.now(), { out, info } = build({ ..
   const open = shells.filter(s => s.open > 0), inward = shells.filter(s => s.vol <= 0);
   return { bytes: buf, shells, z0, info, report: { shells: shells.length, parts: shells.length - 1, openShells: open.length, openEdges: shells.reduce((a, s) => a + s.open, 0), inward: inward.length, firstBad: (open[0] || inward[0] || {}).what || null, tris, box, below: Math.min(...shells.slice(1).map(s => s.pos.reduce((m, v, k) => k % 3 === 2 ? Math.min(m, v) : m, Infinity))), bytes: buf.byteLength, ms: performance.now() - t0 } }; }
 // ---------- the Sliced view: the print mesh resolved into layers, as a slicer lays them ----------
-/* SLICE: PX the grid the print is resolved on (mm): the slicer places an outline to about 0.012 mm, so the grid is as fine as the time allows (0.035 mm: a meadow slices in about 6 s; at 0.025 it took 12); CLOSE a gap narrower than this (mm) fuses shut, as two beads that close to touching do;
+/* SLICE: PX the grid the print is resolved on (mm): the slicer places an outline to about 0.012 mm, so the grid is as fine as the time allows (0.035 mm: a meadow slices in about 1.5 s); CLOSE a gap narrower than this (mm) fuses shut, as two beads that close to touching do;
    LINE the line width of the 0.08 mm profiles (mm); TOL how far the printed surface may stand from the model's before a pixel counts as lost (mm: what the eye reads on a painted tile, whatever the layer), ONE a standing column whose widest inscribed circle is under this many lines is laid as one line alone; BLUR, NEAR the printed-detail measures' blur and reach (mm); SHOW the step the sliced surface is drawn at (mm) */
 /* BAND: the height of a band of a part's paint in the Sliced view (mm) */
 const BAND = 0.1;
@@ -1469,41 +1469,58 @@ function edt(f, w, h) { const m = Math.max(w, h), v = new Int32Array(m), z = new
   return f; }
 /* the squared distance from each pixel to the nearest pixel where mask is val */
 const distTo = (mask, w, h, val) => { const f = new Float64Array(w * h); for (let k = 0; k < w * h; k++) f[k] = mask[k] === val ? 0 : BIG; return edt(f, w, h); };
-/* connected regions (4-neighbours) of mask: a label per pixel and each region's area; buf holds the labels and the stack, made once for a slice, and the labels hold until the next call */
-function regions(mask, w, h, buf) { const n = w * h, lab = buf.lab.subarray(0, n).fill(-1), area = [], st = buf.st;
-  for (let s0 = 0; s0 < n; s0++) { if (!mask[s0] || lab[s0] >= 0) continue; const id = area.length; let top = 0, a = 0; st[top++] = s0; lab[s0] = id;
-    while (top) { const k = st[--top], i = k % w; a++;
-      if (i > 0 && mask[k - 1] && lab[k - 1] < 0) { lab[k - 1] = id; st[top++] = k - 1; }
-      if (i < w - 1 && mask[k + 1] && lab[k + 1] < 0) { lab[k + 1] = id; st[top++] = k + 1; }
-      if (k >= w && mask[k - w] && lab[k - w] < 0) { lab[k - w] = id; st[top++] = k - w; }
-      if (k + w < n && mask[k + w] && lab[k + w] < 0) { lab[k + w] = id; st[top++] = k + w; } }
-    area.push(a); }
-  return { lab, area }; }
+/* connected regions (4-neighbours) of a mask in bit rows, as its runs: each row's runs of set pixels (from S to E, in row J), joined to the runs they touch in the row above (a union-find on U),
+   then each run's region (id) and each region's area. SB holds the arrays, made once for a slice; they hold until the next call */
+function segments(bits, w, h, nw, SB) { const { S, E, J, U, id } = SB; let n = 0, p0 = 0;
+  const find = r => { while (U[r] !== r) { U[r] = U[U[r]]; r = U[r]; } return r; };
+  for (let j = 0; j < h; j++) { const c0 = n, o = j * nw; let open = -1;
+    const end = e => { S[n] = open; E[n] = e; J[n] = j; U[n] = n; n++; open = -1; };
+    for (let t = 0; t < nw; t++) { const v = bits[o + t];
+      if (v === 0) { if (open >= 0) end(32 * t); continue; } if (v === -1) { if (open < 0) open = 32 * t; continue; }
+      for (let b = 0; b < 32; b++) { if ((v >>> b) & 1) { if (open < 0) open = 32 * t + b; } else if (open >= 0) end(32 * t + b); } }
+    if (open >= 0) end(w);
+    /* runs of the row above that share a column with a run of this one are one region */
+    for (let r = c0, q = p0; r < n && q < c0;) { if (E[q] > S[r] && E[r] > S[q]) { const a = find(r), b = find(q); if (a !== b) U[a < b ? b : a] = a < b ? a : b; } if (E[q] < E[r]) q++; else r++; }
+    p0 = c0; }
+  const area = [], of = new Map(); for (let r = 0; r < n; r++) { const root = find(r); let k = of.get(root); if (k === undefined) { k = area.length; of.set(root, k); area.push(0); } id[r] = k; area[k] += E[r] - S[r]; }
+  return { n, S, E, J, id, area }; }
 /* The slicer's discs are a few pixels across, so its distances are needed only that far. Down the columns, the distance in pixels to the nearest pixel where mask is val, held at R + 1 past R
    (two sweeps along the rows, so memory is read in order); then along each row the least dx² + v² over |dx| ≤ R. That is the exact squared distance wherever it is at most R², as the full transform gives */
 function colNear(mask, w, h, val, R, v) { const cap = R + 1, n = w * h;
   for (let q = 0; q < w; q++) v[q] = mask[q] === val ? 0 : cap;
   for (let q = w; q < n; q++) v[q] = mask[q] === val ? 0 : Math.min(cap, v[q - w] + 1);
   for (let q = n - w - 1; q >= 0; q--) if (v[q + w] + 1 < v[q]) v[q] = v[q + w] + 1; }
-/* out[q] = 1 where a pixel with mask val lies within squared distance r2 (in pixels). A pixel v down from a val pixel reaches A[v] = ⌊√(r2 − v²)⌋ either way along its row,
-   so one sweep each way along the row, carrying the farthest reach left, marks what is within */
-function within(mask, w, h, val, r2, out, v) { const R = Math.floor(Math.sqrt(r2));
-  /* a disc of radius 1 that reaches the diagonals is the 3 by 3 square: along the rows, then down the columns */
-  if (R === 1 && r2 >= 2) { const n = w * h; for (let j = 0; j < h; j++) { const o = j * w; for (let i = 0; i < w; i++) v[o + i] = mask[o + i] === val || (i > 0 && mask[o + i - 1] === val) || (i < w - 1 && mask[o + i + 1] === val) ? 1 : 0; }
-    for (let q = 0; q < n; q++) out[q] = v[q] || (q >= w && v[q - w]) || (q + w < n && v[q + w]) ? 1 : 0; return out; }
-  colNear(mask, w, h, val, R, v); const A = new Int8Array(R + 2);
-  for (let d = 0; d <= R + 1; d++) A[d] = d * d <= r2 ? Math.floor(Math.sqrt(r2 - d * d)) : -1;
-  for (let j = 0; j < h; j++) { const o = j * w; let reach = -1; for (let i = 0; i < w; i++) { reach = Math.max(reach - 1, A[v[o + i]]); out[o + i] = reach >= 0 ? 1 : 0; }
-    reach = -1; for (let i = w - 1; i >= 0; i--) { reach = Math.max(reach - 1, A[v[o + i]]); if (reach >= 0) out[o + i] = 1; } }
+/* Bit rows: a layer's masks held 32 pixels to a word (nw words a row, bit b of word t the pixel 32t + b; lm the bits of a row's last word that are pixels), so the closing and the opening work on 32 pixels at once.
+   dilate marks every pixel a shape's reach from a set pixel of src: A[dy] the reach along the row dy rows off, as the OR over the shape's rows of each row grown along itself; H holds the rows grown by 1, 2, … pixels */
+function dilate(src, nw, h, A, out, H, lm) { const R = A.length - 1, n = nw * h;
+  const G = [src]; for (let a = 1; a <= A[0]; a++) { const p = G[a - 1], g = H[a - 1].subarray(0, n), c = 32 - a;
+    for (let o = 0; o < n; o += nw) for (let t = 0; t < nw; t++) { const q = o + t, x = src[q]; g[q] = p[q] | x << a | x >>> a | (t > 0 ? src[q - 1] >>> c : 0) | (t < nw - 1 ? src[q + 1] << c : 0); }
+    G.push(g); }
+  for (let j = 0; j < h; j++) { const o = j * nw, d0 = Math.max(-R, -j), d1 = Math.min(R, h - 1 - j);
+    for (let t = 0; t < nw; t++) { let v = 0; for (let dy = d0; dy <= d1; dy++) v |= G[A[dy < 0 ? -dy : dy]][o + dy * nw + t]; out[o + t] = v; }
+    out[o + nw - 1] &= lm; }
   return out; }
-/* the squared distance from each pixel where only is set to the nearest pixel where mask is val, exact up to R² and (R + 1)² past it; 0 where only is not set */
-function near2(mask, w, h, val, R, only, out, v) { colNear(mask, w, h, val, R, v); const far = (R + 1) * (R + 1);
-  /* first, which pixels have any column within R of a val pixel R or fewer columns away: the rest are far, with no search */
-  for (let j = 0; j < h; j++) { const o = j * w; let reach = -1; for (let i = 0; i < w; i++) { reach = Math.max(reach - 1, v[o + i] <= R ? R : -1); out[o + i] = reach >= 0 ? 1 : 0; }
-    reach = -1; for (let i = w - 1; i >= 0; i--) { reach = Math.max(reach - 1, v[o + i] <= R ? R : -1); if (reach >= 0) out[o + i] = 1; } }
-  for (let j = 0, q = 0; j < h; j++) for (let i = 0; i < w; i++, q++) { if (!only[q]) { out[q] = 0; continue; } if (!out[q]) { out[q] = far; continue; } let best = Math.min(far, v[q] * v[q]);
-    for (let dx = 1; dx * dx < best && dx <= R; dx++) { if (i >= dx) best = Math.min(best, dx * dx + v[q - dx] * v[q - dx]); if (i + dx < w) best = Math.min(best, dx * dx + v[q + dx] * v[q + dx]); }
-    out[q] = best; }
+/* the reaches of a disc of squared radius r2 (pixels): a pixel dy rows off reaches ⌊√(r2 − dy²)⌋ along its row */
+const disc = r2 => { const A = []; for (let d = 0; d * d <= r2; d++) A[d] = Math.floor(Math.sqrt(r2 - d * d)); return A; };
+/* the square of half width R about every set pixel: grown along the rows, then down the columns, by steps of 1, 2, 4, … and what is left, since every reach up to R is a sum of distinct steps.
+   A step along a row may set bits past the row's end; they are pixels within reach of a set pixel, so a later step back stays within reach, and the last word is trimmed at the end */
+function squareDilate(src, nw, h, R, out, tmp, lm) { const n = nw * h, steps = []; for (let k = 1, s = 0; s < R; k *= 2) { const d = Math.min(k, R - s); steps.push(d); s += d; }
+  out.set(src); const t2 = tmp.subarray(0, n);
+  for (const d of steps) { const c = 32 - d; for (let o = 0; o < n; o += nw) for (let t = 0; t < nw; t++) { const q = o + t, x = out[q]; t2[q] = x | x << d | x >>> d | (t > 0 ? out[q - 1] >>> c : 0) | (t < nw - 1 ? out[q + 1] << c : 0); } out.set(t2); }
+  for (const d of steps) { const dn = d * nw; for (let q = 0; q < n; q++) t2[q] = out[q] | (q >= dn ? out[q - dn] : 0) | (q + dn < n ? out[q + dn] : 0); out.set(t2); }
+  for (let q = nw - 1; q < n; q += nw) out[q] &= lm; return out; }
+/* a mask's bits from bytes, and back; popcount the number of set pixels */
+function pack(m, stride, x0, y0, w, h, nw, out) { for (let j = 0; j < h; j++) { const s = (y0 + j) * stride + x0, o = j * nw; for (let t = 0; t < nw; t++) { let v = 0; const i0 = 32 * t, e = Math.min(32, w - i0); for (let b = 0; b < e; b++) if (m[s + i0 + b]) v |= 1 << b; out[o + t] = v; } } return out; }
+function unpack(bits, w, h, nw, out) { for (let j = 0; j < h; j++) { const o = j * nw, r = j * w; for (let t = 0; t < nw; t++) { const v = bits[o + t], i0 = r + 32 * t, e = Math.min(32, w - 32 * t); if (!v) { out.fill(0, i0, i0 + e); continue; } for (let b = 0; b < e; b++) out[i0 + b] = (v >>> b) & 1; } } return out; }
+function popcount(bits, n) { let c = 0; for (let q = 0; q < n; q++) { let v = bits[q]; v = v - ((v >>> 1) & 0x55555555); v = (v & 0x33333333) + ((v >>> 2) & 0x33333333); c += Math.imul((v + (v >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24; } return c; }
+/* the squared distance from each pixel where only is set (onlyB its bits) to the nearest pixel where it is not, exact up to R² and (R + 1)² past it; out comes zeroed and stays 0 where only is not set */
+function near2(only, onlyB, w, h, nw, R, out, v, outsideB, nearB, H, lm) { colNear(only, w, h, 0, R, v); const far = (R + 1) * (R + 1);
+  /* first, which pixels have a pixel of the outside within R columns and R rows (outsideB, the bits where only is clear): the rest are far, with no search */
+  squareDilate(outsideB, nw, h, R, nearB, H[0], lm);
+  for (let j = 0; j < h; j++) for (let t = 0; t < nw; t++) { const o = onlyB[j * nw + t]; if (!o) continue; const nr = nearB[j * nw + t], q0 = j * w + 32 * t, e = Math.min(32, w - 32 * t);
+    for (let b = 0; b < e; b++) { if (!((o >>> b) & 1)) continue; const q = q0 + b; if (!((nr >>> b) & 1)) { out[q] = far; continue; } const i = 32 * t + b; let best = Math.min(far, v[q] * v[q]);
+      for (let dx = 1; dx * dx < best && dx <= R; dx++) { if (i >= dx) best = Math.min(best, dx * dx + v[q - dx] * v[q - dx]); if (i + dx < w) best = Math.min(best, dx * dx + v[q + dx] * v[q + dx]); }
+      out[q] = best; } }
   return out; }
 /* the scene sliced: every closed shell of the print mesh scan-converted once into columns (for each pixel the heights where a shell is entered and left), their union cut at each layer's middle height,
    and in each layer, as Arachne lays it: gaps narrower than CLOSE fused shut (a closing), what is narrower than the Minimum feature size taken away (an opening by a disc of half of it),
@@ -1515,7 +1532,11 @@ function sliceScene(S) { const t0 = performance.now(), pm = printMesh(S), { shel
   const put = (k, z, sg, si) => { if (nX === xk.length) { const grow = (a, T) => { const b = new T(2 * a.length); b.set(a); return b; }; xk = grow(xk, Int32Array); xz = grow(xz, Float32Array); xs = grow(xs, Int8Array); xh = grow(xh, Int32Array); } xk[nX] = k; xz[nX] = z; xs[nX] = sg; xh[nX++] = si; };
   shells.forEach((sh, si) => { const P = sh.pos, T = sh.tri; for (let t = 0; t < T.length; t += 3) { const a = 3 * T[t], b = 3 * T[t + 1], c = 3 * T[t + 2], ax = P[a], ay = P[a + 1], bx = P[b], by = P[b + 1], cx = P[c], cy = P[c + 1], den = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(den) < 1e-14) continue;
     const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - ox) / PX - 0.5)), i1 = Math.min(N - 1, Math.floor((Math.max(ax, bx, cx) - ox) / PX - 0.5)), j0 = Math.max(0, Math.ceil((Math.min(ay, by, cy) - oy) / PX - 0.5)), j1 = Math.min(N - 1, Math.floor((Math.max(ay, by, cy) - oy) / PX - 0.5));
-    for (let j = j0; j <= j1; j++) { const y = (j + 0.5) * PX + oy; for (let i = i0; i <= i1; i++) { const x = (i + 0.5) * PX + ox, l1 = ((bx - x) * (cy - y) - (cx - x) * (by - y)) / den, l2 = ((cx - x) * (ay - y) - (ax - x) * (cy - y)) / den, l3 = 1 - l1 - l2; if (l1 < 0 || l2 < 0 || l3 < 0) continue;
+    /* along a row each barycentric weight times den is p + q x, so the triangle holds an interval of the row: the pixels a pixel past its ends are tested as before (a leaf's thin triangles fill little of their box) */
+    const sg = den > 0 ? 1 : -1, qs = [by - cy, cy - ay, ay - by];
+    for (let j = j0; j <= j1; j++) { const y = (j + 0.5) * PX + oy, p1 = bx * (cy - y) - cx * (by - y), p2 = cx * (ay - y) - ax * (cy - y), ps = [p1, p2, den - p1 - p2]; let lo = i0, hi = i1;
+      for (let e = 0; e < 3; e++) { const q = qs[e]; if (q === 0) continue; const at = (-ps[e] / q - ox) / PX - 0.5; if (sg * q > 0) lo = Math.max(lo, Math.ceil(at) - 1); else hi = Math.min(hi, Math.floor(at) + 1); }
+      for (let i = lo; i <= hi; i++) { const x = (i + 0.5) * PX + ox, l1 = ((bx - x) * (cy - y) - (cx - x) * (by - y)) / den, l2 = ((cx - x) * (ay - y) - (ax - x) * (cy - y)) / den, l3 = 1 - l1 - l2; if (l1 < 0 || l2 < 0 || l3 < 0) continue;
       put(j * N + i, l1 * P[a + 2] + l2 * P[b + 2] + l3 * P[c + 2], den > 0 ? -1 : 1, si); } } } });
   const cnt = new Int32Array(NN + 1); for (let x = 0; x < nX; x++) cnt[xk[x] + 1]++; for (let k = 0; k < NN; k++) cnt[k + 1] += cnt[k];
   const fill = cnt.slice(0, NN), cz = new Float32Array(nX), cs = new Int8Array(nX), csh = new Int32Array(nX);
@@ -1528,39 +1549,63 @@ function sliceScene(S) { const t0 = performance.now(), pm = printMesh(S), { shel
     sOff[k + 1] = spans.length; zmax = Math.max(zmax, Hm[k]); }
   const L = Math.ceil(zmax / LH), P = new Float32Array(NN), rO = MF / 2 / PX, rC = SLICE.CLOSE / 2 / PX, rW = MW / 2 / PX, col = 40 * (SLICE.LINE / PX) ** 2;
   const st = { layers: L, dropped: 0, droppedMm2: 0, fused: 0, fusedMm2: 0, widened: 0, widenedMm2: 0, oneLine: 0, oneRun: 0, least: Infinity };
-  const V = new Uint8Array(NN), RB = { lab: new Int32Array(NN), st: new Int32Array(NN) }, run = new Uint16Array(NN);
+  const V = new Uint8Array(NN), SB = { S: new Int32Array(NN / 2 + N), E: new Int32Array(NN / 2 + N), J: new Int32Array(NN / 2 + N), U: new Int32Array(NN / 2 + N), id: new Int32Array(NN / 2 + N) }, run = new Uint16Array(NN);
+  /* the bit rows a layer's work is done in, and the rows grown along themselves (by up to the widest disc's half width) that dilate uses, made once for a slice */
+  const NB = ((N + 31) >>> 5) * N, BB = [...Array(7)].map(() => new Int32Array(NB)), HB = [...Array(Math.max(1, Math.floor(Math.max(rC, rO, rW))))].map(() => new Int32Array(NB)), AC = disc(rC * rC), AO = disc(rO * rO), AW = disc(rW * rW);
   /* what each layer lays, kept for drawing (a part that stands over space, a flower's head over its stem, is drawn so, not as a column), and from the first layer that is not whole */
   const laidAt = [], full = []; let pb = [0, 0, -1, -1];
-  /* each pixel's first span that may still hold a layer's middle: the layers go up, so a span below one is below every later one */
-  const cur = Int32Array.from(sOff.subarray(0, NN));
-  for (let l = 1; l <= L; l++) { const m = new Uint8Array(NN), zc = (l - 0.5) * LH; let area = 0;
-    for (let k = 0; k < NN; k++) { let x = cur[k]; const e = sOff[k + 1]; while (x < e && spans[x + 1] < zc) x += 3; cur[k] = x; if (x < e && spans[x] <= zc) { m[k] = 1; area++; } }
+  /* a pixel is laid in a layer when one of its spans holds the layer's middle. A span holds a run of layers, so it is entered at its first and left past its last, and a layer's occupancy is the layer below's
+     with the changes at it, counted per pixel (two spans can meet at a layer's middle). The changes, (pixel << 1) | entering, are grouped by layer with a counting sort */
+  const zOf = l => (l - 0.5) * LH, eAt = new Int32Array(L + 3), runs = [];
+  for (let k = 0; k < NN; k++) for (let x = sOff[k]; x < sOff[k + 1]; x += 3) { const a = spans[x], b = spans[x + 1];
+    let la = Math.max(1, Math.ceil(a / LH + 0.5)); while (la > 1 && zOf(la - 1) >= a) la--; while (zOf(la) < a) la++;
+    let lb = Math.min(L, Math.floor(b / LH + 0.5)); while (lb < L && zOf(lb + 1) <= b) lb++; while (lb >= 1 && zOf(lb) > b) lb--;
+    if (la > lb) continue; runs.push(k, la, lb); eAt[la + 1]++; eAt[lb + 2]++; }
+  for (let l = 0; l < L + 2; l++) eAt[l + 1] += eAt[l];
+  const ev = new Int32Array(eAt[L + 2]), eFill = eAt.slice();
+  for (let r = 0; r < runs.length; r += 3) { ev[eFill[runs[r + 1]]++] = (runs[r] << 1) | 1; ev[eFill[runs[r + 2] + 1]++] = runs[r] << 1; }
+  /* rowN, colN: how many pixels of each row and column the layer holds, so its box is read off them */
+  const m = new Uint8Array(NN), rowN = new Int32Array(N), colN = new Int32Array(N); let area = 0;
+  for (let l = 1; l <= L; l++) {
+    for (let e = eAt[l]; e < eAt[l + 1]; e++) { const k = ev[e] >>> 1, i = k % N, j = (k - i) / N; if (ev[e] & 1) { if (m[k]++ === 0) { area++; rowN[j]++; colN[i]++; } } else if (--m[k] === 0) { area--; rowN[j]--; colN[i]--; } }
     if (!area) continue; if (area === NN) { P.fill(l * LH); full[l] = true; continue; }
     /* the work is done on the box round what the layer holds, with a margin wider than the disc (outside it the layer is empty, and nothing there changes) */
-    let bx0 = N, by0 = N, bx1 = -1, by1 = -1; for (let j = 0; j < N; j++) { const o = j * N; let i0 = 0, i1 = N - 1; while (i0 < N && !m[o + i0]) i0++; if (i0 === N) continue; while (!m[o + i1]) i1--; if (i0 < bx0) bx0 = i0; if (i1 > bx1) bx1 = i1; if (j < by0) by0 = j; by1 = j; }
+    let bx0 = 0, by0 = 0, bx1 = N - 1, by1 = N - 1; while (!colN[bx0]) bx0++; while (!colN[bx1]) bx1--; while (!rowN[by0]) by0++; while (!rowN[by1]) by1--;
     const pad = Math.ceil(Math.max(rC, rW)) + 3; bx0 = Math.max(0, bx0 - pad); by0 = Math.max(0, by0 - pad); bx1 = Math.min(N - 1, bx1 + pad); by1 = Math.min(N - 1, by1 + pad);
-    const w = bx1 - bx0 + 1, h = by1 - by0 + 1, WH = w * h, sm = new Uint8Array(WH); for (let j = 0; j < h; j++) sm.set(m.subarray((by0 + j) * N + bx0, (by0 + j) * N + bx0 + w), j * w);
-    /* the closing: grown by rC and shrunk back; what it adds is a gap that fuses */
-    const grown = within(sm, w, h, 1, rC * rC, new Uint8Array(WH), V), shut = within(grown, w, h, 0, rC * rC, new Uint8Array(WH), V);
-    const closed = new Uint8Array(WH), fusedM = new Uint8Array(WH); let fusedPx = 0; for (let q = 0; q < WH; q++) { closed[q] = shut[q] ? sm[q] : 1; if (closed[q] && !sm[q]) { fusedM[q] = 1; fusedPx++; } }
+    const w = bx1 - bx0 + 1, h = by1 - by0 + 1, WH = w * h, nw = (w + 31) >>> 5, nb = nw * h, lm = (w & 31) ? ((1 << (w & 31)) - 1) | 0 : -1;
+    const [smB, aB, bB, closedB, openedB, laidB, fusedB] = BB.map(b => b.subarray(0, nb)); pack(m, N, bx0, by0, w, h, nw, smB);
+    /* not: the pixels of the box where a bit row is clear */
+    const not = (src, out) => { for (let q = 0; q < nb; q++) out[q] = ~src[q]; for (let q = nw - 1; q < nb; q += nw) out[q] &= lm; return out; };
+    /* the closing: grown by rC and shrunk back (the box's outside is never a gap's edge); what it adds is a gap that fuses */
+    dilate(not(dilate(smB, nw, h, AC, aB, HB, lm), bB), nw, h, AC, aB, HB, lm);
+    for (let q = 0; q < nb; q++) { closedB[q] = ~aB[q] | smB[q]; fusedB[q] = closedB[q] & ~smB[q]; } for (let q = nw - 1; q < nb; q += nw) { closedB[q] &= lm; fusedB[q] &= lm; }
+    const fusedPx = popcount(fusedB, nb);
     /* the opening: shrunk by half the minimum feature and grown back; what it takes away is narrower than that, and is skipped */
-    const core = within(closed, w, h, 0, rO * rO, new Uint8Array(WH), V); for (let q = 0; q < WH; q++) core[q] = 1 - core[q];
-    const opened = within(core, w, h, 1, rO * rO, new Uint8Array(WH), V); for (let q = 0; q < WH; q++) opened[q] &= closed[q];
+    not(dilate(not(closedB, bB), nw, h, AO, aB, HB, lm), bB); dilate(bB, nw, h, AO, openedB, HB, lm); for (let q = 0; q < nb; q++) openedB[q] &= closedB[q];
+    const opened = unpack(openedB, w, h, nw, new Uint8Array(WH));
     /* the widening: a pixel on the middle line of what is left (its distance to the outside no less than its four neighbours') where the part is narrower than the wall is grown by half the wall, so a thin part is laid as a bead of the wall's width about its own middle.
        Distances to the outside are kept to OUT_R pixels: past the wall they only say a region is too wide to be one line, which OUT_R already says */
-    const dO = near2(opened, w, h, 0, OUT_R, opened, new Uint8Array(WH), V), mid = new Uint8Array(WH); let nMid = 0;
+    const dO = near2(opened, openedB, w, h, nw, OUT_R, new Uint8Array(WH), V, not(openedB, bB), aB, HB, lm), mid = new Uint8Array(WH); let nMid = 0;
     for (let q = 0; q < WH; q++) { if (!opened[q] || dO[q] >= rW * rW) continue; const i = q % w, d = dO[q]; if ((i > 0 && dO[q - 1] > d) || (i < w - 1 && dO[q + 1] > d) || (q >= w && dO[q - w] > d) || (q + w < WH && dO[q + w] > d)) continue; mid[q] = 1; nMid++; }
-    const laid = nMid ? within(mid, w, h, 1, rW * rW, new Uint8Array(WH), V) : new Uint8Array(WH); let widePx = 0; for (let q = 0; q < WH; q++) { laid[q] |= opened[q]; if (laid[q] && !opened[q]) widePx++; }
+    if (nMid) { dilate(pack(mid, w, 0, 0, w, h, nw, bB), nw, h, AW, laidB, HB, lm); for (let q = 0; q < nb; q++) { aB[q] = laidB[q] & ~openedB[q]; laidB[q] |= openedB[q]; } } else { laidB.set(openedB); aB.fill(0); }
+    const widePx = popcount(aB, nb);
+    /* what the closing kept and nothing lays: too narrow to lay */
+    for (let q = 0; q < nb; q++) aB[q] = closedB[q] & ~laidB[q]; const lostPx = popcount(aB, nb);
     /* each small region's widest inscribed circle (at least the wall: a widened part is a bead that wide) tells whether it is laid as one line alone */
-    const R = regions(laid, w, h, RB), widest = new Float64Array(R.area.length); for (let q = 0; q < WH; q++) if (R.lab[q] >= 0) widest[R.lab[q]] = Math.max(widest[R.lab[q]], dO[q]);
+    const R = segments(laidB, w, h, nw, SB), widest = new Float64Array(R.area.length);
+    for (let r = 0; r < R.n; r++) { const id = R.id[r]; if (R.area[id] >= col) continue; for (let q = R.J[r] * w + R.S[r], e = R.J[r] * w + R.E[r]; q < e; q++) if (dO[q] > widest[id]) widest[id] = dO[q]; }
     const sec = id => Math.max(MW, 2 * Math.sqrt(widest[id]) * PX), one = R.area.map((a, id) => a < col && sec(id) < SLICE.ONE * SLICE.LINE);
     R.area.forEach((a, id) => { if (a < col) { st.least = Math.min(st.least, sec(id)); if (one[id]) st.oneLine++; } });
-    const lost = new Uint8Array(WH), kept = new Uint8Array(NN); let lostPx = 0;
-    for (let j = 0, q = 0; j < h; j++) for (let i = 0, k = (by0 + j) * N + bx0; i < w; i++, q++, k++) { const id = R.lab[q]; if (id >= 0) { kept[k] = 1; P[k] = l * LH; run[k] = one[id] ? run[k] + 1 : 0; if (run[k] > st.oneRun) st.oneRun = run[k]; } else { run[k] = 0; if (closed[q]) { lost[q] = 1; lostPx++; } } }
+    const kept = new Uint8Array(NN);
+    /* along each row of the box: a run ends where nothing is laid, and goes on (or not) where a region is laid */
+    for (let j = 0, r = 0; j < h; j++) { const o = (by0 + j) * N + bx0; let c = 0;
+      for (; r < R.n && R.J[r] === j; r++) { const os = one[R.id[r]]; run.fill(0, o + c, o + R.S[r]); c = R.E[r];
+        for (let k = o + R.S[r], e = o + c; k < e; k++) { kept[k] = 1; P[k] = l * LH; run[k] = os ? run[k] + 1 : 0; if (run[k] > st.oneRun) st.oneRun = run[k]; } }
+      run.fill(0, o + c, o + w); }
     /* a run ends where nothing is laid: outside this box, only the last box can still hold one */
     for (let j = pb[1]; j <= pb[3]; j++) for (let i = pb[0]; i <= pb[2]; i++) if (j < by0 || j > by1 || i < bx0 || i > bx1) run[j * N + i] = 0;
     pb = [bx0, by0, bx1, by1];
-    if (lostPx) st.dropped += regions(lost, w, h, RB).area.filter(a => a >= 4).length; if (fusedPx) st.fused += regions(fusedM, w, h, RB).area.filter(a => a >= 4).length; if (widePx) st.widened += regions(mid, w, h, RB).area.length;
+    if (lostPx) st.dropped += segments(aB, w, h, nw, SB).area.filter(a => a >= 4).length; if (fusedPx) st.fused += segments(fusedB, w, h, nw, SB).area.filter(a => a >= 4).length; if (widePx) st.widened += segments(bB, w, h, nw, SB).area.length;
     st.droppedMm2 += lostPx * PX * PX; st.fusedMm2 += fusedPx * PX * PX; st.widenedMm2 += widePx * PX * PX; laidAt[l] = kept; }
   /* the print measures, over the grass (land that is not bare earth, water, or a tile's last millimetre); the ground's own terraces are what the field's solid, taken to whole layers, steps by */
   const F = info.field, fAt = k => { const i = k % N, j = (k - i) / N; return clamp(Math.round(((j + 0.5) * PX) / F.g), 0, F.n - 1) * F.n + clamp(Math.round(((i + 0.5) * PX) / F.g), 0, F.n - 1); };
