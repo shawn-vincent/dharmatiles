@@ -1,0 +1,264 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water on the Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one working bench. The water on the plate, its controls beside it (under it on a phone), the numbers, then how it is made. Tokens are the dharmatiles visual system's. */
+:root {
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --plate: #D9E0EB;
+  --bg: #F3F2EC; --panel: #E6EAE1; --raised: #FCFCF8; --line: #C9D1C8; --line-2: #AEBBB0;
+  --ink: #1D2922; --muted: #657168; --accent: #287B62; --on-accent: #F5FFF9; --r: 5px; --r-lg: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font: 800 40px/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 6px; }
+h2 { font: 600 24px/1.1 var(--f-display); text-transform: uppercase; margin: 34px 0 8px; }
+.lede { color: var(--muted); max-width: 70ch; margin: 0 0 16px; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+@media (max-width: 900px) { .bench { grid-template-columns: 1fr; } }
+.view { position: relative; background: var(--plate); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+.view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.tag { position: absolute; left: 10px; top: 10px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r); padding: 3px 8px; font: 600 12px var(--f-code); }
+.cams { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
+button, select { font: 500 13px var(--f-body); color: var(--ink); background: var(--raised); border: 1px solid var(--line-2); border-radius: var(--r); padding: 6px 10px; min-height: 34px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 12px; }
+.panel h3 { font: 600 12px var(--f-code); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 4px; }
+.panel h3:first-child { margin-top: 0; }
+.row { display: grid; grid-template-columns: 96px 1fr 52px; gap: 8px; align-items: center; min-height: 34px; }
+.row label { font-size: 13px; } .row output { font: 12px var(--f-code); text-align: right; }
+.row input[type=range] { width: 100%; accent-color: var(--accent); }
+.row select { grid-column: 2 / 4; }
+.seg { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+.stats { font: 12px/1.7 var(--f-code); color: var(--muted); margin-top: 10px; } .stats b { color: var(--ink); font-weight: 600; }
+ol.how { max-width: 78ch; padding-left: 20px; } ol.how li { margin: 6px 0; }
+.note { color: var(--muted); font-size: 13px; max-width: 78ch; }
+</style>
+<main>
+  <h1>Water on the Bench</h1>
+  <p class="lede">The tile water, in a page of its own: today&rsquo;s swells and chaos as the program makes them, on any shape of water, with the changes under trial as stages beside them. Every stage at zero is today&rsquo;s water. Heights are true: nothing is exaggerated.</p>
+  <div class="bench">
+    <div>
+      <div class="view" id="view"><canvas id="cv"></canvas><div class="tag" id="tag"></div>
+        <div class="cams"><button data-cam="top">Top</button><button data-cam="low">Low</button><button data-cam="close">Close</button></div></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <h2>What is under trial</h2>
+  <ol class="how">
+    <li><b>Room.</b> Today a bank sends swells 5 to 16 mm long whatever water it faces, and the longest is the tallest, so a channel 12 mm wide holds one hump along each bank. With Room, a wave is as long, and as high, as the water it is in is wide: the width of the water at a place is the widest circle of water that covers it, and where that is under <b>Full at</b> the bank&rsquo;s and the corners&rsquo; waves shrink with it, so that a channel 12 mm wide holds <b>Across</b> of its longest waves from bank to bank (no wave is made shorter than <span id="c-min"></span> mm, the least that prints as one). Open water has the room, so it is as it was; a channel holds several crests.</li>
+    <li><b>Rings.</b> Today a rock beside a bank is out-shouted by the bank: its own short rings rule only where no land is near. Rings raises a thing&rsquo;s voice, so its rings hold round it in a channel too.</li>
+    <li><b>Run</b> (needs Room). Waves that only follow the banks read as lines drawn along a channel, not as water. With Run, tight water also carries ripples that travel through it from one place where it leaves the tile, wrapping its bends, their crests lying from bank to bank, bowed and a little uneven; the bank&rsquo;s own waves then reach less far from it. It fades out as the water widens, and water that touches no edge has none.</li>
+    <li><b>Height in tight water.</b> How far a wave&rsquo;s height follows its length when Room shortens it: at 1 a wave keeps its steepness, at 0 it keeps today&rsquo;s height and only crowds closer.</li>
+  </ol>
+
+  <h2>Today&rsquo;s water, as the page makes it</h2>
+  <ol class="how">
+    <li>The water is a grid of heights 0.2 mm apart about a calm level. <b>Emitters</b> send waves: the <b>land</b> where it borders the water (swells 5 to 16 mm long, measured through the water, so they wrap round what stands in it, their corners rounding with distance), each <b>thing</b> standing in the water (rings 2 to 4.5 mm long), and the tile&rsquo;s open <b>corners</b> (long weak swell; far-off sources when fewer than two corners are open).</li>
+    <li>Each emitter&rsquo;s train is a few wavelengths summed, the lines wobbling more with distance, the short ones sharpened at the crest. Near a strong emitter its own train rules; far from every bank and thing the trains of all of them interfere: the open-water chaos.</li>
+    <li>Troughs are held above 1.1 mm down, a small lip rises at every shore, the relief calms within 1 mm of a shore and 4 mm of the tile&rsquo;s edge, and the edge itself is held to one shape so tiles butt.</li>
+  </ol>
+  <p class="note">This page is a port of the program&rsquo;s water (<code>crates/dt-elements/src/water.rs</code>) for trying looks quickly. Its smoothing is a three-pass box blur where the program&rsquo;s is Gaussian, its noise is its own, and the edge shape is laid in directly, so a wall matches the program&rsquo;s in kind, not crest for crest. Banks and rocks here are stand-ins: only where they meet the water matters.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+"use strict";
+// ---------- the engine: no page, no drawing ----------
+const CELL = 0.2, SQ = 35, TAU = 2 * Math.PI;
+const K = {   /* the program's constants (water.rs), mm at the 35 mm square */
+  RIM_FADE: 4, DIST_SMOOTH: 1, TIDE_SIGMA: 9, TIDE_RMS: 0.35, TIDE_EDGE_FADE: 9, LIP: 0.3, LIP_D: 0.6, SHORE_FADE: 1,
+  LAND: [1.0, 34], THING: [0.55, 10], CORNER: [0.30, 70], FAR_N: 3, FAR_MM: 220, EMIT_WOBBLE: 1, EMIT_SHARP: 8, WOBBLE_GROW: 0.06, ORDER: [0.12, 0.45], FAR_AMP: 0.7,
+  BAND_LAND: [5, 16, 0.012, 4], BAND_THING: [2, 4.5, 0.035, 3], BAND_CORNER: [5, 14, 0, 3], BAND_RUN: [6, 16, 0, 3], RUN_NOISE: 3, RUN_WOBBLE: 0.4, RUN_BOW: 0.8,   /* the Run's crests: wobbling by this share of a wavelength over RUN_NOISE mm, and leading at the banks by RUN_BOW of the distance from them */ AMP_EXP: 1.4, LONG_SHARP: 0.15, SHORT_SHARP: 0.9, AMP: 0.8, THING_GAIN: 1.15, WAKE: 0.9, TROUGH: 1.1,
+  ENCLOSE_FREE: 0.4, ENCLOSE_CUT: 0.75, ROUND_K: 0.45, ROUND_SIGMAS: [2, 4, 8, 16], GRID_WEIGHT: 1.25,
+  ROOM_MIN: 1.6, ROOM_REF: 12,   /* the shortest wave Room leaves, mm; the width of the channel Across is said of */
+};
+const hash2 = (a, b) => { let h = Math.imul(a ^ 0x9E3779B9, 0x85EBCA6B) ^ Math.imul(b + 0x7F4A7C15, 0xC2B2AE35); h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 12; h = Math.imul(h, 0x297A2D39); h ^= h >>> 15; return h >>> 0; };
+const rngOf = (seed, key) => { let i = 0; const k = hash2(seed, key); return (lo = 0, hi = 1) => lo + (hi - lo) * hash2(k, i++) / 4294967296; };
+const smooth = t => { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); };
+/* a Gaussian blur as three box passes, the edge held */
+function blur(a, nx, ny, sigma) {
+  if (sigma < 0.5) return Float64Array.from(a);
+  const wi = Math.sqrt(12 * sigma * sigma / 3 + 1); let wl = Math.floor(wi); if (wl % 2 === 0) wl--; const m = Math.round((12 * sigma * sigma - 3 * wl * wl - 12 * wl - 9) / (-4 * wl - 4));
+  let src = Float64Array.from(a), dst = new Float64Array(a.length);
+  for (let p = 0; p < 3; p++) { const r = ((p < m ? wl : wl + 2) - 1) / 2, iw = 1 / (2 * r + 1);
+    for (let j = 0; j < ny; j++) { const o = j * nx; let s = 0; for (let i = -r; i <= r; i++) s += src[o + Math.min(nx - 1, Math.max(0, i))]; for (let i = 0; i < nx; i++) { dst[o + i] = s * iw; s += src[o + Math.min(nx - 1, i + r + 1)] - src[o + Math.max(0, i - r)]; } }
+    [src, dst] = [dst, src];
+    for (let i = 0; i < nx; i++) { let s = 0; for (let j = -r; j <= r; j++) s += src[Math.min(ny - 1, Math.max(0, j)) * nx + i]; for (let j = 0; j < ny; j++) { dst[j * nx + i] = s * iw; s += src[Math.min(ny - 1, j + r + 1) * nx + i] - src[Math.max(0, j - r) * nx + i]; } }
+    [src, dst] = [dst, src]; }
+  return src;
+}
+const meanStd = v => { let m = 0; for (const x of v) m += x; m /= v.length || 1; let s = 0; for (const x of v) s += (x - m) * (x - m); return [m, Math.sqrt(s / (v.length || 1))]; };
+/* smooth noise of unit spread: white noise blurred to sigma mm */
+function noise(F, seed, sigmaMm) { const a = new Float64Array(F.nn); for (let k = 0; k < F.nn; k++) a[k] = hash2(seed, k) / 4294967296 - 0.5; const b = blur(a, F.nx, F.ny, sigmaMm / CELL), [m, sd] = meanStd(b); for (let k = 0; k < F.nn; k++) b[k] = (b[k] - m) / (sd + 1e-12); return b; }
+/* the distance in mm from every node to the nearest marked node (exact, two passes of lower envelopes) */
+function distance(F, mark) { const { nx, ny, nn } = F, INF = 1e12, g = new Float64Array(nn), out = new Float64Array(nn), n = Math.max(nx, ny), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+  const pass = len => { let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF; for (let q = 1; q < len; q++) { let s; for (;;) { const p = v[k]; s = ((f[q] + q * q) - (f[p] + p * p)) / (2 * q - 2 * p); if (s <= z[k]) k--; else break; } k++; v[k] = q; z[k] = s; z[k + 1] = INF; } k = 0; for (let q = 0; q < len; q++) { while (z[k + 1] < q) k++; const p = v[k]; d[q] = (q - p) * (q - p) + f[p]; } };
+  for (let i = 0; i < nx; i++) { for (let j = 0; j < ny; j++) f[j] = mark[j * nx + i] ? 0 : INF; pass(ny); for (let j = 0; j < ny; j++) g[j * nx + i] = d[j]; }
+  for (let j = 0; j < ny; j++) { for (let i = 0; i < nx; i++) f[i] = g[j * nx + i]; pass(nx); for (let i = 0; i < nx; i++) out[j * nx + i] = Math.sqrt(d[i]) * CELL; }
+  return out; }
+/* the distance through the water from the marked nodes (eight ways a step; a step weighs GRID_WEIGHT of its length, as the program's does) */
+function geodesic(F, from, water) { const { nx, ny, nn } = F, d = new Float64Array(nn).fill(Infinity), heap = [], st = CELL * K.GRID_WEIGHT, dg = st * Math.SQRT2;
+  const push = (k, x) => { let i = heap.length; heap.push([x, k]); while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= x) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const t = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= heap[i][0]) break; [heap[c], heap[i]] = [heap[i], heap[c]]; i = c; } } return t; };
+  for (let k = 0; k < nn; k++) if (from[k]) { d[k] = 0; push(k, 0); }
+  while (heap.length) { const [x, k] = pop(); if (x > d[k]) continue; const i = k % nx, j = (k - i) / nx;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { if (!a && !b) continue; const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= nx || jj >= ny) continue; const q = jj * nx + ii; if (!water[q]) continue; const y = x + (a && b ? dg : st); if (y < d[q]) { d[q] = y; push(q, y); } } }
+  for (let k = 0; k < nn; k++) if (d[k] > 200) d[k] = 200; return d; }
+function gradient(F, a) { const { nx, ny, nn } = F, gx = new Float64Array(nn), gy = new Float64Array(nn); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i, i0 = Math.max(0, i - 1), i1 = Math.min(nx - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(ny - 1, j + 1); gx[k] = (a[j * nx + i1] - a[j * nx + i0]) / ((i1 - i0) * CELL); gy[k] = (a[j1 * nx + i] - a[j0 * nx + i]) / ((j1 - j0) * CELL); } return [gx, gy]; }
+/* how wide the water is at each node: the widest circle of water that covers it (its diameter, mm), found on a coarser grid from the distance to the shore */
+function widthOf(F, rawD) { const q = 4, cx = Math.ceil(F.nx / q), cy = Math.ceil(F.ny / q), n = cx * cy, d = new Float64Array(n), T = new Float64Array(n), c = CELL * q;
+  for (let j = 0; j < cy; j++) for (let i = 0; i < cx; i++) d[j * cx + i] = Math.min(60, rawD[Math.min(F.ny - 1, j * q) * F.nx + Math.min(F.nx - 1, i * q)]);
+  T.set(d);
+  for (let r = 1; r * c <= 60; r = Math.max(r + 1, Math.round(r * 1.25))) { const tmp = new Float64Array(n), M = new Float64Array(n);   /* the largest distance within r nodes, each way in turn */
+    for (let j = 0; j < cy; j++) for (let i = 0; i < cx; i++) { let m = 0; for (let a = Math.max(0, i - r); a <= Math.min(cx - 1, i + r); a++) { const x = d[j * cx + a]; if (x > m) m = x; } tmp[j * cx + i] = m; }
+    for (let j = 0; j < cy; j++) for (let i = 0; i < cx; i++) { let m = 0; for (let b = Math.max(0, j - r); b <= Math.min(cy - 1, j + r); b++) { const x = tmp[b * cx + i]; if (x > m) m = x; } M[j * cx + i] = m; }
+    for (let k = 0; k < n; k++) if (M[k] >= r * c * 0.9 && M[k] > T[k]) T[k] = M[k]; }
+  const Ts = blur(T, cx, cy, 1.5 / c), out = new Float64Array(F.nn);
+  for (let j = 0; j < F.ny; j++) for (let i = 0; i < F.nx; i++) { const u = i / q, v = j / q, i0 = Math.min(cx - 1, Math.floor(u)), j0 = Math.min(cy - 1, Math.floor(v)), i1 = Math.min(cx - 1, i0 + 1), j1 = Math.min(cy - 1, j0 + 1), fu = u - i0, fv = v - j0;
+    out[j * F.nx + i] = 2 * ((Ts[j0 * cx + i0] * (1 - fu) + Ts[j0 * cx + i1] * fu) * (1 - fv) + (Ts[j1 * cx + i0] * (1 - fu) + Ts[j1 * cx + i1] * fu) * fv); }
+  return out; }
+
+/* the shape of the water: where land is (positive inside it, mm from the shore) and the things standing in it */
+const SCENES = {
+  open:    { label: 'Open water', land: () => -99 },
+  shore:   { label: 'One bank', land: (x, y, P, W) => 9 - y },
+  corner:  { label: 'Bank on two sides', land: (x, y) => Math.max(9 - y, 9 - x) },
+  channel: { label: 'Channel', land: (x, y, P, W) => Math.abs(y - W / 2) - P.width / 2 },
+  turn:    { label: 'Channel, turning', land: (x, y, P, W) => { const c = W / 2, h = P.width / 2, a = Math.max(Math.abs(y - c) - h, x - c - h), b = Math.max(Math.abs(x - c) - h, c - h - y); return Math.min(a, b); } },
+  tee:     { label: 'Channel, a T', land: (x, y, P, W) => { const c = W / 2, h = P.width / 2; return Math.min(Math.abs(y - c) - h, Math.max(Math.abs(x - c) - h, c - y)); } },
+  mouth:   { label: 'Channel into open water', land: (x, y, P, W) => Math.min(Math.abs(y - W / 2) - P.width / 2, W * 0.5 - x) },
+  pond:    { label: 'Pond', land: (x, y, P, W) => Math.hypot(x - W / 2, y - W / 2) - W * 0.38 },
+  bay:     { label: 'Bay', land: (x, y, P, W) => Math.max(8 - y, 8 - x, x - (W - 8)) },
+};
+function build(P) {
+  const t0 = performance.now(), W = P.size * SQ, nx = Math.round(W / CELL) + 1, ny = nx, nn = nx * ny, F = { nx, ny, nn, W }, S = SCENES[P.scene], seed = P.seed | 0, rng = rngOf(seed, 1);
+  const X = k => (k % nx) * CELL, Y = k => Math.floor(k / nx) * CELL;
+  /* the land: the scene's shape, its shore wobbling 1.5 mm */
+  const wob = noise(F, hash2(seed, 11), 5), sd = new Float64Array(nn); for (let k = 0; k < nn; k++) sd[k] = S.land(X(k), Y(k), P, W) + (P.scene === 'open' ? 0 : 0.6 * wob[k]);
+  const landMask = new Uint8Array(nn), thing = new Uint8Array(nn), thingH = new Float64Array(nn); for (let k = 0; k < nn; k++) landMask[k] = sd[k] > 0 ? 1 : 0;
+  /* the rocks: each set where the water is widest among a few tries, clear of the rocks before it */
+  { const dl = distance(F, landMask), anyLand = landMask.some(x => x), rr = rngOf(seed, 7), placed = [];
+    for (let r = 0; r < P.rocks; r++) { let best = null; for (let t = 0; t < 40; t++) { const x = rr(4, W - 4), y = rr(4, W - 4), k = Math.round(y / CELL) * nx + Math.round(x / CELL); if (landMask[k]) continue; const room = anyLand ? dl[k] : 99, a = Math.min(rr(2.2, 4.5), room * 0.7); if (a < 1.2) continue; if (placed.some(p => Math.hypot(p.x - x, p.y - y) < p.a + a + 3)) continue; const sc = Math.min(room, 12) + rr(0, 3); if (!best || sc > best.sc) best = { x, y, a, b: a * rr(0.55, 0.85), th: rr(0, Math.PI), sc }; }
+      if (!best) continue; placed.push(best); const c = Math.cos(best.th), s = Math.sin(best.th);
+      for (let k = 0; k < nn; k++) { const dx = X(k) - best.x, dy = Y(k) - best.y, u = (dx * c + dy * s) / best.a, v = (-dx * s + dy * c) / best.b, q = u * u + v * v; if (q < 1.6) { const h = 0.9 * best.b * (1 - q) + 0.3; if (h > thingH[k]) thingH[k] = h; if (q < 1 && !landMask[k]) thing[k] = 1; } } } }
+  const water = new Uint8Array(nn); let anyWater = false; for (let k = 0; k < nn; k++) { water[k] = !landMask[k] && !thing[k] ? 1 : 0; if (water[k]) anyWater = true; }
+  const wm = Float64Array.from(water), wCache = new Map(), smoothIn = (a, sigma) => { let w = wCache.get(sigma); if (!w) { w = blur(wm, nx, ny, sigma / CELL); for (let k = 0; k < nn; k++) if (w[k] < 1e-6) w[k] = 1e-6; wCache.set(sigma, w); } const t = new Float64Array(nn); for (let k = 0; k < nn; k++) t[k] = a[k] * wm[k]; const b = blur(t, nx, ny, sigma / CELL); for (let k = 0; k < nn; k++) b[k] /= w[k]; return b; };
+  /* the distance to the shore: true, and smoothed */
+  const obst = new Uint8Array(nn); let anyObst = false; for (let k = 0; k < nn; k++) { obst[k] = water[k] ? 0 : 1; if (obst[k]) anyObst = true; }
+  let rawD, d; if (anyObst) { rawD = distance(F, obst); d = smoothIn(rawD, K.DIST_SMOOTH); for (let k = 0; k < nn; k++) if (!water[k]) d[k] = 0; } else { rawD = new Float64Array(nn).fill(1e3); d = new Float64Array(nn).fill(1e3); }
+  /* Room: how much of its full size a wave has at each place */
+  let room = null; if (P.room > 0 && anyObst) { const Wd = widthOf(F, rawD), pw = Math.log(K.ROOM_REF / (P.across * K.BAND_LAND[1])) / Math.log(K.ROOM_REF / P.full); room = new Float64Array(nn); for (let k = 0; k < nn; k++) room[k] = 1 - P.room * (1 - Math.min(1, Math.pow(Math.max(Wd[k], 1) / P.full, pw))); }
+  /* the emitters */
+  const dil = new Uint8Array(nn); for (let k = 0; k < nn; k++) { const i = k % nx, j = (k - i) / nx; dil[k] = water[k] || (i > 0 && water[k - 1]) || (i + 1 < nx && water[k + 1]) || (j > 0 && water[k - nx]) || (j + 1 < ny && water[k + nx]) ? 1 : 0; }
+  const sources = [];
+  for (const [kind, src, [st, dec]] of [['land', landMask, K.LAND], ['thing', thing, K.THING]]) { const border = new Uint8Array(nn); let any = false; for (let k = 0; k < nn; k++) if (src[k] && dil[k]) { border[k] = 1; any = true; } if (!any) continue;
+    let dd = smoothIn(geodesic(F, border, water), 1.2);
+    if (kind === 'land') { const levels = [0], fields = [dd]; for (const sg of K.ROUND_SIGMAS) { levels.push(sg); fields.push(smoothIn(dd, sg)); } const o = new Float64Array(nn);
+      for (let k = 0; k < nn; k++) { const want = K.ROUND_K * dd[k]; let acc = 0, ws = 0; for (let q = 0; q < levels.length; q++) { const lv = levels[q], w = Math.exp(-(((want - lv) / (0.5 * Math.max(lv, 2))) ** 2)); acc += w * fields[q][k]; ws += w; } o[k] = acc / Math.max(ws, 1e-9); } dd = o; }
+    sources.push({ strength: kind === 'thing' ? st * (1 + 2 * P.rings) : st, decay: dec, d: dd, kind }); }
+  const corners = [];
+  for (const [cx, cy] of [[0, 0], [W, 0], [0, W], [W, W]]) { let wet = 0, all = 0; for (let j = 0; j < ny; j++) { const y = j * CELL; if (Math.abs(y - cy) >= 2) continue; for (let i = 0; i < nx; i++) { const x = i * CELL; if (Math.abs(x - cx) >= 2) continue; all++; wet += water[j * nx + i]; } }
+    if (wet > 0.5 * all) { const dd = new Float64Array(nn); for (let k = 0; k < nn; k++) dd[k] = Math.hypot(X(k) - cx, Y(k) - cy); corners.push({ strength: K.CORNER[0] * rng(0.8, 1.2), decay: K.CORNER[1], d: dd, kind: 'corner' }); } }
+  { let land = 0, per = 0; for (let k = 0; k < nn; k++) { const i = k % nx, j = (k - i) / nx; if (i === 0 || j === 0 || i === nx - 1 || j === ny - 1) { per++; land += landMask[k]; } } const fEnc = Math.min(1, Math.max(0, (land / per - K.ENCLOSE_FREE) / (1 - K.ENCLOSE_FREE))); for (const s of sources) if (s.kind === 'land') s.decay *= 1 - K.ENCLOSE_CUT * fEnc; }
+  if (corners.length < 2) for (let q = 0; q < K.FAR_N; q++) { const th = rng(0, TAU), cx = W / 2 + K.FAR_MM * Math.cos(th), cy = W / 2 + K.FAR_MM * Math.sin(th), dd = new Float64Array(nn); for (let k = 0; k < nn; k++) dd[k] = Math.max(0, Math.hypot(X(k) - cx, Y(k) - cy) - (K.FAR_MM - 45)); corners.push({ strength: K.CORNER[0] * rng(0.8, 1.2), decay: 1e9, d: dd, kind: 'corner' }); }
+  sources.push(...corners);
+  /* the Run: in tight water, ripples that travel through the water from one place where it leaves the tile, their crests from bank to bank */
+  if (P.run > 0 && room) { const per = []; for (let i = 0; i < nx; i++) per.push(i); for (let j = 1; j < ny; j++) per.push(j * nx + nx - 1); for (let i = nx - 2; i >= 0; i--) per.push((ny - 1) * nx + i); for (let j = ny - 2; j >= 1; j--) per.push(j * nx);
+    const mouths = []; let cur = null; for (const k of per) { if (water[k]) { if (!cur) mouths.push(cur = []); cur.push(k); } else cur = null; } if (mouths.length > 1 && water[per[0]] && water[per[per.length - 1]]) mouths[0].push(...mouths.pop());
+    if (mouths.length) { const rr = rngOf(seed, 31), M = mouths[Math.floor(rr(0, mouths.length - 1e-9))], from = new Uint8Array(nn); for (const k of M) from[k] = 1; sources.push({ strength: 0.9 * P.run, decay: 1e9, d: smoothIn(geodesic(F, from, water), 1.2), kind: 'run' }); } }
+  /* each emitter's train: long round swells and sharpened short riders, of unit spread */
+  const train = (src, si) => { const [lo, hi, g, n] = src.kind === 'land' ? K.BAND_LAND : src.kind === 'thing' ? K.BAND_THING : src.kind === 'run' ? K.BAND_RUN : K.BAND_CORNER, grow = src.kind === 'corner' || src.kind === 'run' ? 0.5 * K.WOBBLE_GROW : K.WOBBLE_GROW, split = Math.sqrt(lo * hi), long = new Float64Array(nn), short = new Float64Array(nn), D = src.d, R = src.kind === 'thing' ? null : room;
+    for (let c = 0; c < n; c++) { const t = n > 1 ? c / (n - 1) : 0, l = Math.exp(Math.log(lo) + t * (Math.log(hi) - Math.log(lo))) * Math.exp(rng(-0.1, 0.1)), run = src.kind === 'run', nz = noise(F, hash2(hash2(seed, 100 + si), c), run ? K.RUN_NOISE : Math.max(1.2 * l, 2.5)), a = Math.pow(l / hi, K.AMP_EXP), ph0 = rng(0, TAU), wl = Math.pow(l / hi, -0.3), out = l >= split ? long : short;
+      const fl_ = K.ROOM_MIN / l; for (let k = 0; k < nn; k++) { const f = R ? Math.max(R[k], fl_) : 1, dk = run ? D[k] + K.RUN_BOW * Math.min(d[k], 8) : D[k], wobk = run ? K.RUN_WOBBLE * l * f : (K.EMIT_WOBBLE + grow * Math.min(dk, 80) * wl) * f, dw = Math.max(0, dk + wobk * nz[k]) / f, ph = g > 0 ? Math.log1p(g * dw) / (g * l) : dw / l; out[k] += a * Math.cos(TAU * ph + ph0); } }
+    const sharp = (u, kk) => { const sd_ = meanStd(u)[1] + 1e-12, o = new Float64Array(nn); for (let k = 0; k < nn; k++) { const v = 2.5 * Math.tanh(u[k] / sd_ / 2.5); o[k] = (v + kk * 0.5 * (v * v - 1)) * sd_; } return o; };
+    const A = sharp(long, K.LONG_SHARP), B = sharp(short, K.SHORT_SHARP), o = new Float64Array(nn); for (let k = 0; k < nn; k++) o[k] = A[k] + B[k]; const [m, sd_] = meanStd(o); for (let k = 0; k < nn; k++) { o[k] = (o[k] - m) / (sd_ + 1e-12); if (R && P.follow > 0) o[k] *= Math.pow(R[k], P.follow); } return o; };
+  /* the relief: near a strong emitter its own train, far from every bank and thing the chaos of all of them */
+  const landSrc = sources.find(s => s.kind === 'land'), lg = landSrc ? gradient(F, landSrc.d) : null, num = new Float64Array(nn), den = new Float64Array(nn), lin = new Float64Array(nn), w2 = new Float64Array(nn), order = new Float64Array(nn);
+  sources.forEach((src, si) => { const wt = new Float64Array(nn); for (let k = 0; k < nn; k++) wt[k] = src.strength * Math.exp(-src.d[k] / src.decay);
+    if (src.kind === 'run') for (let k = 0; k < nn; k++) wt[k] = src.strength * (1 - room[k]);
+    if (src.kind === 'land' && P.run > 0 && room) for (let k = 0; k < nn; k++) wt[k] = src.strength * Math.exp(-src.d[k] / (src.decay * (1 - P.run * (1 - room[k]))));   /* where the Run is, the bank's own waves reach less far */
+    if (src.kind === 'thing') { for (let k = 0; k < nn; k++) wt[k] *= K.THING_GAIN; if (lg) { const rg = gradient(F, src.d); for (let k = 0; k < nn; k++) { const down = Math.min(1, Math.max(0, lg[0][k] * rg[0][k] + lg[1][k] * rg[1][k])); wt[k] *= 1 + K.WAKE * down * Math.exp(-src.d[k] / (2.5 * src.decay)); } } }
+    const tr = train(src, si); for (let k = 0; k < nn; k++) { const wk = wt[k], p = Math.pow(wk, K.EMIT_SHARP); num[k] += p * tr[k]; den[k] += p; lin[k] += wk * tr[k]; w2[k] += wk * wk; if (src.kind !== 'corner') order[k] = Math.max(order[k], Math.min(wk, 1)); } });
+  const z = new Float64Array(nn); { const wet = []; for (let k = 0; k < nn; k++) { const dom = num[k] / Math.max(den[k], 1e-12), chaos = lin[k] / Math.max(Math.sqrt(w2[k]), 1e-9), c = smooth((order[k] - K.ORDER[0]) / (K.ORDER[1] - K.ORDER[0])); z[k] = (c * dom + (1 - c) * chaos) * (K.FAR_AMP + (1 - K.FAR_AMP) * c); if (water[k]) wet.push(z[k]); }
+    const m = meanStd(wet)[0], fl = -K.TROUGH, kk = 0.25; for (let k = 0; k < nn; k++) { const a = (z[k] - m) * K.AMP, soft = fl + kk * Math.log1p(Math.exp((a - fl) / kk)), lip = K.LIP * Math.exp(-(((d[k] - K.LIP_D) / 0.5) ** 2)); z[k] = (water[k] ? soft : 0) + lip; } }
+  /* the tide, the calm toward a shore and the tile's edge, and the edge's own shape */
+  const tideN = noise(F, hash2(seed, 21), K.TIDE_SIGMA), top = new Float64Array(nn), shown = new Float64Array(nn), lam = SQ / 2, org = SQ * 0.5 - lam * 0.25, open = []; let zmin = Infinity, zmax = -Infinity;
+  for (let k = 0; k < nn; k++) { const x = X(k), y = Y(k), e = Math.min(x, W - x, y, W - y), rimF = smooth(e / K.RIM_FADE), b = smooth(1 - e / K.TIDE_EDGE_FADE), fade = smooth(rawD[k] / K.SHORE_FADE), along = Math.min(x, W - x) < Math.min(y, W - y) ? y : x, pin = 0.6 * Math.sin(TAU * (along - org) / lam) * smooth(1 - e / K.RIM_FADE);
+    top[k] = water[k] ? z[k] * rimF * fade + (1 - b) * K.TIDE_RMS * tideN[k] + pin : 0;
+    if (water[k] && rimF > 0.99) { open.push(z[k]); if (z[k] < zmin) zmin = z[k]; if (z[k] > zmax) zmax = z[k]; }
+    const bank = -2.2 + 3.6 * smooth((sd[k] + 0.7) / 1.6) + (sd[k] > 0 ? 0.15 * wob[k] : 0);   /* a stand-in bank: the bed under the water, rising through the shore */
+    shown[k] = Math.max(top[k], bank, thingH[k] > 0 ? thingH[k] - 0.2 : -9); }
+  const [gx, gy] = gradient(F, shown); let slope = 0; for (let k = 0; k < nn; k++) if (water[k] && shown[k] === top[k]) { const s = Math.hypot(gx[k], gy[k]); if (s > slope) slope = s; }
+  return { F, shown, top, water, landMask, thing, stats: { min: zmin, max: zmax, rms: meanStd(open)[1], slope: Math.atan(slope) * 180 / Math.PI, ms: performance.now() - t0, anyWater } };
+}
+
+// ---------- the page ----------
+const SETTINGS = [
+  { group: 'The water' },
+  { key: 'scene', label: 'Shape', choices: Object.entries(SCENES).map(([k, v]) => [k, v.label]), def: 'channel' },
+  { key: 'width', label: 'Channel', min: 4, max: 30, step: 0.5, def: 11.5, unit: ' mm' },
+  { key: 'rocks', label: 'Rocks', min: 0, max: 4, step: 1, def: 1 },
+  { key: 'size', label: 'Squares', min: 1, max: 3, step: 1, def: 1 },
+  { key: 'seed', label: 'Seed', min: 1, max: 99, step: 1, def: 62 },
+  { group: 'Under trial (0 is today)' },
+  { key: 'room', label: 'Room', min: 0, max: 1, step: 0.05, def: 0 },
+  { key: 'full', label: 'Full at', min: 15, max: 60, step: 1, def: 30, unit: ' mm' },
+  { key: 'across', label: 'Across', min: 2, max: 8, step: 0.5, def: 5 },
+  { key: 'follow', label: 'Height', min: 0, max: 1, step: 0.05, def: 0.7 },
+  { key: 'rings', label: 'Rings', min: 0, max: 1, step: 0.05, def: 0 },
+  { key: 'run', label: 'Run', min: 0, max: 1, step: 0.05, def: 0 },
+];
+const TRIAL = { room: 1, rings: 0.5, run: 1 }, state = { paint: 'water' }; for (const s of SETTINGS) if (s.key) state[s.key] = s.def;
+const $ = id => document.getElementById(id); $('c-min').textContent = K.ROOM_MIN;
+{ const panel = $('panel'); let html = '';
+  for (const s of SETTINGS) { if (s.group) { html += `<h3>${s.group}</h3>`; if (s.group.startsWith('Under')) html += `<div class="seg"><button id="b-today">Today</button><button id="b-trial">Trial</button></div>`; continue; }
+    html += s.choices ? `<div class="row"><label for="i-${s.key}">${s.label}</label><select id="i-${s.key}">${s.choices.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`
+      : `<div class="row"><label for="i-${s.key}">${s.label}</label><input type="range" id="i-${s.key}" min="${s.min}" max="${s.max}" step="${s.step}"><output id="o-${s.key}"></output></div>`; }
+  html += `<h3>Paint</h3><div class="seg"><button data-paint="water">Water</button><button data-paint="plain">Plain grey</button></div>`;
+  panel.innerHTML = html; }
+const sync = () => { for (const s of SETTINGS) { if (!s.key) continue; $('i-' + s.key).value = state[s.key]; const o = $('o-' + s.key); if (o) o.textContent = state[s.key] + (s.unit || ''); }
+  for (const b of document.querySelectorAll('[data-paint]')) b.setAttribute('aria-pressed', b.dataset.paint === state.paint ? 'true' : 'false');
+  $('b-today').setAttribute('aria-pressed', state.room === 0 && state.rings === 0 && state.run === 0 ? 'true' : 'false'); $('b-trial').setAttribute('aria-pressed', state.room === TRIAL.room && state.rings === TRIAL.rings && state.run === TRIAL.run ? 'true' : 'false'); };
+// drawing
+const renderer = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: true, preserveDrawingBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 4 / 3, 1, 2000), controls = new THREE.OrbitControls(camera, $('cv'));
+scene.background = new THREE.Color(0xD9E0EB); scene.add(new THREE.HemisphereLight(0xffffff, 0x8892a0, 0.55)); const sun = new THREE.DirectionalLight(0xffffff, 0.95); scene.add(sun);
+let mesh = null, last = null, curW = 35;
+const cam = which => { const W = curW, c = W / 2; controls.target.set(c, 0, c); if (which === 'top') camera.position.set(c, W * 2.3, c + 0.01); else if (which === 'low') camera.position.set(c - W * 0.25, W * 0.55, c + W * 1.75); else { controls.target.set(c, 0, c); camera.position.set(c - W * 0.35, W * 0.42, c + W * 0.95); } sun.position.set(c - W * 1.2, W * 0.9, c - W * 0.8); controls.update(); draw(); };
+const draw = () => renderer.render(scene, camera); controls.addEventListener('change', draw);
+const fit = () => { const v = $('view'), w = v.clientWidth, h = v.clientHeight; renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); draw(); };
+new ResizeObserver(fit).observe($('view'));
+function show(w) { const { F, shown, top, water, thing } = w, { nx, ny, nn } = F, pos = new Float32Array(nn * 3), col = new Float32Array(nn * 3), idx = new Uint32Array((nx - 1) * (ny - 1) * 6), plain = state.paint === 'plain';
+  for (let k = 0; k < nn; k++) { const i = k % nx, j = (k - i) / nx, h = shown[k]; pos[3 * k] = i * CELL; pos[3 * k + 1] = h; pos[3 * k + 2] = j * CELL;
+    let c; if (plain) c = [0.72, 0.74, 0.76]; else if (thing[k] || (h > top[k] + 1e-9 && !w.landMask[k] && h > 0.25)) c = [0.55, 0.58, 0.62]; else if (h > top[k] + 1e-9 || !water[k]) c = h > 0.9 ? [0.42, 0.56, 0.24] : [0.47, 0.34, 0.24]; else { const t = Math.min(1, Math.max(0, (h + 1.1) / 2.6)); c = [0.05 + 0.25 * t, 0.42 + 0.33 * t, 0.52 + 0.3 * t]; }
+    col[3 * k] = c[0]; col[3 * k + 1] = c[1]; col[3 * k + 2] = c[2]; }
+  let q = 0; for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) { const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1; idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+  if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); } mesh = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: plain ? 8 : 38, specular: plain ? 0x222222 : 0x55666a })); scene.add(mesh);
+  if (F.W !== curW) { curW = F.W; cam('low'); } draw();
+  const s = w.stats; $('tag').textContent = `${SCENES[state.scene].label.toLowerCase()} · seed ${state.seed}` + (state.room || state.rings || state.run ? ' · trial' : ' · today');
+  $('stats').innerHTML = s.anyWater ? `Relief <b>${s.min.toFixed(2)} to ${s.max.toFixed(2)} mm</b> about calm, spread <b>${s.rms.toFixed(2)} mm</b> &nbsp; Steepest water <b>${s.slope.toFixed(0)}&deg;</b> &nbsp; Made in <b>${s.ms.toFixed(0)} ms</b>` : 'No water in this shape.'; }
+let pending = 0; const update = () => { sync(); clearTimeout(pending); pending = setTimeout(() => { last = build(state); show(last); }, 30); };
+for (const s of SETTINGS) if (s.key) $('i-' + s.key).addEventListener('input', e => { state[s.key] = s.choices ? e.target.value : +e.target.value; update(); });
+for (const b of document.querySelectorAll('[data-paint]')) b.addEventListener('click', () => { state.paint = b.dataset.paint; sync(); if (last) show(last); });
+for (const b of document.querySelectorAll('[data-cam]')) b.addEventListener('click', () => cam(b.dataset.cam));
+$('b-today').addEventListener('click', () => { state.room = 0; state.rings = 0; state.run = 0; update(); }); $('b-trial').addEventListener('click', () => { Object.assign(state, TRIAL); update(); });
+fit(); cam('low'); update();
+</script>
