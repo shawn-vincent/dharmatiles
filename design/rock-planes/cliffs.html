@@ -448,7 +448,7 @@ function cutSolid(poly, pl) {
       if (da <= eps) { vs.push(a); if (da > -eps) cap.push(a); }
       if ((da < -eps && dc > eps) || (da > eps && dc < -eps)) { const t = da / (da - dc), p = [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, a[2] + (c[2] - a[2]) * t]; vs.push(p); cap.push(p); }
     }
-    const vd = dedupe(vs, 1e-7); if (vd.length >= 3) { const g = { n: f.n, b: f.b, role: f.role, verts: vd }; if (f.kind !== undefined) g.kind = f.kind; out.push(g); }
+    const vd = vs; if (vd.length >= 3) {   /* (no two of these can be one place: a crossing lies more than eps along its edge from the corner kept) */ const g = { n: f.n, b: f.b, role: f.role, verts: vd }; if (f.kind !== undefined) g.kind = f.kind; out.push(g); }
   }
   const cp = dedupe(cap, 1e-6);
   if (cp.length >= 3) out.push({ n: pl.n, b: pl.b, role: pl.role, verts: orderAround(cp, pl.n) });
@@ -2155,7 +2155,7 @@ function roughen(V, T, TK, TN, seed, hidAt, nearAt) {
     { const c2 = cx * cx + cy * cy + cz * cz; if (L < 1e-18 || c2 > 9e-4 * L || c2 > 0.01 * L * L || vs[b] !== 1) continue; } const u = (ux * vx + uy * vy + uz * vz) / L; X[b3] = X[a3] + u * (X[c3] - X[a3]); X[b3 + 1] = X[a3 + 1] + u * (X[c3 + 1] - X[a3 + 1]); X[b3 + 2] = X[a3 + 2] + u * (X[c3 + 2] - X[a3 + 2]); moved[b] = 1; }
   /* back as the caller keeps them: a corner that did not move is the one it was */
   for (let i = 0; i < nV; i++) if (i >= V.length || moved[i]) V[i] = [X[3 * i], X[3 * i + 1], X[3 * i + 2]]; T.length = 0; for (let i = 0; i < 3 * nT; i++) T.push(I[i]);
-  for (let t = 0; t < nT; t++) { if (S[t] === 1) continue; const a = I[3 * t], b = I[3 * t + 1], c = I[3 * t + 2]; if (!moved[a] && !moved[b] && !moved[c]) continue; const p = V[a], q = V[b], r = V[c], n = cross(sub(q, p), sub(r, p)), l = len(n); if (l > 1e-12) TN[t] = mul(n, 1 / l); }
+  for (let t = 0; t < nT; t++) { if (S[t] === 1) continue; const a = I[3 * t], b = I[3 * t + 1], c = I[3 * t + 2]; if (!moved[a] && !moved[b] && !moved[c]) continue; const a3 = 3 * a, b3 = 3 * b, c3 = 3 * c, ux = X[b3] - X[a3], uy = X[b3 + 1] - X[a3 + 1], uz = X[b3 + 2] - X[a3 + 2], vx = X[c3] - X[a3], vy = X[c3 + 1] - X[a3 + 1], vz = X[c3 + 2] - X[a3 + 2], n0 = uy * vz - uz * vy, n1 = uz * vx - ux * vz, n2 = ux * vy - uy * vx, l = Math.hypot(n0, n1, n2); if (l > 1e-12) TN[t] = [n0 / l, n1 / l, n2 / l]; }
 }
 function surfaceWall(w, seed) {
   const cracked = w.stones.some(s => s.cut && s.cut.length), t0 = now(); if (!(FLAKE.hi > 0) && !cracked && !(NOISE.amp > 0)) return null;
@@ -2380,7 +2380,7 @@ function surfaceWall(w, seed) {
               for (let i = 1; i < X.planes.length && ok; i++) if (dot(X.planes[i].n, K.n) > -0.3) ok = false; if (!ok) break;
               for (let i = 1; i < X.planes.length; i++) { const W = piece(K, X, i); if (W === 'down') { ok = false; break; } if (W) { if (inAir(W, K)) { nAir++; continue; } made.push(W); if (!n0) n0 = K.n; else if (dot(n0, K.n) < 1 - 1e-9) { ok = false; break; } } } if (!ok) break; }   /* (and the steps that reach it lie on one face: let down along two normals they would not meet) */
             if (!ok) { nNoFollow++; continue; } for (const W of made) { cutters.push(W); nFollow++; } } } } }
-    const emit = (V_, T_, TK_, TN_) => { if (NOISE.amp > 0) roughen(V_, T_, TK_, TN_, seed, x => { for (let q = 0; q < nb.length; q++) if (inside(nb[q], x, -0.05)) return true; return false; }, x => { for (let q = 0; q < nb.length; q++) if (inside(nb[q], x, 0.6)) return true; return false; }); const out = []; for (let t = 0; t < TK_.length; t++) { const a = V_[T_[3 * t]], b = V_[T_[3 * t + 1]], c = V_[T_[3 * t + 2]], l = len(cross(sub(b, a), sub(c, a))); out.push({ v: [a, b, c], n: TN_[t], kind: TK_[t], area: l / 2, mesh: true }); }
+    const emit = (V_, T_, TK_, TN_) => { if (NOISE.amp > 0) roughen(V_, T_, TK_, TN_, seed, x => { for (let q = 0; q < nb.length; q++) if (inside(nb[q], x, -0.05)) return true; return false; }, x => { for (let q = 0; q < nb.length; q++) if (inside(nb[q], x, 0.6)) return true; return false; }); const out = []; for (let t = 0; t < TK_.length; t++) { const a = V_[T_[3 * t]], b = V_[T_[3 * t + 1]], c = V_[T_[3 * t + 2]], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], l = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); out.push({ v: [a, b, c], n: TN_[t], kind: TK_[t], area: l / 2, mesh: true }); }
       nTri += out.length; nVert += V_.length; st.flaked = out.length; Object.defineProperty(st, 'faces', { value: out, writable: true, configurable: true, enumerable: true }); };
     /* a stone nothing cuts keeps its faces as carved (as triangles, when the Noise is to move them) */
     nCutters += cutters.length; if (!cutters.length) { if (NOISE.amp > 0) { const T_ = [], TK_ = [], TN_ = []; for (const [k, ids] of loops) for (let q = 1; q + 1 < ids.length; q++) { T_.push(ids[0], ids[q], ids[q + 1]); TK_.push(PL[k].kind); TN_.push(PL[k].n); } emit(P.slice(), T_, TK_, TN_); } return; }
