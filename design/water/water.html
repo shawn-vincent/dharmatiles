@@ -53,7 +53,7 @@ ol.how { max-width: 78ch; padding-left: 20px; } ol.how li { margin: 6px 0; }
 </style>
 <main>
   <h1>Water on the Bench</h1>
-  <p class="lede">The tile water, in a page of its own: Round 2 first, then today&rsquo;s swells and chaos as the program makes them and the earlier looks, on any shape of water. Heights are true: nothing is exaggerated.</p>
+  <p class="lede">The tile water, in a page of its own: Round 3 first, Round 2 beside it, then today&rsquo;s swells and chaos as the program makes them and the earlier looks, on any shape of water. Heights are true: nothing is exaggerated.</p>
   <div class="bench">
     <div>
       <div class="view" id="view"><canvas id="cv"></canvas><div class="tag" id="tag"></div>
@@ -64,7 +64,7 @@ ol.how { max-width: 78ch; padding-left: 20px; } ol.how li { margin: 6px 0; }
   </div>
 
   <h2>What is under trial</h2>
-  <p class="note"><b>Round 2</b> is the page&rsquo;s first look. It is one water: tight and open water come from the same steps, so a mouth or a T has no seam. Water is calm unless something makes it move.</p>
+  <p class="note"><b>Round 3</b> is the page&rsquo;s first look. It is one water: tight and open water come from the same steps, so a mouth or a T has no seam. All of it moves a little, and more where something drives it: a breeze or a current. <b>Round 2</b> is the same water calm except where a cause is strongest; it differs from Round 3 only in the ways said after this list.</p>
   <ol class="how">
     <li><b>Width sets height.</b> The width of the water at a place is the widest circle of water over it. Under 18 mm wide, today&rsquo;s bank swells count for nothing; they come back in full by 36 mm, so open water keeps today&rsquo;s corner swells and their chaos, calmer near things. Things send no rings. Ripples are as tall as an eighteenth of the width, held to 0.45 to 0.6 mm from trough to crest (two to three layers).</li>
     <li><b>Causes.</b> <b>Cause</b> picks them. A <b>breeze</b> blows the way the water runs farthest (along a channel). It leaves glass for the first few mm past an upwind bank or rock, then lays wavelets in patches drawn out along the wind. A <b>current</b> runs from the narrowest place the water leaves the tile. It is fastest where the water is narrow and toward the outside of a bend. There it stands in riffles: crests across the flow, with fainter crests at 30&deg; that break them into short diamonds, and glides between. <b>Auto</b> is a current where the water runs through the tile, else a breeze. <b>Still</b> is glass with only the shore lip.</li>
@@ -73,7 +73,14 @@ ol.how { max-width: 78ch; padding-left: 20px; } ol.how li { margin: 6px 0; }
     <li><b>Rocks.</b> In a current a rock has a raised pillow on its upstream face, a V of two crests trailing at 20&deg;, and a calm pocket behind it. In still water or a breeze it has only the lip, and calm in its lee.</li>
     <li><b>The tile&rsquo;s edge.</b> Near a corner the two sides&rsquo; edge shapes are blended, each exact on its own side, so no crease runs in along the diagonal. The calm toward the edge wobbles between 2.5 and 6 mm deep, so it does not draw a box.</li>
   </ol>
-  <p class="note">At <b>Amount</b> 0 Round 2 is calm water with only the lip and the edge&rsquo;s shape. The line under the stats takes the review&rsquo;s measures on any look, on water at least 1.5 mm from shore and 4 mm from the tile&rsquo;s edge. Local relief is the 5 to 95% spread of height above a 3 mm blur. Textured is the share where the highest and lowest of that height within 1.2 mm differ by more than one 0.2 mm layer.</p>
+  <p class="note">How Round 3 differs from Round 2:</p>
+  <ol class="how">
+    <li><b>Texture everywhere.</b> The share set by <b>Texture</b> gets ripples at full height. The rest gets fainter ripples, 55% as tall, except in a breeze&rsquo;s lee, a rock&rsquo;s pocket and the shore, with a soft edge between the two. Glass with marks on it reads as resin, not as water.</li>
+    <li><b>A riffle is a field of broken crests.</b> Its trains run longer along the flow. Each crest bends along its length, lags more at the banks, and breaks into pieces, and the spacing wanders by about half. So a channel reads as running water from end to end, never as a ladder.</li>
+    <li><b>Ripples in tight water are taller.</b> No crest is lower than 0.55 mm, so a 6 mm ditch still shows its ripples.</li>
+    <li><b>Wide water&rsquo;s swells are lower.</b> Today&rsquo;s corner swells and chaos count 55% as much, and one bank&rsquo;s swell at most 40%, so the wavelets on them show and the water does not read as melted.</li>
+  </ol>
+  <p class="note">At <b>Amount</b> 0 Rounds 2 and 3 are calm water with only the lip and the edge&rsquo;s shape. The line under the stats takes the review&rsquo;s measures on any look, on water at least 1.5 mm from shore and 4 mm from the tile&rsquo;s edge. Local relief is the 5 to 95% spread of height above a 3 mm blur. Textured is the share where the highest and lowest of that height within 1.2 mm differ by more than one 0.2 mm layer.</p>
   <p class="note">The earlier looks are kept to compare. Each is today&rsquo;s water, calmed where the water is tight, with a pattern laid over it; at <b>Amount</b> 0 each is today&rsquo;s water exactly.</p>
   <ol class="how">
     <li><b>Still pond:</b> a broad soft swell, broken lapping off each bank, and wide rings round each thing.</li>
@@ -217,23 +224,31 @@ function lookCtx(c) { const { F } = c, { nn } = F, ts = c.sources.find(s => s.ki
 /* the share of the ranked values at or below each node's: a field turned into 0..1 by where it stands among the water's own values, so a share of the water can be chosen exactly */
 function rankIn(C, water, inR) { const n0 = inR.reduce((s, x) => s + x, 0), v = new Float64Array(n0); let q = 0; for (let k = 0; k < C.length; k++) if (inR[k]) v[q++] = C[k]; v.sort();
   const p = new Float64Array(C.length); if (!n0) return p; for (let k = 0; k < C.length; k++) { if (!water[k]) continue; let lo = 0, hi = n0; const x = C[k]; while (lo < hi) { const m = (lo + hi) >> 1; if (v[m] < x) lo = m + 1; else hi = m; } p[k] = lo / n0; } return p; }
+/* the two rounds are one water with these settings. Round 2: texture only in the chosen share, with a sharp edge. Round 3: the chosen share at full height, and a floor of fainter ripples (floor of the full) everywhere else but a breeze's lee, a rock's pocket and the shore, with a soft edge (edge, in rank) between them; riffle trains longer (train, mm of flow per noise step) and crests bowed more downstream at the banks (bow); a single bank's swell counts less (landMax); a riffle's crests bent more along their length (kink, radians), their spacing drifting more along the flow (drift) and broken into shorter pieces (gaps, the share of a crest's height that comes and goes in patches, gapK how sharply); today's swells in wide water lower (swell, of today's), so the wavelets on them show; and the lowest crest height (hc0, mm) higher, so a ditch's ripples read */
+const ROUND = { r2: { p: 'r2', floor: 0, edge: 0.02, train: 16, bow: 0.15, landMax: 0.75, kink: 0.7, drift: 2, gaps: 0.5, gapK: 0.9, swell: 1, hc0: 0.45 }, r3: { p: 'r3', floor: 0.55, edge: 0.12, train: 28, bow: 0.5, landMax: 0.4, kink: 1.5, drift: 3, gaps: 0.8, gapK: 1.2, swell: 0.55, hc0: 0.55 } };
 const LOOKS = {
+  r3: { label: 'Round 3', amount: 'r3Amt', whole: true,
+    help: 'Water that moves everywhere a little and more where something drives it: faint ripples over all of it but the lee of a bank and the pocket behind a rock, full ripples where the breeze or the current is strongest, a V behind each rock in a current. Heights follow the water\u2019s width, in true mm.',
+    controls: [{ key: 'r3Cause', label: 'Cause', choices: [['auto', 'Auto'], ['breeze', 'Breeze'], ['current', 'Current'], ['both', 'Breeze and current'], ['still', 'Still']], def: 'auto' },
+      { key: 'r3Amt', label: 'Amount', min: 0, max: 1, step: 0.05, def: 1 }, { key: 'r3Share', label: 'Texture', min: 0, max: 70, step: 5, def: 35, unit: '%' }, { key: 'r3Space', label: 'Crests', min: 2.5, max: 5, step: 0.25, def: 3.25, unit: ' mm' }],
+    make(c) { return LOOKS.r2.make(c, ROUND.r3); } },
   r2: { label: 'Round 2', amount: 'r2Amt', whole: true,
     help: 'Calm by default. Texture only where something makes it: a breeze in patches past the lee of the banks, the fast thread of a current, a V behind each rock in a current. Heights follow the water’s width, in true mm.',
     controls: [{ key: 'r2Cause', label: 'Cause', choices: [['auto', 'Auto'], ['breeze', 'Breeze'], ['current', 'Current'], ['both', 'Breeze and current'], ['still', 'Still']], def: 'auto' },
       { key: 'r2Amt', label: 'Amount', min: 0, max: 1, step: 0.05, def: 1 }, { key: 'r2Share', label: 'Texture', min: 0, max: 70, step: 5, def: 35, unit: '%' }, { key: 'r2Space', label: 'Crests', min: 2.5, max: 5, step: 0.25, def: 3.25, unit: ' mm' }],
     /* Round 2 is one water, not today's plus a pattern (its width is blurred 4 mm, since the measure's square windows leave square steps that would draw a box in the swells): today's swells are kept only where the water is wide, everything else is laid in mm by causes. It is made at Amount 0 too, where it is calm. */
-    make(c) { const { F, A, P, water, X, Y, W, d, rawD } = c, { nx, ny, nn } = F, Wd = c.smoothIn(c.width, 4), N = c.near, sp = P.r2Space, share = P.r2Share / 100, cause = P.r2Cause;
+    make(c, V = ROUND.r2) { const { F, A, P, water, X, Y, W, d, rawD } = c, { nx, ny, nn } = F, Wd = c.smoothIn(c.width, 4), N = c.near, sp = P[V.p + 'Space'], share = P[V.p + 'Share'] / 100, cause = P[V.p + 'Cause'];
       /* Auto: a current where the water runs through the tile (it leaves by two places or more), else a breeze */
       const runs = cause === 'auto' && c.flow && c.flow.n >= 2, blow = cause === 'breeze' || cause === 'both' || (cause === 'auto' && !runs), fl = cause === 'current' || cause === 'both' || runs ? c.flow : null;
       /* today's swells: no weight in water under 18 mm wide (a channel's bank rolls run along it, not across), whole from 36 mm; calmer near things. The bank's own emitter fades out more slowly, to 50 mm, and never counts more than three quarters, so beside one bank the corners and their chaos lead, not one lengthwise roll */
       const sw = new Float64Array(nn), landW = new Float64Array(nn), base = new Float64Array(nn), tide = new Float64Array(nn);
-      for (let k = 0; k < nn; k++) { sw[k] = smooth((Wd[k] - 18) / 18); landW[k] = 0.75 * smooth((Wd[k] - 20) / 30); base[k] = A * sw[k] * (1 - 0.6 * N[k]); tide[k] = A * sw[k]; }
+      for (let k = 0; k < nn; k++) { sw[k] = smooth((Wd[k] - 18) / 18); landW[k] = V.landMax * smooth((Wd[k] - 20) / 30); base[k] = A * V.swell * sw[k] * (1 - 0.6 * N[k]); tide[k] = A * sw[k]; }
       /* the crest height this water can carry, mm from trough to crest: an eighteenth of its width, held to 2 to 3 layers */
-      const Hc = new Float64Array(nn); for (let k = 0; k < nn; k++) Hc[k] = Math.min(0.6, Math.max(0.45, Wd[k] / 18));
+      const Hc = new Float64Array(nn); for (let k = 0; k < nn; k++) Hc[k] = Math.min(0.6, Math.max(V.hc0, Wd[k] / 18));
       const inR = new Uint8Array(nn); for (let k = 0; k < nn; k++) { const x = X(k), y = Y(k); inR[k] = water[k] && rawD[k] > 1 && Math.min(x, W - x, y, W - y) >= 4 ? 1 : 0; }
       const rr = rngOf(c.seed, 201), extra = new Float64Array(nn);
       let pw = null, pc = null, windTex = null, curTex = null, pocket = new Float64Array(nn);
+      const floor = new Float64Array(nn); for (let k = 0; k < nn; k++) floor[k] = 1 - 0.6 * N[k];   /* where the texture's floor may lie: everywhere, less near things, and (set below) not in a breeze's lee */
       /* the breeze: from the way the water runs farthest (its fetch, sampled), so along a channel; then wavelets of many lengths about it, each in its own packets (most within 40 degrees, some to 60), so crests vary in length and way and never line up as sand does */
       if (blow) { const MAXF = 30, st = 0.5, fetchOf = (k, cx, cy) => { let px = X(k), py = Y(k), f = 0; for (; f < MAXF; f += st) { px += cx * st; py += cy * st; if (px < 0 || py < 0 || px > W || py > W) return MAXF; if (!water[Math.round(py / CELL) * nx + Math.round(px / CELL)]) return f; } return MAXF; };
         let th = 0, bestS = -1; for (let q = 0; q < 12; q++) { const a = q * TAU / 12, cx = Math.cos(a), cy = Math.sin(a); let s = 0, n = 0; for (let k = 0; k < nn; k += 7) if (water[k]) { s += fetchOf(k, cx, cy); n++; } s = s / Math.max(n, 1) * (1 + 0.04 * rr(0, 1)); if (s > bestS) { bestS = s; th = a; } }
@@ -242,6 +257,7 @@ const LOOKS = {
         /* cat's paws: patches drawn out along the wind; glassy for the first few mm past an upwind bank or rock */
         for (let k = 0; k < nn; k++) { if (!water[k]) continue; const x = X(k), y = Y(k), u = x * cx + y * cy, v = -x * cy + y * cx; Cw[k] = smooth((fs[k] - 2.5) / 8) * (0.5 + 0.5 * (0.8 * pg(u / 16, v / 8) + 0.3 * pg2(u / 6, v / 4))); }
         pw = rankIn(Cw, water, inR);
+        if (!fl) for (let k = 0; k < nn; k++) floor[k] *= smooth((fs[k] - 2.5) / 8);   /* glass past an upwind bank, unless a current moves it */
         const waves = []; for (let q = 0; q < 9; q++) { const a = th + Math.PI + 0.8 * (rr(-1, 1) + rr(-1, 1)) / 2 * 1.4, l = sp * Math.exp(rr(-0.28, 0.28)); waves.push({ ux: Math.cos(a), uy: Math.sin(a), l, ph: rr(0, TAU), env: perlin(hash2(c.seed, 210 + q)) }); }
         const warp = perlin(hash2(c.seed, 204)); windTex = new Float64Array(nn);
         for (let k = 0; k < nn; k++) { if (!water[k]) continue; const x = X(k), y = Y(k), fine = 1 - 0.3 * N[k], wp = 0.5 * warp(x / 4, y / 4); let s = 0;   /* finer near things */
@@ -256,12 +272,12 @@ const LOOKS = {
             side = Math.tanh(4 * (gdx[k] * fy[k] - gdy[k] * fx[k]) / g), xc = (1 - Math.min(1, d[k] / half)) * side,   /* -1 at the right bank, 1 at the left, 0 in the middle */
             shift = Math.max(-0.6, Math.min(0.6, -2 * ks[k] * half)),   /* a left turn puts the fast line to the right, the outside */
             speed = weak * Math.min(1.4, Math.pow(12 / Math.max(Wd[k], 3), 0.5));
-          Cc[k] = speed * (0.45 + 0.55 * Math.exp(-(((xc - shift) / 0.7) ** 2))) * (0.1 + 0.9 * smooth(0.5 + 1.1 * pr(G[k] / 16, 0.37)) ** 2);   /* the riffles: bands across the water, strongest on the fast line, with glides between, so the texture comes in compact patches with edges, not thin tapering lines */
+          Cc[k] = speed * (0.45 + 0.55 * Math.exp(-(((xc - shift) / 0.7) ** 2))) * (0.1 + 0.9 * smooth(0.5 + 1.1 * pr(G[k] / V.train, 0.37)) ** 2);   /* the riffles: bands across the water, strongest on the fast line, with glides between, so the texture comes in compact patches with edges, not thin tapering lines */
           /* crests across the flow, bowed downstream at the banks (slower there), each bent a little by its own noise; the spacing is fixed and the bend is a phase, since a spacing that drifts with place tilts every crest far from the mouth */
           /* a riffle's standing waves: one set straight across, and two fainter sets at 30 degrees either way, so the crests cross into short diamonds and break, as they do over a shoal; never a ladder. A crest's length is set by where they meet, and by round patches, never by streaks along the flow (that made plaid) */
-          const s = G[k] + 0.15 * xc * xc * half, xm = xc * half, ph = 0.7 * pv(x / 6, y / 6) + 0.35 * pq(x / 4, y / 4) + 2 * pr(G[k] / 7, 4.1);   /* the last term drifts along the flow only: crest spacing varies within a train by about a third, so a train is never a ladder */
+          const s = G[k] + V.bow * xc * xc * half, xm = xc * half, ph = V.kink * pv(x / 6, y / 6) + 0.35 * pq(x / 4, y / 4) + V.drift * pr(G[k] / 7, 4.1);   /* the last term drifts along the flow only: crest spacing varies within a train by about a third, so a train is never a ladder */
           const dia = 0.55 * smooth((Wd[k] - 6) / 8);   /* the crossing sets only where the water is wide enough for a diamond; in a ditch they would make dots */
-          curTex[k] = (Math.cos(TAU * s / sp + ph) + dia * Math.cos(TAU * (0.87 * s + 0.5 * xm) / (1.15 * sp) + 1.3 * ph + 1.1) + dia * Math.cos(TAU * (0.87 * s - 0.5 * xm) / (1.15 * sp) - 0.8 * ph + 2.3)) * (0.5 + 0.5 * smooth(0.5 + 0.9 * pe(x / 3.5, y / 3.5))); }
+          curTex[k] = (Math.cos(TAU * s / sp + ph) + dia * Math.cos(TAU * (0.87 * s + 0.5 * xm) / (1.15 * sp) + 1.3 * ph + 1.1) + dia * Math.cos(TAU * (0.87 * s - 0.5 * xm) / (1.15 * sp) - 0.8 * ph + 2.3)) * (1 - V.gaps + V.gaps * smooth(0.5 + V.gapK * pe(x / 3.5, y / 3.5))); }
         unitIn(curTex, water); pc = rankIn(Cc, water, inR);
         /* each rock in the current: a pillow on its upstream face, a V of three crests trailing at 20 degrees, and a calm pocket behind it */
         const ta = Math.tan(20 * Math.PI / 180), lv = 0.85 * sp;
@@ -282,7 +298,7 @@ const LOOKS = {
       if (pw || pc) { const p = pw && pc ? rankIn(pw.map((v, k) => Math.max(v, pc[k])), water, inR) : (pw || pc), tx = new Float64Array(nn);
         for (let k = 0; k < nn; k++) { if (!water[k]) continue; const ww = pw && pc ? smooth((pw[k] - pc[k]) / 0.2 + 0.5) : pw ? 1 : 0;
           tx[k] = A * 0.6 * Hc[k] * Math.tanh((ww * (windTex ? windTex[k] : 0) + (1 - ww) * (curTex ? 1.4 * curTex[k] : 0)) / 1.1) * (1 - pocket[k]) * smooth(rawD[k] / 1.2); }   /* crests held to about Hc from trough to crest, and most of them near it: texture is there at its height or not at all (the current's crests, tapering at the ends of a narrow thread, are pushed harder to get there) */
-        const lay = cut => { for (let k = 0; k < nn; k++) extra[k] = wake[k] + (water[k] ? smooth((p[k] - cut + 0.02) / 0.04) * tx[k] : 0); return c.smoothIn(extra, 0.3); },
+        const lay = cut => { for (let k = 0; k < nn; k++) extra[k] = wake[k] + (water[k] ? (V.floor * floor[k] + (1 - V.floor * floor[k]) * smooth((p[k] - cut + V.edge) / (2 * V.edge))) * tx[k] : 0); return c.smoothIn(extra, 0.3); },
           seen = cut => texturedShare(F, lay(cut), water, rawD, c.smoothIn);
         /* a rock's wake counts toward the share, but never leaves the cause's own texture less than 0.6 of it */
         const aim = Math.max(share, 0.6 * share + (fl && c.rocks.length ? texturedShare(F, c.smoothIn(wake, 0.3), water, rawD, c.smoothIn) : 0));
@@ -471,7 +487,7 @@ const SETTINGS = [
   { key: 'run', label: 'Run', min: 0, max: 1, step: 0.05, def: 0 },
 ];
 /* every control: the look first, its own sliders shown only while it is chosen, then the water, then the trial's stages */
-const CONTROLS = [{ group: 'Look' }, { key: 'look', label: 'Look', choices: Object.entries(LOOKS).map(([k, v]) => [k, v.label]), def: 'r2' },
+const CONTROLS = [{ group: 'Look' }, { key: 'look', label: 'Look', choices: Object.entries(LOOKS).map(([k, v]) => [k, v.label]), def: 'r3' },
   ...Object.entries(LOOKS).flatMap(([name, l]) => (l.controls || []).map(c => ({ ...c, look: name }))), ...SETTINGS];
 const state = { paint: 'water' }; for (const s of CONTROLS) if (s.key) state[s.key] = s.def;
 const $ = id => document.getElementById(id); $('c-min').textContent = K.ROOM_MIN;
