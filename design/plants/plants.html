@@ -1,0 +1,546 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plants on the Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one working bench. The model on the plate, its stages beside it (under it on a phone), the numbers, then how it is made. Tokens are the dharmatiles visual system's. */
+:root {
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --plate: #D9E0EB;
+  --bg: #F3F2EC; --panel: #E6EAE1; --raised: #FCFCF8; --line: #C9D1C8; --line-2: #AEBBB0;
+  --ink: #1D2922; --muted: #657168; --accent: #287B62; --on-accent: #F5FFF9; --r: 5px; --r-lg: 10px;
+  --over: #D83A2E; --band: #F08C2A;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font: 800 40px/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 6px; }
+h2 { font: 600 24px/1.1 var(--f-display); text-transform: uppercase; margin: 34px 0 8px; }
+.lede { color: var(--muted); max-width: 70ch; margin: 0 0 16px; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 14px; align-items: start; }
+@media (max-width: 900px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.view { position: relative; background: var(--plate); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+.view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.tag { position: absolute; left: 10px; top: 10px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r); padding: 3px 8px; font: 600 12px var(--f-code); max-width: 55%; }
+.cams { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
+button, select { font: 500 13px var(--f-body); color: var(--ink); background: var(--raised); border: 1px solid var(--line-2); border-radius: var(--r); padding: 6px 10px; min-height: 34px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 12px; min-width: 0; }
+.panel h3 { font: 600 12px var(--f-code); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 4px; }
+.panel h3:first-child { margin-top: 0; }
+.row { display: grid; grid-template-columns: 100px minmax(0, 1fr) 62px; gap: 8px; align-items: center; min-height: 32px; }
+.row label { font-size: 13px; } .row output { font: 12px var(--f-code); text-align: right; white-space: nowrap; }
+.row input[type=range] { width: 100%; min-width: 0; accent-color: var(--accent); }
+.row select { grid-column: 2 / 4; min-width: 0; }
+.seg { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+.stage { border-top: 1px solid var(--line); padding: 4px 0; }
+.stage .row label { font-weight: 600; }
+.stage .num { display: inline-block; width: 18px; font: 600 12px var(--f-code); color: var(--accent); cursor: pointer; user-select: none; }
+.stage .look { padding-left: 18px; display: none; }
+.stage.open .look { display: block; }
+.stage .look .row { grid-template-columns: 82px minmax(0, 1fr) 62px; }
+.stage .look .row label { font-weight: 400; color: var(--muted); }
+.stage .hint { font-size: 12px; color: var(--muted); margin: 0 0 2px 18px; }
+.stats { font: 12px/1.7 var(--f-code); color: var(--muted); margin-top: 10px; } .stats b { color: var(--ink); font-weight: 600; }
+.stats .o { color: var(--band); font-weight: 600; } .stats .r { color: var(--over); font-weight: 600; }
+ol.how { max-width: 78ch; padding-left: 20px; } ol.how li { margin: 6px 0; }
+.note { color: var(--muted); font-size: 13px; max-width: 78ch; }
+code { font: 13px var(--f-code); }
+</style>
+<main>
+  <h1>Plants on the Bench</h1>
+  <p class="lede">Today&rsquo;s grass, the agreed leaf, and plants made of leaves, at true size in mm. Overhang is orange (55 to 65&deg;) and red (past 65&deg;).</p>
+  <div class="bench">
+    <div>
+      <div class="view" id="view"><canvas id="cv"></canvas><div class="tag" id="tag"></div>
+        <div class="cams"><button data-cam="top">Top</button><button data-cam="low">Low</button><button data-cam="close">Close</button></div></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <h2>What the page makes</h2>
+  <ol class="how">
+    <li><b>One blade</b> is today&rsquo;s grass blade: a stack of 0.2 mm layers, each a stroke a whole number of 0.45 mm lines wide (2 at the bottom, widest in the middle, 1 on top). Each layer starts where the rising crest reaches it and stops 0.2 mm short of the one above, so only the top layer reaches the tip. The stroke loses a line every 0.45 mm toward each end, so the ends are points. The stages take these away one by one: all at zero, the blade is a plain box of layers.</li>
+    <li><b>The meadow</b> is today&rsquo;s grass element on a 35 mm square. A flow of directions is laid over the tile: one drifting direction, wandering by <b>Wander</b>, with meanders in phase about 15 mm long. Clearings of bare earth are eye shapes along the flow, set on low ground. Long strands are traced along the flow 1.9 mm apart, and blades are rooted along each strand half a blade apart, so they shingle. Each blade follows the flow from its root and is shortened, never sliced, where it meets the rim, a clearing, a rock or the water. Near the rim the flow turns to run along or toward the edge, never away. Beside a rock blades stand lower. By water a strip of mud is left bare and the grass leans toward the water.</li>
+    <li><b>One leaf</b> is the agreed leaf: a bent strip with an outline (size, width, widest point, tip angle) and a section and bend (lean, arch, curl, cup, roll). Lean tilts it from upright at the root; arch bends it evenly over its length; curl bends it sideways in plan; cup raises the midrib (a roof) or the edges (a bowl). Its root is sunk 0.3 mm.</li>
+    <li><b>One cluster</b> is a plant made of the same leaf. Each leaf in it is set by its <b>start position</b>, its <b>normal</b> (the way it leaves, a turn round the plant and a lean), its <b>length</b>, a <b>shear</b> (a 2D push of its tip) and a <b>roll</b>. A tuft is a fan whose outer leaves lean further and are shorter; a rosette is leaves all round, flat; a flower is an upright stem leaf, two stem leaves and a head of petals; a reed clump is broad thick straps. Today&rsquo;s flower (domes on columns) and today&rsquo;s reeds (tapered stems bent outward) are there too, as the program makes them.</li>
+    <li>Every random job draws from its own seeded stream, keyed by its name and its item, so one control never reshuffles another. A setting drawn at random is a range, low to high.</li>
+  </ol>
+  <h2>What is faithful and what is a stand-in</h2>
+  <p class="note"><b>Faithful ports:</b> the blade mesh (<code>grass/blade.rs</code>: line counts, layer outlines with 17 stations, the end ramps, the soft minimum, the bend limit, the raked bow, the closing ridge, the draped foot); the strands, roots, strays, sprigs, shortening and pressing (<code>grass/fronds.rs</code>, <code>grass/mod.rs</code>); the swaths that set blade length; today&rsquo;s flower (<code>flowers.rs</code>) and reeds (<code>reeds.rs</code>), with the program&rsquo;s constants. <b>Approximations:</b> the noise is the page&rsquo;s own value noise, not the program&rsquo;s blurred white noise, so a seed here is not the program&rsquo;s seed. The meanders are in phase along the drift&rsquo;s mean direction, where the program solves for a coordinate along the local drift. The rim rule keeps the program&rsquo;s turn and pull but picks its side per point, not once per stretch. Starts added along the grass&rsquo;s own edge (at the waterline) are not made, so a few gaps show there. Each blade draws from its own stream, where the program draws them in order from one. The low build&rsquo;s carpet is not shown. <b>Stand-ins:</b> the ground (a rolling relief at 3.4 mm), the rock and the water are only there for the grass to meet. The grass colour, dark at the root and bright at the crest, is paint, like the reference&rsquo;s drybrush; the program gives grass one material. <b>The agreed leaf model</b> is not in the program yet: its cup is a parabola where the design says a circular arc, its thickness is the page&rsquo;s own (never under 0.4 mm) and no wedge is built under a leaning leaf, so what leans past 55&deg; is painted as it is. The flower and reed clusters made of leaves are proposals in the model&rsquo;s words, not today&rsquo;s plants.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+"use strict";
+// ---------- the engine: no page, no drawing ----------
+const SQ = 35, BASE = 3.4, TAU = 2 * Math.PI, D2R = Math.PI / 180;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v, s01 = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+/* the program's constants (grass/*.rs, flowers.rs, reeds.rs), mm */
+const G = {
+  LINE_W: 0.45, LAYER: 0.2, STATIONS: 17, LENS_EXP: 0.6, RAKE: 0.2, RISE_EXP: 2, EMBED: 0.3, RAMP: 0.5, CAP: 0.3, CREST_EASE: 0.1, SOFT: 0.12, BEND_FRACTION: 0.8, DRAPE_SLOPE: 0.12,
+  STRAND_LEN: [15, 30], STRAND_BACK: [0.2, 0.6], STRAND_MARGIN: 8, STRAND_GAP: 0.5, STRAND_LATERAL: 0.3, STEP: 0.25, FROND_DELTA: 4, STRAY_DELTA: [20, 35],
+  SPRIG_PROB: 0.10, SPRIG_LEN: [1.8, 3.0], SPRIG_HW: 0.5, SPRIG_H: 0.6, RIM_INSET: [0.2, 1.5], SOIL_SPILL: [0.8, 3.2], WISP_FRAC: 0.04, WISP_SPILL: 4, FROND_MIN_LEN: 1.5, MIN_ROOT_GAP: 0.1,
+  BANK_REACH: 4, BANK_WANDER: 15, BANK_STRAY: 0.12, BANK_H: [0.65, 1.15], ROOT_EXIT: 10, TUCK: 0.5, SIDE_LOW: 0.5, SIDE: 1.2, SIDE_INNER: 0.8, FOOT: 0.45,
+  COHERENCE: 15, TERRAIN_FOLLOW: 0.3, MEANDER_WL: 15, MEANDER_AMP_SIGMA: 12, MEANDER_PHASE_SIGMA: 14, SWATH_SPACING: 11, SWATH_ASPECT: 0.65, SWATH_WARP: 2.5, SWATH_WARP_SIGMA: 3,
+  LENS_CAND: 80, LENS_SCORE_NOISE: 0.8, LENS_HL: [5, 9], LENS_ASPECT: [0.45, 0.65], LENS_SEP: 13, LENS_RIM: 7, LENS_WARP: 0.8, LENS_WARP_SIGMA: 1.2, SOIL_EDGE: 0.5, LENSES_PER_SQ: [1.3, 1.8],
+  DEFLECT_BAND: [1.5, 4.5], DEFLECT_STRENGTH: [0.55, 1.0], PARTING_PUSH: 0.6, PARTING_SOFT: 0.8, FLOW_RING: 0.6,
+  RIM_NOISE_SIGMA: 8, EDGE_FLOW: [9, 15], EDGE_OK: [70, 88], EDGE_PULL: [0.15, 0.45], PULL_SOFT: 0.35,
+  SHORE_STEER: 9, SHORE_OK: 80, SHORE_PULL: 0.3, MUD_MAX: 4, MUD_SIGMA: 9, MARGIN: 14, RES: 0.25, STEEPEST: 35,
+};
+const F = { AZ: 16, EL: 8, SINK: 0.10, GAP: 0.5 };   /* flowers.rs */
+const R = { SEP: 12, BAND: [-1.1, 0.2], SPREAD: 0.35, FAN: [14, 34], HW: [1.7, 2.3], THICK: [0.5, 0.65], TIP_SCALE: [0.25, 0.35], TIP_CAP: 2.2, TIP_MIN: 0.03, LEAN: 8, SINK: 0.8, SECTION: 24 };   /* reeds.rs */
+
+/* keyed streams: every job and every item draws from its own, so a draw added to one never moves another */
+const hash2 = (a, b) => { let h = Math.imul(a ^ 0x9E3779B9, 0x85EBCA6B) ^ Math.imul(b + 0x7F4A7C15, 0xC2B2AE35); h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 12; h = Math.imul(h, 0x297A2D39); h ^= h >>> 15; return h >>> 0; };
+const strHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+const keyOf = (seed, keys) => keys.reduce((k, x) => hash2(k, typeof x === 'string' ? strHash(x) : x | 0), seed >>> 0);
+function stream(seed, ...keys) { const k = keyOf(seed, keys); let i = 0; const u = () => hash2(k, i++) / 4294967296;
+  u.uni = (a, b) => a + (b - a) * u(); u.range = r => a_b(r, u); u.normal = (m, s) => { const a = Math.max(1e-12, u()), b = u(); return m + s * Math.sqrt(-2 * Math.log(a)) * Math.cos(TAU * b); }; u.skew = ([a, b]) => { const x = u(); return a + (b - a) * x * x; }; return u; }
+const a_b = (r, u) => r[0] + (r[1] - r[0]) * u();
+/* smooth noise of about unit spread, features about sigma mm across (the program blurs white noise; this is value noise of the same scale) */
+function noise(seed, key, sigma) { const k = keyOf(seed, [key]), g = Math.max(0.3, 2.2 * sigma), v = (i, j) => { const h = hash2(hash2(k, i + 7919), j + 104729); return ((h & 0xffff) / 65535 + ((h >>> 16) & 0xffff) / 65535 - 1) * 2.45; };
+  return (x, y) => { const fx = x / g + 1000, fy = y / g + 1000, i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+    return (v(i, j) * (1 - sx) + v(i + 1, j) * sx) * (1 - sy) + (v(i, j + 1) * (1 - sx) + v(i + 1, j + 1) * sx) * sy; }; }
+/* dart-throwing Poisson-disk sites, as flow.rs's poisson_sites */
+function poisson(u, x0, y0, x1, y1, r) { const tries = Math.floor(30 * (x1 - x0) * (y1 - y0) / (r * r)), cell = r / Math.SQRT2, gw = Math.floor((x1 - x0) / cell) + 1, gh = Math.floor((y1 - y0) / cell) + 1, grid = new Int32Array(gw * gh).fill(-1), pts = [];
+  for (let t = 0; t < tries; t++) { const p = [u.uni(x0, x1), u.uni(y0, y1)], gi = Math.floor((p[0] - x0) / cell), gj = Math.floor((p[1] - y0) / cell); let ok = true;
+    scan: for (let j = Math.max(0, gj - 2); j < Math.min(gh, gj + 3); j++) for (let i = Math.max(0, gi - 2); i < Math.min(gw, gi + 3); i++) { const q = grid[j * gw + i]; if (q >= 0 && (pts[q][0] - p[0]) ** 2 + (pts[q][1] - p[1]) ** 2 < r * r) { ok = false; break scan; } }
+    if (ok) { grid[gj * gw + gi] = pts.length; pts.push(p); } }
+  return pts; }
+
+/* a mesh being gathered: positions, triangles, a colour per corner, and what it is for the stats */
+class Gather { constructor() { this.p = []; this.c = []; this.t = []; this.parts = []; this.thin = { w: Infinity, t: Infinity, what: '' }; }
+  add(pos, tris, col, kind) { const b = this.p.length / 3; for (const q of pos) this.p.push(q[0], q[1], q[2]); for (const c of col) this.c.push(c[0], c[1], c[2]); for (const t of tris) this.t.push(t[0] + b, t[1] + b, t[2] + b); this.parts.push({ kind, from: b, n: pos.length }); }
+  thinnest(w, t, what) { if (w < this.thin.w - 1e-9 || (Math.abs(w - this.thin.w) < 1e-9 && t < this.thin.t)) this.thin = { w, t, what }; } }
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const PAINT = { root: [0.08, 0.19, 0.07], mid: [0.20, 0.40, 0.11], crest: [0.72, 0.78, 0.26], leaf: [0.22, 0.45, 0.16], leafTip: [0.55, 0.70, 0.25], petal: [0.95, 0.90, 0.72], centre: [0.92, 0.70, 0.18], reed: [0.40, 0.48, 0.20], reedTip: [0.70, 0.66, 0.36], dirt: [0.47, 0.35, 0.22], mud: [0.33, 0.25, 0.17], rock: [0.52, 0.53, 0.55], body: [0.16, 0.17, 0.18] };
+
+// ---- one blade, ported from blade.rs; B holds the blade stages' amounts (all 1 in a meadow) ----
+const softmin = (a, b) => -G.SOFT * Math.log(Math.exp(-a / G.SOFT) + Math.exp(-b / G.SOFT));
+function lineCounts(nL, hw, lens) { const nmax = clamp(Math.round(2 * hw / G.LINE_W), 2, 4), n = [];
+  for (let k = 0; k < nL; k++) n.push(Math.max(1, Math.round(nmax * Math.pow(Math.sin(Math.PI * (k + 0.5) / nL), G.LENS_EXP))));
+  n[0] = Math.max(n[0], 2); n[nL - 1] = 1; for (let k = 1; k < nL; k++) n[k] = Math.min(n[k], n[k - 1] + 1);
+  return n.map(v => Math.round(nmax + lens * (v - nmax))); }   /* lens 0: every layer the widest count, the bare stack */
+function spine(path, u) { const f = clamp(u / G.STEP, 0, path.length - 1), i = Math.min(Math.floor(f), path.length - 2), t = f - i, a = path[i], b = path[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.max(1e-12, Math.hypot(dx, dy));
+  return [[a[0] + dx * t, a[1] + dy * t], [-dy / n, dx / n]]; }
+function bendRadius(path, u) { const d = 0.4, a = spine(path, Math.max(0, u - d))[0], b = spine(path, u)[0], c = spine(path, u + d)[0], ab = Math.hypot(b[0] - a[0], b[1] - a[1]), bc = Math.hypot(c[0] - b[0], c[1] - b[1]), ca = Math.hypot(a[0] - c[0], a[1] - c[1]), ar = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+  return ar < 1e-9 ? Infinity : ab * bc * ca / (2 * ar); }
+/* one layer's ring: the left side tip to tip, then the right side back; 2·STATIONS points so a square-ended bare stroke closes too (the program shares the two tips, which are one point at full Ends) */
+function outlineOnce(path, ub, uf, hwMax, E) { const S = G.STATIONS, cap = G.CAP * E, len = uf - ub, capr = Math.min(cap, hwMax), left = [], right = [];
+  const half = e => { const dt = e, df = len - e; if (dt < 0) return capr * Math.sqrt(Math.max(0, 1 - dt * dt / (cap * cap))); if (df < 0) return capr * Math.sqrt(Math.max(0, 1 - df * df / (cap * cap)));
+    const prog = softmin(softmin(hwMax, capr + G.RAMP * dt), capr + G.RAMP * df); return hwMax + E * (prog - hwMax); };
+  for (let i = 0; i < S; i++) { const t = 0.5 * (1 - Math.cos(Math.PI * i / (S - 1))), e = -cap + (len + 2 * cap) * t, [p, n] = spine(path, Math.max(0, ub + e));
+    let hw = (i === 0 || i === S - 1) ? hwMax * (1 - E) : half(e); hw = Math.min(hw, G.BEND_FRACTION * bendRadius(path, Math.max(0, ub + e))); if (i > 0 && i < S - 1) hw = Math.max(hw, 0.03);
+    left.push([p[0] + n[0] * hw, p[1] + n[1] * hw]); right.push([p[0] - n[0] * hw, p[1] - n[1] * hw]); }
+  return left.concat(right.reverse()); }
+function simple(ring) { const n = ring.length, cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  for (let i = 0; i < n; i++) { const a = ring[i], b = ring[(i + 1) % n]; for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const c = ring[j], d = ring[(j + 1) % n]; if (cr(a, b, c) * cr(a, b, d) < 0 && cr(c, d, a) * cr(c, d, b) < 0) return false; } } return true; }
+function outline(path, ub, uf, hw, E) { for (let k = 0; k < 6; k++) { const r = outlineOnce(path, ub, uf, hw, E); if (simple(r)) return r; hw *= 0.7; } return outlineOnce(path, ub, uf, 0.03, E); }
+/* a blade on the ground: B = { rise, rake, lens, ends, ridge } amounts, each 1 in today's blade */
+function bladeMesh(fr, ground, jit, B, out, W) {
+  const path = fr.path.map(p => [p[0] + jit[0], p[1] + jit[1]]), nL = Math.max(2, Math.round(fr.height / G.LAYER));
+  if (fr.height < 2 * G.LAYER || fr.length < 0.6) return 0;
+  const n = lineCounts(nL, fr.half_w, B.lens), l = fr.length, rings = [];
+  for (let k = 0; k < nL; k++) { const ub = B.rise * l * (1 - Math.pow(1 - (k + 0.5) / nL, 1 / G.RISE_EXP)), uf = l - B.rake * (nL - 1 - k) * G.RAKE;
+    if (uf - ub < 0.3) continue; const hw = n[k] * G.LINE_W / 2, ease = B.ridge * G.CREST_EASE * k / (nL - 1);
+    rings.push([outline(path, ub, uf, hw, B.ends), (k + 0.5) * G.LAYER - ease, hw]); }
+  if (rings.length < 2) return 0;
+  const top = rings[rings.length - 1]; let cx = 0, cy = 0; for (const p of top[0]) { cx += p[0]; cy += p[1]; } cx /= top[0].length; cy /= top[0].length;
+  const drawn = k => top[0].map(p => [cx + k * (p[0] - cx), cy + k * (p[1] - cy)]);
+  if (B.ridge > 0) { rings.push([drawn(1 - 0.15 * B.ridge), top[1] + G.LAYER * 0.2 * B.ridge, 0]); rings.push([drawn(1 - 0.5 * B.ridge), top[1] + G.LAYER * 0.5 * B.ridge, 0]); }
+  const m = rings[0][0].length, at = path[0], z0 = ground(at[0], at[1]), d = 0.3; let gmax = 0;
+  for (const [plan] of rings) for (const p of plan) { const gx = (ground(p[0] + d, p[1]) - ground(p[0] - d, p[1])) / (2 * d), gy = (ground(p[0], p[1] + d) - ground(p[0], p[1] - d)) / (2 * d); gmax = Math.max(gmax, Math.hypot(gx, gy)); }
+  const lam = gmax > G.DRAPE_SLOPE ? G.DRAPE_SLOPE / gmax : 1, drape = (x, y) => z0 + lam * (ground(x, y) - z0) + jit[2];
+  let low = Infinity; for (const [plan] of rings) for (const p of plan) low = Math.min(low, ground(p[0], p[1]), drape(p[0], p[1]));
+  const floor = low - G.EMBED, pos = [], col = [], top1 = rings[rings.length - 1][1];
+  for (const p of rings[0][0]) { pos.push([p[0], p[1], floor]); col.push(PAINT.root); }
+  /* paint, as the reference's drybrush: a dark mat, green sides, only the last layers bright */
+  for (const [plan, h] of rings) { const f = clamp(h / top1, 0, 1), c = f < 0.7 ? mix(PAINT.root, PAINT.mid, f / 0.7) : mix(PAINT.mid, PAINT.crest, (f - 0.7) / 0.3); for (const p of plan) { pos.push([p[0], p[1], drape(p[0], p[1]) + h]); col.push(c); } }
+  /* no blade crosses the tile's vertical plane: moved in until it clears it (mod.rs inside_plane) */
+  if (W) { let lx = Infinity, hx = -Infinity, ly = Infinity, hy = -Infinity; for (const q of pos) { lx = Math.min(lx, q[0]); hx = Math.max(hx, q[0]); ly = Math.min(ly, q[1]); hy = Math.max(hy, q[1]); }
+    const sx = lx < 1e-3 ? 1e-3 - lx : hx > W - 1e-3 ? W - 1e-3 - hx : 0, sy = ly < 1e-3 ? 1e-3 - ly : hy > W - 1e-3 ? W - 1e-3 - hy : 0; if (sx || sy) for (const q of pos) { q[0] += sx; q[1] += sy; } }
+  const nr = rings.length + 1, tris = [];
+  for (let r = 0; r < nr - 1; r++) { const a = r * m, b = (r + 1) * m; for (let j = 0; j < m; j++) { const j1 = (j + 1) % m; tris.push([a + j, b + j, b + j1], [a + j, b + j1, a + j1]); } }
+  const S = m / 2, capStrip = (base, rev) => { for (let i = 0; i < S - 1; i++) { const L0 = base + i, L1 = base + i + 1, R0 = base + m - 1 - i, R1 = base + m - 2 - i; const t1 = [L0, L1, R1], t2 = [L0, R1, R0]; tris.push(rev ? [t1[0], t1[2], t1[1]] : t1, rev ? [t2[0], t2[2], t2[1]] : t2); } };
+  capStrip(0, false); capStrip((nr - 1) * m, true);
+  orient(pos, tris); out.add(pos, tris, col, 'blade');
+  let wmin = Infinity; for (const r of rings) if (r[2] > 0) wmin = Math.min(wmin, 2 * r[2]);
+  out.thinnest(wmin, fr.height, 'blade'); return 1; }
+/* wound outward: a negative volume flips every triangle (as signed_volume does in the program) */
+function orient(pos, tris) { let v = 0; for (const [a, b, c] of tris) { const p = pos[a], q = pos[b], r = pos[c]; v += p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0]); } if (v < 0) for (const t of tris) { const x = t[1]; t[1] = t[2]; t[2] = x; } }
+/* a closed tube through rings of equal length, capped by fans (blade.rs ring_mesh) */
+function ringMesh(rings) { const m = rings[0].length, pos = rings.flat(), tris = [];
+  for (let r = 0; r < rings.length - 1; r++) { const a = r * m, b = (r + 1) * m; for (let j = 0; j < m; j++) { const j1 = (j + 1) % m; tris.push([a + j, b + j, b + j1], [a + j, b + j1, a + j1]); } }
+  const mean = ring => [0, 1, 2].map(k => ring.reduce((s, p) => s + p[k], 0) / ring.length), cb = pos.length; pos.push(mean(rings[0])); for (let j = 0; j < m; j++) tris.push([cb, j, (j + 1) % m]);
+  const ct = pos.length, last = (rings.length - 1) * m; pos.push(mean(rings[rings.length - 1])); for (let j = 0; j < m; j++) tris.push([ct, last + (j + 1) % m, last + j]);
+  orient(pos, tris); return { pos, tris }; }
+
+// ---- the agreed leaf: an outline and a section, bent; set in a plant by start position, normal, length, shear and roll ----
+/* L: { size, width, widest, tip, thick, lean, arch, curl, cup, roll, taper } (degrees, mm, shares); loft: { at, heading, lean, length, shear:[s1,s2], roll } */
+function leafMesh(L, loft, out, paint, what) {
+  const N = 24, M = 7, size = L.size * (loft.length ?? 1), W = L.width * (loft.length ?? 1), uw = clamp(L.widest, 0.05, 0.95) * size, tanTip = Math.tan(clamp(L.tip, 5, 179) * D2R / 2);
+  const width = u => { const shaped = Math.min(W * (u < uw ? 0.45 + 0.55 * Math.sin(Math.PI / 2 * u / uw) : Math.sqrt(Math.max(0, 1 - ((u - uw) / (size - uw)) ** 2))), 2 * (size - u) * tanTip); return W + L.taper * (shaped - W); };
+  const lean0 = (loft.lean ?? 0) + L.lean, rings = [], col = [], h0 = loft.heading ?? 0; let c = [loft.at[0], loft.at[1], loft.at[2]], wmin = Infinity, tmin = Infinity;
+  for (let i = 0; i <= N; i++) { const s = i / N, u = s * size, a = (lean0 + L.arch * s) * D2R, psi = h0 + L.curl * s * D2R;
+    const t = [Math.sin(a) * Math.cos(psi), Math.sin(a) * Math.sin(psi), Math.cos(a)], b = [-Math.sin(psi), Math.cos(psi), 0], n = [t[1] * b[2] - t[2] * b[1], t[2] * b[0] - t[0] * b[2], t[0] * b[1] - t[1] * b[0]];
+    if (i > 0) { const ds = size / N, ap = (lean0 + L.arch * (s - 0.5 / N)) * D2R, pp = h0 + L.curl * (s - 0.5 / N) * D2R; c = [c[0] + ds * Math.sin(ap) * Math.cos(pp), c[1] + ds * Math.sin(ap) * Math.sin(pp), c[2] + ds * Math.cos(ap)]; }
+    const sh = loft.shear || [0, 0], q = s * s, cc = [c[0] + (b[0] * sh[0] + n[0] * sh[1]) * q, c[1] + (b[1] * sh[0] + n[1] * sh[1]) * q, c[2] + (b[2] * sh[0] + n[2] * sh[1]) * q];
+    const w = Math.max(i === N ? 0 : 0.02, width(u)), th = Math.max(Math.min(L.thick, 0.4), L.thick * (0.5 + 0.5 * Math.min(1, w / Math.max(W, 1e-6)))), ro = ((loft.roll ?? 0) + L.roll * s) * D2R, cr = Math.cos(ro), sr = Math.sin(ro);
+    const B2 = [b[0] * cr + n[0] * sr, b[1] * cr + n[1] * sr, b[2] * cr + n[2] * sr], N2 = [n[0] * cr - b[0] * sr, n[1] * cr - b[1] * sr, n[2] * cr - b[2] * sr], ring = [];
+    for (let k = 0; k < M; k++) { const x = -1 + 2 * k / (M - 1), up = L.cup * (w / 2) * (1 - x * x) - (L.cup < 0 ? L.cup * (w / 2) : 0); ring.push([cc[0] + B2[0] * x * w / 2 + N2[0] * up, cc[1] + B2[1] * x * w / 2 + N2[1] * up, cc[2] + B2[2] * x * w / 2 + N2[2] * up]); }
+    for (let k = M - 1; k >= 0; k--) { const p = ring[k]; ring.push([p[0] - N2[0] * th, p[1] - N2[1] * th, p[2] - N2[2] * th]); }
+    rings.push(ring); if (u <= size - 0.5) { wmin = Math.min(wmin, w); tmin = Math.min(tmin, th); } }
+  /* the root goes on down into the ground: the first ring again, buried */
+  rings.unshift(rings[0].map(p => [p[0], p[1], p[2] - (L.buried ?? 0.3)]));
+  const { pos, tris } = ringMesh(rings); for (let i = 0; i < pos.length; i++) { const r = Math.min(rings.length - 1, Math.floor(i / rings[0].length)); col.push(mix(paint[0], paint[1], clamp(r / rings.length, 0, 1))); }
+  out.add(pos, tris, col, what || 'leaf'); out.thinnest(Math.min(wmin, 99), tmin, what || 'leaf'); }
+
+// ---- today's flower (flowers.rs): a centre dome on a column, petal domes on inverted cones ----
+function domeOnColumn(c, baseZ, rx, ry, domeH, colH, ang, apex) { const ca = Math.cos(ang), sa = Math.sin(ang), top = baseZ + colH, p = [[c[0], c[1], top + domeH]], t = [], AZ = F.AZ, EL = F.EL;
+  for (let e = 1; e <= EL; e++) { const ph = e / EL * Math.PI / 2, rf = Math.sin(ph), zf = Math.cos(ph); for (let a = 0; a < AZ; a++) { const th = TAU * a / AZ, lx = rx * rf * Math.cos(th), ly = ry * rf * Math.sin(th); p.push([c[0] + ca * lx - sa * ly, c[1] + sa * lx + ca * ly, top + domeH * zf]); } }
+  for (let a = 0; a < AZ; a++) t.push([0, 1 + a, 1 + (a + 1) % AZ]);
+  for (let e = 1; e < EL; e++) { const ra = 1 + (e - 1) * AZ, rb = 1 + e * AZ; for (let a = 0; a < AZ; a++) { const a1 = (a + 1) % AZ; t.push([ra + a, rb + a, ra + a1], [ra + a1, rb + a, rb + a1]); } }
+  const eq = 1 + (EL - 1) * AZ;
+  if (!apex) { const bot = p.length; for (let a = 0; a < AZ; a++) p.push([p[eq + a][0], p[eq + a][1], baseZ]); const ce = p.length; p.push([c[0], c[1], baseZ]); for (let a = 0; a < AZ; a++) { const a1 = (a + 1) % AZ; t.push([eq + a, bot + a, eq + a1], [eq + a1, bot + a, bot + a1], [bot + a, ce, bot + a1]); } }
+  else { const ap = p.length; p.push([apex[0], apex[1], baseZ]); for (let a = 0; a < AZ; a++) t.push([eq + a, ap, eq + (a + 1) % AZ]); }
+  orient(p, t); return { pos: p, tris: t }; }
+function todaysFlower(P, outer, c, z, angle, tall, out) { const base = z - F.SINK, n = P.petals, add = (m, col, what) => { if (tall !== 1) for (const v of m.pos) v[2] = z + (v[2] - z) * tall; out.add(m.pos, m.tris, m.pos.map(() => col), what); };
+  add(domeOnColumn(c, base, P.centre, P.centre, P.dome, P.stem, 0, null), PAINT.centre, 'flower');
+  if (n > 0) { const br = P.centre * 0.5, hl = (outer - br) / 2, ctr = (br + outer) / 2, lx = P.centre * Math.cos(Math.PI / n) - ctr, ly = P.centre * Math.sin(Math.PI / n), d2 = 1 - (lx / hl) ** 2, hw = d2 <= 0 ? ly : ly / Math.sqrt(d2);
+    for (let i = 0; i < n; i++) { const a = angle + i * TAU / n, p = [c[0] + ctr * Math.cos(a), c[1] + ctr * Math.sin(a)]; add(domeOnColumn(p, base, hl, hw, P.petal, P.stem, a, p), PAINT.petal, 'flower'); }
+    out.thinnest(2 * Math.min(hw, P.centre), Math.min(P.petal, P.dome), 'flower petal'); } }
+
+// ---- today's reeds (reeds.rs): a tapered lemon-section stem bent outward ----
+function reedStem(st, out) { const bigH = st.h + 0.8, cap = R.TIP_CAP * st.hw * st.ts, zb = bigH - cap, taper = z => { const lin = 1 + (st.ts - 1) * clamp(z / zb, 0, 1), u = clamp((z - zb) / cap, 0, 1); return Math.max(R.TIP_MIN, lin * Math.sqrt(clamp(1 - u * u, 0, 1))); };
+  const zs = []; for (let i = 0; i <= 8; i++) zs.push(zb * i / 8); for (let j = 1; j <= 8; j++) zs.push(zb + cap * Math.sin(Math.PI / 2 * j / 8));
+  const m = Math.hypot(st.lean[0], st.lean[1]), dx = st.lean[0] / (m + 1e-9), dy = st.lean[1] / (m + 1e-9), kk = Math.tan(m * D2R) / (2 * bigH), sr = Math.sin(st.rot), cr = Math.cos(st.rot);
+  const rings = zs.map(z => { const f = taper(z), ring = []; for (let k = 0; k < R.SECTION; k++) { const t = TAU * k / R.SECTION, s = Math.sin(t), sx = st.hw * Math.cos(t) * f, sy = st.ht * Math.sign(s) * Math.pow(Math.abs(s), 1.4) * f; ring.push([st.at[0] + sx * cr - sy * sr + dx * kk * z * z, st.at[1] + sx * sr + sy * cr + dy * kk * z * z, st.z0 + z]); } return ring; });
+  const { pos, tris } = ringMesh(rings); out.add(pos, tris, pos.map(p => mix(PAINT.reed, PAINT.reedTip, clamp((p[2] - st.z0) / bigH, 0, 1))), 'reed');
+  out.thinnest(2 * st.hw * taper(Math.max(0, bigH - 0.5)), 2 * st.ht * taper(Math.max(0, bigH - 0.5)), 'reed tip'); }
+function todaysReedClump(P, c, ground, downhill, u, n, out) { const ang0 = u.uni(0, TAU);
+  for (let j = 0; j < n; j++) { const v = stream(P.seed, 'reed', c[0] * 1000 | 0, j), fa = ang0 + TAU * j / n + v.normal(0, 0.35) * P.jitter, rr = v(), p = [c[0] + R.SPREAD * Math.cos(fa) * rr, c[1] + R.SPREAD * Math.sin(fa) * rr];
+    const h = v.range(P.reedHeight), hw = v.range(R.HW), ht = hw * v.range(R.THICK), ts = v.range(R.TIP_SCALE), rot = fa + Math.PI / 2 + v.normal(0, 15 * D2R) * P.jitter, fan = v.range(R.FAN);
+    reedStem({ at: p, z0: ground(p[0], p[1]) - R.SINK, h, hw, ht, ts, rot, lean: [fan * Math.cos(fa) + R.LEAN * downhill[0], fan * Math.sin(fa) + R.LEAN * downhill[1]] }, out); } }
+
+// ---- plants made of leaves ----
+const KINDS = {
+  tuft:    { label: 'Tuft (leaves)', count: 11, fan: 120 },
+  rosette: { label: 'Rosette (leaves)', count: 7, fan: 360 },
+  flower:  { label: 'Flower (leaves)', count: 5, fan: 360 },
+  reeds:   { label: 'Reed clump (leaves)', count: 7, fan: 360 },
+  tflower: { label: 'Flower (today’s)', count: 5, fan: 0 },
+  treeds:  { label: 'Reed clump (today’s)', count: 7, fan: 0 },
+};
+/* one plant at c on the ground: P holds the cluster stages' amounts and its look; each leaf draws from a stream keyed by the plant and the leaf */
+function cluster(P, kind, c, ground, key, out) {
+  const z = ground(c[0], c[1]), n = Math.round(P.count), fan = P.fan * D2R, foun = P.fountain, jit = P.jitter, base = stream(P.seed, 'plant', key);
+  if (n <= 0 && !P.always) return;
+  if (kind === 'tflower') { const outer = Math.max(P.centre * 1.05, P.fsize / 2); todaysFlower({ ...P, petals: n }, outer, c, z, base.uni(0, TAU) * jit, 1, out); return; }
+  if (kind === 'treeds') { const e = 0.3, dx = -(ground(c[0] + e, c[1]) - ground(c[0] - e, c[1])) / (2 * e), dy = -(ground(c[0], c[1] + e) - ground(c[0], c[1] - e)) / (2 * e), nw = Math.hypot(dx, dy) + 1e-9; todaysReedClump(P, c, ground, [dx / nw, dy / nw], base, n, out); return; }
+  const head = base.uni(0, TAU), leaf = (i, m) => { const v = stream(P.seed, 'leaf', key, i), turn = m > 1 ? (fan >= TAU - 1e-6 ? TAU * i / m : -fan / 2 + fan * i / (m - 1)) : 0, rel = fan > 0 && fan < TAU - 1e-6 ? Math.abs(turn) / (fan / 2) : 0;
+    return { v, turn: turn + jit * v.normal(0, 0.25), rel, j: () => jit * v.normal(0, 1) }; };
+  if (kind === 'tuft') for (let i = 0; i < n; i++) { const { v, turn, rel, j } = leaf(i, n), r = 0.35 * jit * v();
+    leafMesh({ ...P.leaf, lean: 0 }, { at: [c[0] + r * Math.cos(turn + head), c[1] + r * Math.sin(turn + head), z], heading: head + turn, lean: P.leaf.lean + foun * 42 * rel + 6 * j(), length: (1 - foun * 0.38 * rel) * (1 + 0.12 * j()), shear: [0.6 * j(), 0], roll: 8 * j() }, out, [PAINT.root, PAINT.crest]); }
+  if (kind === 'rosette') for (let i = 0; i < n; i++) { const { turn, j } = leaf(i, n), inner = foun > 0 && i % 2 === 1;
+    leafMesh({ ...P.leaf, lean: 0 }, { at: [c[0], c[1], z], heading: head + turn + (inner ? Math.PI / n : 0), lean: P.leaf.lean - (inner ? foun * 25 : 0) + 4 * j(), length: (inner ? 1 - foun * 0.38 : 1) * (1 + 0.1 * j()), shear: [0.4 * j(), 0], roll: 6 * j() }, out, [PAINT.leaf, PAINT.leafTip]); }
+  if (kind === 'reeds') for (let i = 0; i < n; i++) { const { v, turn, rel, j } = leaf(i, n), r = 0.35 * v();
+    leafMesh({ ...P.leaf, lean: 0, size: P.leaf.size }, { at: [c[0] + r * Math.cos(turn + head), c[1] + r * Math.sin(turn + head), z], heading: head + turn, lean: P.leaf.lean + foun * 20 * (fan >= TAU - 1e-6 ? v() : rel) + 4 * j(), length: 1 + 0.18 * j(), shear: [0.8 * j(), 0], roll: 90 + 15 * j() }, out, [PAINT.reed, PAINT.reedTip], 'reed leaf'); }
+  if (kind === 'flower') { const sh = P.stemH, stemL = { size: sh + 0.6, width: P.stemW, widest: 0.5, tip: 179, thick: P.stemW, lean: 0, arch: 0, curl: 0, cup: 0, roll: 0, taper: 0, buried: 0.3 }, lean0 = 6 * jit * base.normal(0, 1), hs = base.uni(0, TAU);
+    leafMesh(stemL, { at: [c[0], c[1], z], heading: hs, lean: lean0 }, out, [PAINT.leaf, PAINT.leaf], 'stem');
+    const topAt = [c[0] + sh * Math.sin(lean0 * D2R) * Math.cos(hs), c[1] + sh * Math.sin(lean0 * D2R) * Math.sin(hs), z + sh * Math.cos(lean0 * D2R)];
+    for (let i = 0; i < P.stemLeaves; i++) { const v = stream(P.seed, 'stemleaf', key, i), f = (i + 1) / (P.stemLeaves + 1) * 0.6, at = [c[0] + (topAt[0] - c[0]) * f, c[1] + (topAt[1] - c[1]) * f, z + (topAt[2] - z) * f];
+      leafMesh({ ...P.leaf, lean: 0, size: P.leaf.size * 0.8 }, { at, heading: hs + Math.PI * i + jit * v.normal(0, 0.4), lean: 45, length: 1, roll: 0 }, out, [PAINT.leaf, PAINT.leafTip], 'stem leaf'); }
+    for (let i = 0; i < n; i++) { const { turn, j } = leaf(i, n); leafMesh(P.petalLeaf, { at: topAt, heading: head + turn, lean: P.petalLeaf.lean0 - foun * 10 * (i % 2) + 4 * j(), length: 1 + 0.08 * j(), roll: 4 * j() }, out, [PAINT.petal, PAINT.petal], 'petal'); }
+    for (let i = 0; i < P.rosette; i++) { const v = stream(P.seed, 'rosette', key, i); leafMesh({ ...P.leaf, lean: 0, size: P.leaf.size * 0.9 }, { at: [c[0], c[1], z], heading: hs + TAU * i / P.rosette + jit * v.normal(0, 0.3), lean: 76, length: 1 }, out, [PAINT.leaf, PAINT.leafTip], 'rosette leaf'); } }
+}
+
+// ---- the grass's field (flow.rs, in kind) ----
+function makeFlow(S, W, ground, lenses, wraps, water) {
+  const M = G.MARGIN, res = G.RES, x0 = -M, nx = Math.round((W + 2 * M) / res) + 1, th = new Float64Array(nx * nx), u = stream(S.seed, 'flow');
+  const th0 = u.uni(0, TAU), reg = noise(S.seed, 'regional', G.COHERENCE), ampN = noise(S.seed, 'amp', G.MEANDER_AMP_SIGMA), phN = noise(S.seed, 'phase', G.MEANDER_PHASE_SIGMA);
+  const lo = S.meander / 3 * D2R, hi = S.meander * D2R, tanMax = Math.tan(G.STEEPEST * D2R), c0 = Math.cos(th0), s0 = Math.sin(th0);
+  const shapes = lenses.concat(wraps), du = stream(S.seed, 'deflect'), defl = shapes.map(() => [du.range(G.DEFLECT_BAND), du.range(G.DEFLECT_STRENGTH)]);
+  const rimN = ['rim-flow', 'rim-ok', 'rim-pull'].map(k => noise(S.seed, k, G.RIM_NOISE_SIGMA));
+  for (let j = 0; j < nx; j++) for (let i = 0; i < nx; i++) { const x = x0 + i * res, y = x0 + j * res, xc = clamp(x, 0, W), yc = clamp(y, 0, W);
+    /* 1 the regional angle and the in-phase meanders, with a bounded downhill pull */
+    const thr = th0 + S.wander * D2R * reg(x, y), sal = x * c0 + y * s0, amp = lo + (hi - lo) * s01(0.5 + 0.35 * ampN(x, y));
+    let a = thr + amp * Math.sin(TAU * sal / G.MEANDER_WL + Math.PI * phN(x, y));
+    const e = 0.4, gx = (ground(clamp(xc + e, 0, W), yc) - ground(clamp(xc - e, 0, W), yc)) / (2 * e), gy = (ground(xc, clamp(yc + e, 0, W)) - ground(xc, clamp(yc - e, 0, W))) / (2 * e), sl = Math.hypot(gx, gy), f = G.TERRAIN_FOLLOW * clamp(sl / tanMax, 0, 1);
+    let vx = (1 - f) * Math.cos(a) + (sl > 1e-9 ? -f * gx / sl : 0), vy = (1 - f) * Math.sin(a) + (sl > 1e-9 ? -f * gy / sl : 0);
+    /* 2 the flow wraps each clearing and rock: inward headings lose their inward part, and part sideways at the upstream tip */
+    if (S.wrap > 0) shapes.forEach((L, k) => { const ed = lensEdge(L, x, y), wgt = S.wrap * defl[k][1] * (1 - s01(ed.d / defl[k][0])), g2 = Math.max(1e-9, Math.hypot(ed.gx, ed.gy)), nx_ = ed.gx / g2, ny_ = ed.gy / g2, inward = Math.min(0, vx * nx_ + vy * ny_), side = Math.tanh(ed.b / G.PARTING_SOFT);
+      vx -= wgt * inward * nx_ + G.PARTING_PUSH * wgt * inward * side * -L.axis[1]; vy -= wgt * inward * ny_ + G.PARTING_PUSH * wgt * inward * side * L.axis[0]; const n = Math.max(1e-9, Math.hypot(vx, vy)); vx /= n; vy /= n; });
+    a = Math.atan2(vy, vx);
+    /* 3 the rim rule: near an edge a heading runs along it or toward it, never away */
+    if (S.rim > 0) for (const [dist, outN] of [[y, -Math.PI / 2], [W - x, 0], [W - y, Math.PI / 2], [x, Math.PI]]) { const reach = G.EDGE_FLOW[0] + (G.EDGE_FLOW[1] - G.EDGE_FLOW[0]) * s01(0.5 + 0.35 * rimN[0](x, y)), ok = (G.EDGE_OK[0] + (G.EDGE_OK[1] - G.EDGE_OK[0]) * s01(0.5 + 0.35 * rimN[1](x, y))) * D2R, pull = G.EDGE_PULL[0] + (G.EDGE_PULL[1] - G.EDGE_PULL[0]) * s01(0.5 + 0.35 * rimN[2](x, y));
+      const wgt = S.rim * s01(1 - Math.max(0, dist) / reach); if (wgt <= 0) continue; let phi = Math.atan2(Math.sin(a - outN), Math.cos(a - outN)); const a0 = Math.abs(phi); let aa = a0 > ok ? ok + (a0 - ok) * (1 - wgt) : a0;
+      aa *= 1 - pull * wgt * s01((Math.PI / 2 + G.PULL_SOFT - a0) / (2 * G.PULL_SOFT)); a = outN + Math.sign(phi || 1) * aa; }
+    /* 4 by water the grass leans toward it or runs along the shore */
+    if (water && S.shore > 0) { const d = water.dist(xc, yc); if (d < G.SHORE_STEER) { const toW = water.dir(xc, yc), wgt = S.shore * s01(1 - d / G.SHORE_STEER), phi = Math.atan2(Math.sin(a - toW), Math.cos(a - toW)), a0 = Math.abs(phi), ok = G.SHORE_OK * D2R; let aa = a0 > ok ? ok + (a0 - ok) * (1 - wgt) : a0; aa *= 1 - G.SHORE_PULL * wgt; a = toW + Math.sign(phi || 1) * aa; } }
+    th[j * nx + i] = a; }
+  const ux = th.map(Math.cos), uy = th.map(Math.sin);
+  return { at(x, y) { const fx = clamp((x - x0) / res, 0, nx - 1.001), fy = clamp((y - x0) / res, 0, nx - 1.001), i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j, k = j * nx + i;
+    const vx = (ux[k] * (1 - tx) + ux[k + 1] * tx) * (1 - ty) + (ux[k + nx] * (1 - tx) + ux[k + nx + 1] * tx) * ty, vy = (uy[k] * (1 - tx) + uy[k + 1] * tx) * (1 - ty) + (uy[k + nx] * (1 - tx) + uy[k + nx + 1] * tx) * ty, n = Math.max(1e-9, Math.hypot(vx, vy)); return [vx / n, vy / n]; } }; }
+/* a lens |a|/hl + (b/hw)² ≤ 1 in its own frame: an approximate distance (mm, < 0 inside), the across coordinate and the metric's gradient */
+function lensEdge(L, x, y) { const dx = x - L.c[0], dy = y - L.c[1], a = dx * L.axis[0] + dy * L.axis[1], b = -dx * L.axis[1] + dy * L.axis[0], f = Math.abs(a) / L.hl + (b / L.hw) ** 2 - 1 + (L.warp ? L.warp(x, y) / L.hw : 0);
+  const ga = Math.sign(a) / L.hl, gb = 2 * b / (L.hw * L.hw); return { d: f * Math.min(L.hl, L.hw) * 0.6, b, gx: ga * L.axis[0] - gb * L.axis[1], gy: ga * L.axis[1] + gb * L.axis[0] }; }
+const lensMask = (lenses, x, y) => { let m = 0; for (const L of lenses) m = Math.max(m, s01(0.5 - lensEdge(L, x, y).d / G.SOIL_EDGE)); return m; };
+/* RK2 streamlines a step apart, the heading turned by delta; sign −1 runs upstream (fronds.rs trace_batch) */
+function trace(p0, length, flow, delta, sign) { const n = Math.max(1, Math.ceil(length / G.STEP)), c = Math.cos(delta), s = Math.sin(delta), dir = q => { const v = flow.at(q[0], q[1]); return [sign * (c * v[0] - s * v[1]), sign * (s * v[0] + c * v[1])]; };
+  const pts = [p0]; let q = p0; for (let i = 0; i < n; i++) { const d1 = dir(q), mid = [q[0] + 0.5 * G.STEP * d1[0], q[1] + 0.5 * G.STEP * d1[1]], d2 = dir(mid); q = [q[0] + G.STEP * d2[0], q[1] + G.STEP * d2[1]]; pts.push(q); } return pts; }
+/* swaths: warped anisotropic cells along the flow; where a root lies along its cell sets its blade's length */
+function makeSwaths(seed, W, flow) { const M = G.MARGIN, u = stream(seed, 'swath'), sites = poisson(u, -M, -M, W + M, W + M, G.SWATH_SPACING), warpN = noise(seed, 'warp', G.SWATH_WARP_SIGMA);
+  const ax = sites.map(p => flow.at(p[0], p[1])), ph = sites.map(() => u.uni(-1, 1)), lo = sites.map(() => Infinity), hi = sites.map(() => -Infinity);
+  const assign = (x, y) => { const wp = G.SWATH_WARP * warpN(x, y); let best = [0, Infinity, 0]; for (let k = 0; k < sites.length; k++) { const dx = x - sites[k][0], dy = y - sites[k][1], a = dx * ax[k][0] + dy * ax[k][1], b = -dx * ax[k][1] + dy * ax[k][0], d = Math.hypot(a, b / G.SWATH_ASPECT) + wp * ph[k]; if (d < best[1]) best = [k, d, a]; } return best; };
+  for (let y = -M; y <= W + M; y += 0.75) for (let x = -M; x <= W + M; x += 0.75) { const [k, , a] = assign(x, y); lo[k] = Math.min(lo[k], a); hi[k] = Math.max(hi[k], a); }
+  return (x, y) => { const [k, , a] = assign(x, y); return isFinite(lo[k]) ? clamp((a - lo[k]) / Math.max(1, hi[k] - lo[k]), 0, 1) : 0.5; }; }
+/* clearings: lens centres on low ground, apart, kept from the rim, axis along the flow (flow.rs place_lenses, in kind) */
+function placeLenses(seed, W, count, ground, flow, area) { if (count <= 0) return []; const u = stream(seed, 'lenses'), sc = noise(seed, 'lens-score', 6), cand = [];
+  for (let i = 0; i < G.LENS_CAND; i++) { const p = [u.uni(G.LENS_RIM, W - G.LENS_RIM), u.uni(G.LENS_RIM, W - G.LENS_RIM)]; if (!area(p[0], p[1])) continue; cand.push({ p, s: -(ground(p[0], p[1]) - BASE) + G.LENS_SCORE_NOISE * sc(p[0], p[1]) }); }
+  cand.sort((a, b) => b.s - a.s); const out = [], warp = noise(seed, 'lens-warp', G.LENS_WARP_SIGMA);
+  for (const c of cand) { if (out.length >= count) break; if (out.some(o => Math.hypot(o.c[0] - c.p[0], o.c[1] - c.p[1]) < G.LENS_SEP)) continue; const v = stream(seed, 'lens', out.length), hl = v.range(G.LENS_HL);
+    out.push({ c: c.p, axis: flow.at(c.p[0], c.p[1]), hl, hw: hl * v.range(G.LENS_ASPECT), warp: (x, y) => G.LENS_WARP * warp(x, y) }); }
+  return out; }
+
+// ---- the scenes ----
+const STANDIN = { rock: { c: [11.5, 12.5], r: 4.6, h: 4.2 }, shoreY: 25, calm: BASE - 0.8 };
+/* the ground: rolling relief at the edge level, low where clearings will sit; with water, a bank falling under the calm level */
+function makeGround(S, W, withWater) { const n1 = noise(S.seed, 'relief', 7), n2 = noise(S.seed, 'relief-fine', 2.5), sw = noise(S.seed, 'shore', 6);
+  const shore = x => STANDIN.shoreY + 2.2 * sw(x, 0);
+  return { shore, f: (x, y) => { let z = BASE + S.relief * (0.42 * n1(x, y) + 0.08 * n2(x, y)); if (withWater) { const d = y - shore(x); z = Math.max(z, STANDIN.calm + 0.5 * s01(-(d + 3) / 3)); z -= 3.4 * s01((d + 2.5) / 7); z = Math.max(z, STANDIN.calm - 2.2); } return z; } }; }
+function rockMesh(seed, out, ground) { const { c, r, h } = STANDIN.rock, n = noise(seed, 'rock', 1.6), pos = [], tris = [], NA = 36, NE = 14;
+  for (let e = 0; e <= NE; e++) { const ph = e / NE * Math.PI / 2; for (let a = 0; a < NA; a++) { const t = TAU * a / NA, dx = Math.cos(t) * Math.cos(ph), dy = Math.sin(t) * Math.cos(ph) * 0.82, dz = Math.sin(ph), k = 1 + 0.12 * n(c[0] + 6 * dx, c[1] + 6 * dy + 3 * dz);
+    pos.push([c[0] + r * dx * k, c[1] + r * dy * k, ground(c[0], c[1]) - 1 + (h + 1) * dz * k]); } }
+  for (let e = 0; e < NE; e++) for (let a = 0; a < NA; a++) { const a1 = (a + 1) % NA, p = e * NA; tris.push([p + a, p + a1, p + NA + a1], [p + a, p + NA + a1, p + NA + a]); }
+  const top = pos.length; pos.push([c[0], c[1], ground(c[0], c[1]) + h + 0.3]); for (let a = 0; a < NA; a++) tris.push([NE * NA + a, NE * NA + (a + 1) % NA, top]);
+  orient(pos, tris); out.add(pos, tris, pos.map(() => PAINT.rock), 'rock'); }
+
+/* the meadow: today's grass element, with flowers and reeds when asked */
+function meadow(S, out, withEdge) {
+  const W = SQ, gr = makeGround(S, W, withEdge), ground = gr.f, wet = (x, y) => withEdge && ground(x, y) < STANDIN.calm + 0.02;
+  let water = null; if (withEdge) { water = { dist: (x, y) => Math.max(0, gr.shore(x) - 0.6 - y), dir: () => Math.PI / 2 }; }
+  const rock = withEdge ? STANDIN.rock : null, flowersAt = [];
+  /* flowers stand first: the grass reads them as things on the ground and grows round */
+  if (S.flowers > 0) { const u = stream(S.seed, 'flowers'), want = Math.round(S.flowers * (W / SQ) ** 2), reach = S.fsize / 2;
+    for (let t = 0; t < 300 && flowersAt.length < want; t++) { const p = [u.uni(reach + 0.5, W - reach - 0.5), u.uni(reach + 0.5, W - reach - 0.5)]; if (wet(p[0], p[1]) || (rock && Math.hypot(p[0] - rock.c[0], p[1] - rock.c[1]) < rock.r + reach + 0.5)) continue; if (flowersAt.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 2 * reach + F.GAP)) continue; flowersAt.push(p); } }
+  const blockers = flowersAt.map(p => ({ c: p, r: S.fsize / 2 })); if (rock) blockers.push({ c: rock.c, r: rock.r + G.FOOT, rock: true });
+  const blkDepth = (x, y) => { let d = -Infinity; for (const b of blockers) d = Math.max(d, b.r - Math.hypot(x - b.c[0], y - b.c[1])); return d; };
+  /* the flow, the clearings and what it wraps */
+  const flow0 = makeFlow({ ...S, wrap: 0, rim: 0, shore: 0 }, W, ground, [], [], null), area = (x, y) => !wet(x, y) && blkDepth(x, y) <= 0;
+  const cu = stream(S.seed, 'clearings'), count = S.clearings <= 0 ? 0 : Math.max(1, Math.round(cu.range(G.LENSES_PER_SQ) * S.clearings / 1.5 * (W / SQ) ** 2));
+  const lenses = placeLenses(S.seed, W, count, ground, flow0, area), shortest = S.length[0];
+  const wraps = blockers.filter(b => 2 * b.r >= shortest).map(b => ({ c: b.c, axis: flow0.at(b.c[0], b.c[1]), hl: b.r + G.FLOW_RING, hw: b.r + G.FLOW_RING }));
+  const flow = makeFlow(S, W, ground, lenses, wraps, water), swath = makeSwaths(S.seed, W, flow0);
+  const mudN = noise(S.seed, 'mud', G.MUD_SIGMA), mud = (x, y) => { if (!water || S.mud <= 0) return 0; const d = water.dist(x, y), wd = S.mud * Math.pow(clamp(mudN(x, y) * 0.5, 0, 1), 0.8); return d > 0 && wd > 0.2 ? s01(0.5 + (wd - d) / G.SOIL_EDGE) : 0; };
+  const soil = (x, y) => Math.max(lensMask(lenses, x, y), mud(x, y));
+  /* soil depth and distance on a coarse grid, read nearest (the program's distance transforms, in kind) */
+  const gs = 0.25, gn = Math.round(W / gs) + 1, soilG = new Float32Array(gn * gn); for (let j = 0; j < gn; j++) for (let i = 0; i < gn; i++) soilG[j * gn + i] = soil(i * gs, j * gs);
+  const dist = mark => { const d = new Float32Array(gn * gn).fill(1e3), R2 = Math.ceil(6 / gs), pts = []; for (let k = 0; k < gn * gn; k++) if (mark(k)) pts.push(k); if (!pts.length) return d;
+    for (const k of pts) { const i0 = k % gn, j0 = (k - i0) / gn; for (let j = Math.max(0, j0 - R2); j <= Math.min(gn - 1, j0 + R2); j++) for (let i = Math.max(0, i0 - R2); i <= Math.min(gn - 1, i0 + R2); i++) { const q = j * gn + i, v = Math.hypot(i - i0, j - j0) * gs; if (v < d[q]) d[q] = v; } } return d; };
+  const anySoil = soilG.some(v => v > 0.5), soilDepth = anySoil ? dist(k => soilG[k] <= 0.5) : null, soilDist = anySoil ? dist(k => soilG[k] > 0.5) : null, at = (g, x, y) => g ? g[clamp(Math.round(y / gs), 0, gn - 1) * gn + clamp(Math.round(x / gs), 0, gn - 1)] : 1e3, sAt = (x, y) => soilG[clamp(Math.round(y / gs), 0, gn - 1) * gn + clamp(Math.round(x / gs), 0, gn - 1)];
+  const near = (x, y) => { if (!blockers.length) return 1; const i = blkDepth(x, y), o = Math.max(0, -i); return (G.SIDE_LOW + (1 - G.SIDE_LOW) * s01(o / G.SIDE)) * (1 - s01(Math.max(0, i) / G.SIDE_INNER)); };
+  /* strands: long streamlines 1.9 mm apart, blades rooted along them half a blade apart */
+  const su = stream(S.seed, 'strands'), m = G.STRAND_MARGIN, seeds = poisson(su, -m, -m, W + m, W + m, S.spacing), roots = [];
+  seeds.forEach((sd, i) => { const v = stream(S.seed, 'strand', i), slen = v.range(G.STRAND_LEN), back = slen * v.range(G.STRAND_BACK), bp = trace(sd, back, flow, 0, -1), st = bp[bp.length - 1], fp = trace(st, slen, flow, 0, 1);
+    let uu = 0, k = 0; while (uu < slen) { const w = stream(S.seed, 'root', i, k), l = w.range(S.length), q = Math.min(Math.floor(uu / G.STEP), fp.length - 2), p = fp[q], p2 = fp[q + 1], tx = p2[0] - p[0], ty = p2[1] - p[1], tn = Math.max(1e-9, Math.hypot(tx, ty)), lat = w.uni(-1, 1) * G.STRAND_LATERAL;
+      const r = [p[0] + lat * -ty / tn, p[1] + lat * tx / tn]; if (r[0] >= 0 && r[0] < W && r[1] >= 0 && r[1] < W) roots.push({ at: r, l0: l, key: [i, k] }); uu += G.STRAND_GAP * l * w.uni(0.8, 1.2); k++; } });
+  /* a root under a rock or a flower grows where the flow leaves it */
+  for (const r of roots) if (blkDepth(r.at[0], r.at[1]) > 0) { const ex = trace(r.at, G.ROOT_EXIT, flow, 0, 1).find(p => p[0] >= 0 && p[0] < W && p[1] >= 0 && p[1] < W && blkDepth(p[0], p[1]) <= 0); if (ex) r.at = ex; }
+  const taken = new Map(), bin = p => Math.floor(p[0] / G.MIN_ROOT_GAP) + ',' + Math.floor(p[1] / G.MIN_ROOT_GAP), crowded = p => { const bx = Math.floor(p[0] / G.MIN_ROOT_GAP), by = Math.floor(p[1] / G.MIN_ROOT_GAP); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const v = taken.get((bx + a) + ',' + (by + b)); if (v && v.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < G.MIN_ROOT_GAP)) return true; } return false; };
+  const lmax = S.length[1] * 1.1 + 0.5, fronds = [], cnt = { strands: seeds.length, roots: roots.length };
+  for (const r of roots) { const w = stream(S.seed, 'frond', r.key[0], r.key[1]), k0 = r.at, bank = at(soilDist, k0[0], k0[1]) < G.BANK_REACH && sAt(k0[0], k0[1]) <= 0.5;
+    /* every draw is made whatever becomes of the root, so one control never shifts another's draws */
+    const strayU = w(), sgn = w() < 0.5 ? -1 : 1, strayD = w.range(G.STRAY_DELTA), plainD = w.uni(-G.FROND_DELTA, G.FROND_DELTA), wander = w.uni(-G.BANK_WANDER, G.BANK_WANDER), sprigU = w(), sprigL = w.range(G.SPRIG_LEN), hwU = w.range(S.halfW), hU = w.range(S.height), bankH = w.range(G.BANK_H), inset = w.skew(G.RIM_INSET), wisp = w(), spill0 = w.skew(G.SOIL_SPILL), coverU = w();
+    if (blkDepth(k0[0], k0[1]) > 0 || crowded(k0)) continue;
+    const sprig = sAt(k0[0], k0[1]) > 0.5; if (sprig && sprigU > G.SPRIG_PROB) continue;
+    if (coverU >= S.cover) continue;
+    /* Strays scales the program's shares (5% of blades, 12% by bare earth) and the bank's wander; at 0 every blade follows the flow within its 4 degrees */
+    const k5 = S.strays / 5, stray = strayU < (bank ? G.BANK_STRAY : G.STRAY_FRAC) * k5, delta = ((stray ? sgn * strayD : plainD) + (bank ? wander * Math.min(1, k5) : 0)) * D2R;
+    let len = sprig ? sprigL : r.l0 * (0.8 + 0.3 * swath(k0[0], k0[1])), hf = sprig ? G.SPRIG_H : hU; const hw = sprig ? G.SPRIG_HW : hwU; if (bank && !sprig) hf *= bankH;
+    const spill = wisp < G.WISP_FRAC ? G.WISP_SPILL : spill0, path = trace(k0, lmax, flow, delta, 1), nl = Math.min(Math.ceil(len / G.STEP) + 1, path.length); let stop = null;
+    for (let t = 0; t < nl; t++) { const p = path[t]; let folds = false; if (t >= 2) { const a = path[t - 2], b = path[t - 1]; folds = (b[0] - a[0]) * (p[0] - b[0]) + (b[1] - a[1]) * (p[1] - b[1]) < 0.5 * G.STEP * G.STEP; }
+      const rim = p[0] < inset || p[0] > W - inset || p[1] < inset || p[1] > W - inset, deep = !sprig && at(soilDepth, p[0], p[1]) > spill && sAt(p[0], p[1]) > 0.5, inBlk = blkDepth(p[0], p[1]) > G.TUCK, outside = wet(p[0], p[1]);
+      if (folds || rim || deep || inBlk || outside) { stop = t * G.STEP; break; } }
+    if (stop !== null) { if (stop < G.FROND_MIN_LEN) continue; hf *= Math.pow(clamp(stop / len, 0.3, 1), 0.8); len = stop; }
+    const tip = path[Math.min(Math.floor(len / G.STEP), path.length - 1)]; hf *= 1 - S.press * (1 - near(tip[0], tip[1]));
+    const tk = bin(k0); if (!taken.has(tk)) taken.set(tk, []); taken.get(tk).push(k0);
+    fronds.push({ path, length: len, half_w: hw, height: hf }); }
+  const ONE = { rise: 1, rake: 1, lens: 1, ends: 1, ridge: 1 }; let made = 0;
+  fronds.forEach((fr, i) => { const k = i + 1, frac = x => x - Math.floor(x); made += bladeMesh(fr, ground, [(frac(k * 0.618033988749895) - 0.5) * 0.1, (frac(k * 0.754877666246693) - 0.5) * 0.1, (frac(k * 0.569840290998053) - 0.5) * 0.025], ONE, out, W); });
+  /* flowers, the rock and the reeds */
+  const fk = S.fkind === 'leaves' ? 'flower' : 'tflower'; flowersAt.forEach((p, i) => cluster({ ...S, ...flowerLook(S), count: S.petals, fan: 360, fountain: 0, jitter: 1, always: true }, fk, p, ground, 1000 + i, out));
+  if (rock) rockMesh(S.seed, out, ground);
+  let reedN = 0; if (withEdge && S.reedClumps > 0) { const u = stream(S.seed, 'reeds'), cand = [];
+    for (let i = 0; i < 4000; i++) { const p = [u.uni(4, W - 4), u.uni(4, W - 4)], g = ground(p[0], p[1]) - STANDIN.calm; if (g >= R.BAND[0] && g < R.BAND[1] && Math.hypot(p[0] - rock.c[0], p[1] - rock.c[1]) > rock.r + 1.5) cand.push(p); }
+    const cs = []; for (const p of cand) { if (cs.length >= S.reedClumps) break; if (cs.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) >= R.SEP)) cs.push(p); }
+    const rk = S.rkind === 'leaves' ? 'reeds' : 'treeds'; cs.forEach((p, i) => cluster({ ...S, count: S.reedStems, fan: 360, fountain: 1, jitter: 1, leaf: REED_LEAF(S) }, rk, p, ground, 2000 + i, out)); reedN = cs.length; }
+  return { W, ground, soil, wet, lenses, flowers: flowersAt.length, reeds: reedN, counts: { blades: made, strands: cnt.strands, clearings: lenses.length, fronds: fronds.length }, water: withEdge }; }
+/* the flower made of leaves: its stem leaves and rosette take the cluster's leaf, its petals a broad bowl-cupped leaf */
+const flowerLook = S => ({ leaf: { size: S.csize, width: S.cwidth, widest: S.widest, tip: S.tip, thick: S.thick, lean: S.clean, arch: S.carch, curl: 0, cup: S.ccup / 100, roll: 0, taper: 1, buried: 0.3 }, petalLeaf: { size: S.fsize / 2, width: S.fsize / 3.2, widest: 0.55, tip: 110, thick: 0.45, lean: 0, lean0: 78, arch: 6, curl: 0, cup: -0.25, roll: 0, taper: 1, buried: 0 } });
+const REED_LEAF = S => ({ size: (S.reedHeight[0] + S.reedHeight[1]) / 2, width: 3.6, widest: 0.15, tip: 30, thick: 1.4, lean: 6, arch: 18, curl: 0, cup: 0.2, roll: 0, taper: 1, buried: 0.8 });
+
+function build(S) {
+  const t0 = performance.now(), out = new Gather(); let info = {};
+  if (S.scene === 'blade') { const W = 12, path = [[3, 6]], bend = S.bend * D2R, L = S.bladeLen; for (let i = 1; i < 80; i++) { const p = path[i - 1], am = bend * Math.min((i - 0.5) * G.STEP, L) / Math.max(L, 1e-6); path.push([p[0] + G.STEP * Math.cos(am), p[1] + G.STEP * Math.sin(am)]); }
+    const ground = () => BASE; bladeMesh({ path, length: L, half_w: S.bladeHW, height: S.bladeH }, ground, [0, 0, 0], { rise: S.rise, rake: S.rake, lens: S.lens, ends: S.ends, ridge: S.ridge }, out, 0);
+    info = { W, ground, counts: { blades: out.parts.length } }; }
+  else if (S.scene === 'leaf') { const W = 20, ground = () => BASE; leafMesh({ size: S.lsize, width: S.lwidth, widest: S.widest, tip: S.tip, thick: S.thick, lean: S.lean, arch: S.arch, curl: S.curl, cup: S.cup / 100, roll: S.roll, taper: S.taper, buried: 0.3 }, { at: [6, 10, BASE - 0.3 + 0.3], heading: 0 }, out, [PAINT.leaf, PAINT.leafTip]); info = { W, ground, counts: { leaves: out.parts.length } }; }
+  else if (S.scene === 'cluster') { const W = 24, ground = () => BASE, k = S.kind; const leaf = k === 'reeds' ? REED_LEAF(S) : { size: S.csize, width: S.cwidth, widest: S.widest, tip: S.tip, thick: S.thick, lean: S.clean, arch: S.carch, curl: 0, cup: S.ccup / 100, roll: 0, taper: 1, buried: 0.3 };
+    cluster({ ...S, ...flowerLook(S), leaf }, k, [12, 12], ground, 1, out); info = { W, ground, counts: { parts: out.parts.length } }; }
+  else info = meadow(S, out, S.scene === 'edge');
+  info.ms = performance.now() - t0; return { out, info }; }
+
+// ---------- the page ----------
+/* every stage: one amount (0 returns its input exactly), then the look of each mark */
+const STAGES = {
+  blade: [
+    { key: 'bend', name: 'Bend', unit: '°', min: 0, max: 90, step: 1, def: 25, hint: 'how far the spine turns over the blade (in a meadow the flow bends it)', look: [] },
+    { key: 'rise', name: 'Rise', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'each layer starts where the crest reaches it: the side view rises like a fin', look: [] },
+    { key: 'rake', name: 'Rake', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'each layer stops 0.2 mm short of the one above: the raked bow at the tip', look: [] },
+    { key: 'lens', name: 'Lens', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the cross-section: 2 lines at the bottom, widest in the middle, 1 on top', look: [] },
+    { key: 'ends', name: 'Ends', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'a line lost every 0.45 mm toward each end, so the ends are points', look: [] },
+    { key: 'ridge', name: 'Ridge', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the top layer closes over half a layer, rounder than one step', look: [] },
+  ],
+  leaf: [
+    { key: 'taper', name: 'Taper', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'from a plain strip to the outline: widest point and tip', look: [['widest', 'Widest', 0.1, 0.9, 0.05, 0.4, ''], ['tip', 'Tip', 10, 170, 1, 18, '°']] },
+    { key: 'lean', name: 'Lean', unit: '°', min: 0, max: 90, step: 1, def: 31, hint: 'tilt from upright at the root', look: [] },
+    { key: 'arch', name: 'Arch', unit: '°', min: 0, max: 150, step: 1, def: 106, hint: 'bend spread evenly over the length: the tip droops', look: [] },
+    { key: 'curl', name: 'Curl', unit: '°', min: -60, max: 60, step: 1, def: 15, hint: 'bend sideways, seen from above', look: [] },
+    { key: 'cup', name: 'Cup', unit: '%', min: -60, max: 80, step: 1, def: 45, hint: 'the section: plus raises the midrib (a roof), minus raises the edges (a bowl)', look: [] },
+    { key: 'roll', name: 'Roll', unit: '°', min: -90, max: 90, step: 1, def: 0, hint: 'the section turns about the leaf toward the tip', look: [] },
+  ],
+  cluster: [
+    { key: 'count', name: 'Leaves', unit: '', min: 0, max: 16, step: 1, def: 11, hint: 'how many leaves (petals on a flower, stems on reeds)', look: [] },
+    { key: 'fan', name: 'Fan', unit: '°', min: 0, max: 360, step: 5, def: 120, hint: 'how wide the leaves spread round the plant (360: all round)', look: [] },
+    { key: 'fountain', name: 'Fountain', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'outer leaves lean further and are shorter; on a rosette every other leaf is an inner one', look: [] },
+    { key: 'jitter', name: 'Jitter', unit: '', min: 0, max: 1, step: 0.05, def: 0.5, hint: 'each leaf’s own wander in turn, lean, length, shear and roll', look: [] },
+  ],
+  meadow: [
+    { key: 'relief', name: 'Relief', unit: ' mm', min: 0, max: 3, step: 0.1, def: 1.2, hint: 'the stand-in ground rolls by this much', look: [] },
+    { key: 'wander', name: 'Wander', unit: '°', min: 0, max: 90, step: 1, def: 60, hint: 'how far the drift of the flow turns across the tile', look: [] },
+    { key: 'meander', name: 'Meander', unit: '°', min: 0, max: 60, step: 1, def: 30, hint: 'in-phase swings of the flow, about 15 mm long (the program’s 10 to 30°: a third of this to this)', look: [] },
+    { key: 'clearings', name: 'Clearings', unit: '/sq', min: 0, max: 6, step: 0.5, def: 1.5, hint: 'eye-shaped patches of bare earth along the flow, on low ground', look: [] },
+    { key: 'flowers', name: 'Flowers', unit: '/sq', min: 0, max: 12, step: 1, def: 0, hint: 'flowers stood before the grass; the grass grows round them', look: [['fkind', 'Flower', ['today', 'leaves']], ['fsize', 'Size', 3, 10, 0.5, 5, ' mm'], ['petals', 'Petals', 0, 12, 1, 5, '']] },
+    { key: 'cover', name: 'Blades', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the share of roots that grow a blade', look: [['length', 'Length', 1, 14, 0.5, [3.5, 6.5], ' mm'], ['height', 'Height', 0.4, 4, 0.1, [1.5, 2.0], ' mm'], ['halfW', 'Half width', 0.3, 2, 0.05, [0.8, 1.25], ' mm'], ['spacing', 'Strands', 1, 4, 0.1, 1.9, ' mm']] },
+    { key: 'strays', name: 'Strays', unit: '%', min: 0, max: 30, step: 1, def: 5, hint: 'blades turned 20 to 35° off the flow (and the bank’s wander by bare earth)', look: [] },
+    { key: 'wrap', name: 'Wrap', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the flow parts round clearings, rocks and flowers', look: [] },
+    { key: 'rim', name: 'Rim', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'near the edge blades run along or toward it, never away', look: [] },
+    { key: 'press', name: 'Press', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'blades stand lower beside a rock or a flower, down to half', look: [] },
+  ],
+};
+STAGES.edge = STAGES.meadow.concat([
+  { key: 'mud', name: 'Mud', unit: ' mm', min: 0, max: 8, step: 0.5, def: 4, hint: 'a bare strip along the shore, its width wandering up to this', look: [] },
+  { key: 'shore', name: 'Shore', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'grass near the water leans toward it or runs along the shore', look: [] },
+  { key: 'reedClumps', name: 'Reeds', unit: '', min: 0, max: 6, step: 1, def: 3, hint: 'clumps where the land is just under or over the calm water', look: [['rkind', 'Reeds', ['today', 'leaves']], ['reedStems', 'Stems', 1, 14, 1, 7, ''], ['reedHeight', 'Height', 4, 16, 0.5, [8, 13], ' mm']] },
+]);
+const SHAPE = { blade: [['bladeLen', 'Length', 1, 14, 0.5, 5, ' mm'], ['bladeH', 'Height', 0.4, 4, 0.1, 1.8, ' mm'], ['bladeHW', 'Half width', 0.3, 2, 0.05, 1.0, ' mm']],
+  leaf: [['lsize', 'Size', 2, 16, 0.5, 12, ' mm'], ['lwidth', 'Width', 0.6, 6, 0.1, 2.0, ' mm'], ['thick', 'Thickness', 0.4, 1.5, 0.05, 0.45, ' mm']],
+  cluster: [['kind', 'Plant', Object.entries(KINDS).map(([k, v]) => [k, v.label])], ['csize', 'Leaf size', 2, 14, 0.5, 7, ' mm'], ['cwidth', 'Leaf width', 0.6, 5, 0.1, 1.4, ' mm'], ['clean', 'Inner lean', 0, 85, 1, 30, '°'], ['carch', 'Arch', 0, 120, 1, 30, '°'], ['ccup', 'Cup', -60, 80, 1, 30, '%'],
+    ['stemH', 'Stem', 2, 14, 0.5, 7, ' mm'], ['stemW', 'Stem width', 0.6, 2, 0.05, 1.0, ' mm'], ['stemLeaves', 'Stem leaves', 0, 4, 1, 2, ''], ['rosette', 'Rosette', 0, 8, 1, 3, ''], ['fsize', 'Head', 3, 10, 0.5, 5, ' mm'], ['centre', 'Centre', 0.3, 3, 0.1, 1.5, ' mm'], ['stem', 'Column', 0.3, 4, 0.1, 1, ' mm'], ['dome', 'Dome', 0.2, 3, 0.1, 1, ' mm'], ['petal', 'Petal dome', 0.2, 3, 0.1, 0.5, ' mm'], ['reedHeight', 'Reed height', 4, 16, 0.5, [8, 13], ' mm']] };
+/* a cluster kind sets its own leaf defaults when picked, so each plant opens looking like itself */
+const KIND_LOOK = { tuft: { count: 11, fan: 120, csize: 7, cwidth: 1.4, clean: 30, carch: 30, ccup: 30 }, rosette: { count: 7, fan: 360, csize: 6, cwidth: 3.2, clean: 78, carch: 5, ccup: -20 }, flower: { count: 5, fan: 360, csize: 5, cwidth: 1.6, clean: 50, carch: 20, ccup: 20 }, reeds: { count: 7, fan: 360 }, tflower: { count: 5 }, treeds: { count: 7 } };
+/* which of the plant's settings each kind reads, so the panel shows only those */
+const KIND_ROWS = { tuft: ['csize', 'cwidth', 'clean', 'carch', 'ccup'], rosette: ['csize', 'cwidth', 'clean', 'carch', 'ccup'], flower: ['csize', 'cwidth', 'clean', 'carch', 'ccup', 'stemH', 'stemW', 'stemLeaves', 'rosette', 'fsize'], reeds: ['reedHeight'], tflower: ['fsize', 'centre', 'stem', 'dome', 'petal'], treeds: ['reedHeight'] };
+const SCENES = { blade: 'One blade', leaf: 'One leaf', cluster: 'One cluster', meadow: 'Meadow, 35 mm', edge: 'Rock and water' };
+const state = { scene: 'meadow', seed: 7, kind: 'tuft' };
+const allSettings = () => { const out = []; for (const sc of Object.keys(STAGES)) { for (const s of STAGES[sc]) { out.push([s.key, s.name, s.min, s.max, s.step, s.def, s.unit]); out.push(...s.look); } if (SHAPE[sc]) out.push(...SHAPE[sc]); } return out; };
+for (const [k, , a, , , def] of allSettings()) if (!(k in state)) state[k] = Array.isArray(a) ? a[0][0] ?? a[0] : Array.isArray(def) ? def.slice() : def;
+state.fkind = 'today'; state.rkind = 'today';
+const $ = id => document.getElementById(id), fmt = (v, unit) => Array.isArray(v) ? `${+v[0].toFixed(2)}..${+v[1].toFixed(2)}${unit}` : `${+(+v).toFixed(2)}${unit}`;
+/* a setting row: a slider, a low..high pair for a range, or a choice */
+function rowHtml([k, label, a, b, step, def, unit]) {
+  if (Array.isArray(a)) return `<div class="row"><label for="i-${k}">${label}</label><select id="i-${k}" data-k="${k}">${a.map(o => Array.isArray(o) ? `<option value="${o[0]}">${o[1]}</option>` : `<option value="${o}">${o === 'today' ? 'today’s' : 'from leaves'}</option>`).join('')}</select></div>`;
+  if (Array.isArray(def)) return `<div class="row"><label for="i-${k}-0">${label} low</label><input type="range" id="i-${k}-0" data-k="${k}" data-i="0" min="${a}" max="${b}" step="${step}"><output id="o-${k}"></output></div><div class="row"><label for="i-${k}-1">${label} high</label><input type="range" id="i-${k}-1" data-k="${k}" data-i="1" min="${a}" max="${b}" step="${step}"><output></output></div>`;
+  return `<div class="row"><label for="i-${k}">${label}</label><input type="range" id="i-${k}" data-k="${k}" min="${a}" max="${b}" step="${step}"><output id="o-${k}"></output></div>`; }
+const units = {}; for (const r of allSettings()) units[r[0]] = r[6] || '';
+function panel() { const sc = state.scene, st = STAGES[sc]; let h = `<h3>Scene</h3><div class="seg">${Object.entries(SCENES).map(([k, v]) => `<button data-scene="${k}">${v}</button>`).join('')}</div>`;
+  h += rowHtml(['seed', 'Seed', 1, 99, 1, 7, '']);
+  if (SHAPE[sc]) h += `<h3>${sc === 'cluster' ? 'The plant' : 'Its size'}</h3>` + SHAPE[sc].filter(r => sc !== 'cluster' || r[0] === 'kind' || KIND_ROWS[state.kind].includes(r[0])).map(rowHtml).join('');
+  h += `<h3>Stages, in the order they apply</h3><div class="seg"><button id="b-zero">All at 0</button><button id="b-def">Today’s</button></div>`;
+  st.forEach((s, i) => { h += `<div class="stage" id="st-${s.key}"><div class="row"><label for="i-${s.key}"><span class="num" data-open="${s.key}" title="${s.look.length ? 'show its look' : ''}">${i + 1}${s.look.length ? '▸' : ''}</span>${s.name}</label><input type="range" id="i-${s.key}" data-k="${s.key}" min="${s.min}" max="${s.max}" step="${s.step}"><output id="o-${s.key}"></output></div><p class="hint">${s.hint}</p>${s.look.length ? `<div class="look">${s.look.map(rowHtml).join('')}</div>` : ''}</div>`; });
+  $('panel').innerHTML = h;
+  for (const el of $('panel').querySelectorAll('input[data-k], select[data-k]')) el.addEventListener('input', e => { const k = el.dataset.k; if (el.tagName === 'SELECT') { state[k] = el.value; if (k === 'kind') { Object.assign(state, KIND_LOOK[el.value]); panel(); } } else if (el.dataset.i) { const v = state[k].slice(); v[+el.dataset.i] = +el.value; if (v[0] > v[1]) v[1 - el.dataset.i] = v[+el.dataset.i]; state[k] = v; } else state[k] = +el.value; update(); });
+  for (const b of $('panel').querySelectorAll('[data-scene]')) b.addEventListener('click', () => { state.scene = b.dataset.scene; panel(); update(true); });
+  for (const b of $('panel').querySelectorAll('[data-open]')) b.addEventListener('click', e => { e.preventDefault(); $('st-' + b.dataset.open).classList.toggle('open'); });
+  $('b-zero').addEventListener('click', () => { for (const s of STAGES[state.scene]) state[s.key] = s.min < 0 ? 0 : s.min; update(); });
+  $('b-def').addEventListener('click', () => { for (const s of STAGES[state.scene]) state[s.key] = state.scene === 'cluster' && KIND_LOOK[state.kind][s.key] !== undefined ? KIND_LOOK[state.kind][s.key] : s.def; update(); });
+  sync(); }
+function sync() { for (const el of $('panel').querySelectorAll('input[data-k], select[data-k]')) { const k = el.dataset.k, v = state[k]; el.value = el.dataset.i ? v[+el.dataset.i] : v; const o = $('o-' + k); if (o) o.textContent = fmt(v, units[k] || ''); }
+  for (const b of $('panel').querySelectorAll('[data-scene]')) b.setAttribute('aria-pressed', b.dataset.scene === state.scene ? 'true' : 'false');
+  const st = STAGES[state.scene]; $('b-zero').setAttribute('aria-pressed', st.every(s => state[s.key] === (s.min < 0 ? 0 : s.min)) ? 'true' : 'false'); }
+
+// drawing: z is up, as in the program
+const renderer = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: true, preserveDrawingBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 4 / 3, 0.5, 2000);
+camera.up.set(0, 0, 1); const controls = new THREE.OrbitControls(camera, $('cv'));
+scene.background = new THREE.Color(0xD9E0EB); scene.add(new THREE.HemisphereLight(0xffffff, 0x606a78, 0.5)); const sun = new THREE.DirectionalLight(0xffffff, 0.8); scene.add(sun);
+let objs = [], curW = 0, lastCam = 'low', box = null;
+const cam = which => { lastCam = which; const W = curW, c = W / 2; controls.target.set(c, c, BASE + (W < 25 ? 2 : 0));
+  if (which === 'top') camera.position.set(c, c - 0.01, BASE + W * 2.4); else if (which === 'low') camera.position.set(c - W * 0.55, c - W * 1.55, BASE + W * 0.55); else if (box && W < 34) { /* close on a single plant: framed on what was made */ const m = [(box[0] + box[3]) / 2, (box[1] + box[4]) / 2, (box[2] + box[5]) / 2], r = Math.max(2, Math.hypot(box[3] - box[0], box[4] - box[1], box[5] - box[2])); controls.target.set(...m); camera.position.set(m[0] - r * 0.55, m[1] - r * 1.5, m[2] + r * 0.55); }
+  else { camera.position.set(c - W * 0.2, c - W * 0.62, BASE + W * 0.3); controls.target.set(c, c - W * 0.05, BASE + 0.5); }
+  sun.position.set(c - W * 1.1, c - W * 0.6, BASE + W * 1.4); controls.update(); draw(); };
+const draw = () => renderer.render(scene, camera); controls.addEventListener('change', draw);
+const fit = () => { const v = $('view'), w = v.clientWidth, h = v.clientHeight; renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); draw(); };
+new ResizeObserver(fit).observe($('view'));
+/* the ground under everything: a height grid in dirt (mud by the water, its bare clearings the same dirt), the tile's sides dark, the water a flat calm plane */
+function groundObjects(info) { const W = info.W, st = W > 20 ? 0.25 : 0.2, n = Math.round(W / st) + 1, pos = new Float32Array(n * n * 3), col = new Float32Array(n * n * 3), idx = [];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, x = i * st, y = j * st, z = info.ground(x, y); pos.set([x, y, z], 3 * k); const mudv = info.soil && info.water ? (info.wet(x, y) ? 1 : 0) : 0; col.set(mix(PAINT.dirt, PAINT.mud, mudv * 0.6), 3 * k); }
+  for (let j = 0; j + 1 < n; j++) for (let i = 0; i + 1 < n; i++) { const a = j * n + i; idx.push(a, a + 1, a + n, a + 1, a + n + 1, a + n); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const out = [new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }))];
+  /* the tile's sides, down to the bed */
+  const side = []; for (let i = 0; i + 1 < n; i++) for (const [ax, fixed] of [[0, 0], [0, W], [1, 0], [1, W]]) { const p = t => ax === 0 ? [t, fixed] : [fixed, t], a = p(i * st), b = p((i + 1) * st), za = info.ground(...a), zb = info.ground(...b); side.push(...a, 0, ...b, 0, ...b, zb, ...a, 0, ...b, zb, ...a, za); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(side, 3)); sg.computeVertexNormals(); out.push(new THREE.Mesh(sg, new THREE.MeshLambertMaterial({ color: 0x2a2c2e, side: THREE.DoubleSide })));
+  if (info.water) { const wg = new THREE.PlaneGeometry(W, W); wg.translate(W / 2, W / 2, STANDIN.calm); out.push(new THREE.Mesh(wg, new THREE.MeshPhongMaterial({ color: 0x3d7f95, transparent: true, opacity: 0.72, shininess: 60 }))); }
+  return out; }
+/* overhang: a face that looks down, past 55° from a wall is orange, past 65° red; faces buried in the ground do not print and are not counted */
+function overhang(out, ground, skip) { const P = out.p, T = out.t, nT = T.length / 3, band = [], red = [], st = { down: 0, band: 0, red: 0, tris: nT, hiddenDown: 0 };
+  const sinO = Math.sin(55 * D2R), sinS = Math.sin(65 * D2R);
+  for (let f = 0; f < nT; f++) { const a = 3 * T[3 * f], b = 3 * T[3 * f + 1], c = 3 * T[3 * f + 2], ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, A2 = Math.hypot(nx, ny, nz); if (A2 < 1e-12 || nz >= 0 || skip(T[3 * f])) continue;
+    const cx = (P[a] + P[b] + P[c]) / 3, cy = (P[a + 1] + P[b + 1] + P[c + 1]) / 3, cz = (P[a + 2] + P[b + 2] + P[c + 2]) / 3; if (cz < ground(clamp(cx, 0, 1e3), clamp(cy, 0, 1e3)) + 0.02) continue;
+    const area = A2 / 2, down = -nz / A2; st.down += area;
+    if (down > sinS) { st.red += area; red.push(f); } else if (down > sinO) { st.band += area; band.push(f); } }
+  return { st, band, red }; }
+function paintFaces(out, list, color) { const P = out.p, T = out.t, pos = new Float32Array(list.length * 9); let q = 0; for (const f of list) for (let k = 0; k < 3; k++) { const v = 3 * T[3 * f + k]; pos[q++] = P[v]; pos[q++] = P[v + 1]; pos[q++] = P[v + 2]; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); }
+let last = null;
+function show(res) { const { out, info } = res; for (const o of objs) { scene.remove(o); o.geometry.dispose(); o.material.dispose(); } objs = [];
+  objs.push(...groundObjects(info));
+  if (out.t.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out.p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(out.c, 3)); g.setIndex(out.t.length > 65535 ? new THREE.Uint32BufferAttribute(out.t, 1) : new THREE.Uint16BufferAttribute(out.t, 1)); g.computeVertexNormals();
+    objs.push(new THREE.Mesh(g, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x222222 }))); }
+  /* the stand-in rock is not a plant: its faces are left out of the numbers */
+  const rk = out.parts.find(p => p.kind === 'rock'), skip = rk ? v => v >= rk.from && v <= rk.from + rk.n : () => false;
+  const ov = overhang(out, info.ground, skip), band = ov.band, red = ov.red, bandA = ov.st.band, redA = ov.st.red;
+  if (band.length) objs.push(paintFaces(out, band, 0xF08C2A)); if (red.length) objs.push(paintFaces(out, red, 0xD83A2E));
+  for (const o of objs) scene.add(o);
+  box = null; if (out.p.length) { box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; for (let i = 0; i < out.p.length; i += 3) for (let k = 0; k < 3; k++) { box[k] = Math.min(box[k], out.p[i + k]); box[k + 3] = Math.max(box[k + 3], out.p[i + k]); } }
+  if (info.W !== curW) { curW = info.W; cam(lastCam); } draw();
+  const c = info.counts || {}, th = out.thin, down = Math.max(1e-9, ov.st.down), pct = a => (100 * a / down).toFixed(2);
+  const cntTxt = Object.entries({ ...c, flowers: info.flowers, 'reed clumps': info.reeds }).filter(([k, v]) => v !== undefined && v !== null && (v || ['blades', 'leaves', 'parts'].includes(k))).map(([k, v]) => `${k} <b>${v.toLocaleString()}</b>`).join(' &nbsp; ');
+  $('tag').textContent = `${SCENES[state.scene].toLowerCase()}${state.scene === 'cluster' ? ' · ' + KINDS[state.kind].label.toLowerCase() : ''} · seed ${state.seed}`;
+  $('stats').innerHTML = `${cntTxt} &nbsp; triangles <b>${(out.t.length / 3).toLocaleString()}</b><br>` +
+    (isFinite(th.w) ? `Thinnest made: <b>${th.w.toFixed(2)} mm</b> wide, <b>${th.t.toFixed(2)} mm</b> ${th.what === 'blade' ? 'tall' : 'thick'} (${th.what}${/blade/.test(th.what) ? ': its top line' : ', its last 0.5 mm left out'}; 1 line is 0.45, 2 layers 0.40) &nbsp; ` : 'Nothing made &nbsp; ') +
+    `<br>Overhang: <span class="o">${bandA.toFixed(2)} mm²</span> orange (${pct(bandA)}%), <span class="r">${redA.toFixed(2)} mm²</span> red (${pct(redA)}%) of ${down.toFixed(0)} mm² facing down; budget 0.1% each${(c.blades || 0) > 1 ? ' (every face of every blade is counted, also those inside a neighbour that the program’s union takes away)' : ''} &nbsp; Made in <b>${info.ms.toFixed(0)} ms</b>`;
+  window.__last = { counts: c, tris: out.t.length / 3, thin: th, band: bandA, red: redA, down, ms: info.ms, flowers: info.flowers, reeds: info.reeds }; }
+let pending = 0; const update = recam => { sync(); clearTimeout(pending); pending = setTimeout(() => { last = build(state); show(last); }, 30); };
+/* the build alone, for checks: every stage at 0 must give the bare input */
+window.__build = s => build({ ...state, ...s });
+for (const b of document.querySelectorAll('[data-cam]')) b.addEventListener('click', () => cam(b.dataset.cam));
+panel(); fit(); update();
+</script>
