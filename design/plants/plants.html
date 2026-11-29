@@ -62,7 +62,7 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent)
 .note { max-width: 72ch; margin: 0 0 10px; } ul.note { padding-left: 20px; } ul.note li { margin: 4px 0; }
 .stats .over { color: var(--over); font-weight: 600; }
 code { font: 13px var(--f-code); }
-#stl-msg { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }   /* what the last Save STL checked and saved, beside the button */
+#stl-msg, #board-msg { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }   /* what the last Save STL checked and saved, beside the button */
 </style>
 <main>
   <h1>Plants on the Bench</h1>
@@ -79,19 +79,30 @@ code { font: 13px var(--f-code); }
   <h2>What the page is</h2>
   <p class="note">A bench for the grass and the small plants on a 35&nbsp;mm terrain tile. Everything is drawn at true size in millimetres, as it would be printed on an FDM printer (a 0.4&nbsp;mm nozzle, so one line is about 0.42&nbsp;mm; 0.2&nbsp;mm layers; no supports) and then painted by hand. <b>Sliced</b>, beside the view buttons, shows the scene as the printer lays it, and the grass is designed to look right there. Pick a scene at the top of the panel. The stages under it apply in the order listed, and each one at 0 gives back exactly what came before it. The line under the picture gives the numbers each build is held to.</p>
 
-  <h2>The meadow</h2>
   <h2>What prints</h2>
   <p class="note">A printer with a 0.4&nbsp;mm nozzle lays lines about 0.42&nbsp;mm wide in layers 0.2&nbsp;mm tall. Those are the only units the print has. A step is a whole layer. A ridge narrower than one line is not laid at all. A gap narrower than about a third of a line fuses shut. A slope finer than a layer, a twist, a fold or a 0.1&nbsp;mm groove does not exist in the print. A slicer lays a narrow ridge as one or two lines running along it, so the way a ridge runs is the print&rsquo;s grain.</p>
   <p class="note"><b>Sliced</b> shows this. It takes the print file&rsquo;s closed shells (the same ones Save STL writes), finds for every 0.05&nbsp;mm pixel where each shell is entered and left, and cuts their union at the middle of each layer. In each layer it fuses the gaps narrower than a third of a line, takes away what is narrower than a line (everything a disc of half a line cannot reach while staying inside), and drops regions smaller than a line squared. What is left is drawn as stepped layers, each a shade lighter or darker than the next. Plants overhang nothing by rule, so a layer is laid whatever is under it. <b>Layer height</b> and <b>Line width</b> (under Print) set the printer. It takes two to four seconds on a meadow and runs only while Sliced is on.</p>
   <p class="note">The line under the picture then gives the print measures. <i>Lost</i>: the share of the grass where the printed top differs from the model&rsquo;s (both taken to whole layers, so the ground&rsquo;s own terraces do not count). <i>Detail</i>: the spread of the printed top about a 3&nbsp;mm blur of it, and the share of the grass within 1&nbsp;mm of a riser two layers or more tall that is not a ground terrace. Then how many regions were too narrow to lay and how many gaps fused, and how many layers a standing column is laid as one line alone, which is weak.</p>
 
   <h2>The meadow</h2>
-  <p class="note"><b>The grass for print</b> (the default). The ground is raised a little by a mound of thatch, and blades stand on it as ridges along the flow. A blade is 0.7 to 0.95&nbsp;mm wide at its foot, about two lines, and 3.5 to 8&nbsp;mm long. It keeps its width for the first part of its length and then narrows straight to a point a little over one line wide, so its point is one line laid along it. It stands two to four whole layers over the layer the ground prints at under it, counted from the print&rsquo;s floor, so every top is a layer the slicer lays. Its sides are upright. Its last third steps down a layer, and its last eighth another; its first half millimetre is a layer lower, where it tucks under the blade before it. A blade two lines wide carries one more layer on its middle line, a crest. There are two tiers: short two-layer blades on strands 1.35&nbsp;mm apart, and longer three-layer blades on their own strands 1.7&nbsp;mm apart. They are drawn lowest first, and each blade cuts a groove a line wide round itself into what was drawn before, so taller blades lie over shorter ones and no two ridges touch. After that, what a line cannot lay is taken from the model too, layer by layer, so what is drawn is what prints. The blades leave their strands by turns, a little to one side and back, so grooves do not line up into long channels.</p>
-  <p class="note">The paint follows the ridges: the grooves near black, a ridge&rsquo;s lower layers green, its top layer yellow-green turning straw toward its end, and a drybrush that lights what stands over its neighbours. The rolling ground still prints as terraces; under the ridges the thatch mound is kept low (0.4 of the Hummocks&rsquo; height), so its terraces lie far apart, and a ridge crosses a terrace with a one-layer step.</p>
-  <p class="note"><b>Swaths</b> (1). The grass lies in broad swaths, 8 to 15&nbsp;mm across and longer along the flow. Each swath turns its own way off the flow, 15 to 32&deg; to one side or the other, so neighbours lie in clearly different directions, and the print&rsquo;s grain turns with them. Between two swaths the turn bends softly over a seam, never in a whorl. A blade mid-swath stands a layer taller and one on a seam a layer lower. The paint follows: dark in a seam, straw where a swath stands tall toward its downstream end. The clearings, the plants and the rock stay where they were.</p>
+  <p class="note"><b>The grass for print</b> (the default) is combed strands of single-line ridges, laid over one another as hair is. A ridge is 0.5 to 0.72&nbsp;mm wide at its foot, a hair over one line to under two, and narrows over its last half to 0.5&nbsp;mm, so the slicer lays it as one clean wall and its end is one line laid along it. It is 8 to 18&nbsp;mm long and runs with the flow. Strands lie 0.88&nbsp;mm apart, a ridge and a groove; along a strand a new ridge starts every 0.6 of a ridge&rsquo;s length, so each overlaps the next, and the starts are staggered from strand to strand.</p>
+  <p class="note">A ridge stands 2 to 5 whole layers over the layer the ground prints at under it. How many comes from the body of the mat where it roots: clumps a few millimetres across, taller mid-swath and lower on a seam, give or take one layer of its own. Over its last 0.6 of its length it steps down a layer at a time to one layer at its end, a long low wedge, so its end is a point and not a blunt cap. Its first 0.6&nbsp;mm is a layer lower, where it tucks under the ridge before it.</p>
+  <p class="note">Ridges are laid lowest first. Round itself each cuts a groove 0.23&nbsp;mm wide (more than the third of a line a slicer fuses) one or two layers under its own top, never lower than the floor. The floor is two layers under the body, so a groove is a step down to the next ridge, not a well to the ground, and ridges of different heights lie over one another as shingled leaves. Where strands part wider than a groove, the floor is laid too. What a line cannot lay is then taken from the model, layer by layer, so what is drawn is what prints. Last, the outline is smoothed across one grid step, so a ridge&rsquo;s side is a short slope and not a saw of grid corners; a layer&rsquo;s middle still cuts it where it was.</p>
+  <p class="note">The paint follows the ridges: grooves dark green, a ridge&rsquo;s lower layers green and its upper layers a lighter green, straw only on its upper layers toward its end, and a drybrush that lights what stands over its neighbours. Under the ridges the thatch mound is kept low (0.4 of the Hummocks&rsquo; height), so the ground&rsquo;s terraces lie far apart. Toward bare earth the body fades, so the mat comes down to the earth.</p>
+  <p class="note"><b>Swaths</b> (1). The grass lies in broad swaths, 8 to 15&nbsp;mm across and longer along the flow. Each swath turns its own way off the flow, 15 to 32&deg; to one side or the other, so neighbours lie in clearly different directions, and the print&rsquo;s grain turns with them. Between two swaths the turn bends softly over a seam, never in a whorl. The body of the mat stands taller mid-swath and lower on a seam. The paint follows: dark in a seam, straw where a swath stands tall toward its downstream end. The clearings, the plants and the rock stay where they were.</p>
   <p class="note"><b>Grass: fine (screen only)</b>, under Print, is the earlier grass, kept to compare. It does not print: its leaves are 0.5&nbsp;mm wide and 0.1&nbsp;mm apart and two layers tall, so they fuse, and their shape lives in slopes finer than a layer. It is a combed height-field mat with two tiers of narrow top leaves laid on it. The Blades stage&rsquo;s look settings, Comb&rsquo;s pointed ridges, Cut, and Top blades with its switches (Brush, Shingle, Notches, Barbs, Twist, Curl) are for it alone.</p>
   <p class="note"><b>Clearings and stones.</b> Two to four patches of bare earth, 11 to 17&nbsp;mm long, lie along the flow on low ground. Their earth is painted as soil: a mottle, a fine speckle, a damp shade under the grass. Each holds an angular stone with a flat pale top, two or three smaller broken stones against it, pebbles, and grit. Every stone is seated from the lowest point of the ground under its footprint and sunk a third of its height under that, so its rim is buried all round, also on a slope&rsquo;s downhill side. The grass thins out toward a clearing instead of ending in a wall.</p>
-  <p class="note"><b>At the rock, the plants and the tile&rsquo;s side.</b> Short blades and two rings of top leaves are rooted round the rock&rsquo;s foot and round each plant, so the grass meets them on every side. The stand-in rock is a block of broken stone 2.8&nbsp;mm high over the lowest ground under it, sunk into the soil as every stone is, with the thatch banked against it: seventeen facets round and seven up, each facet its own shade of grey, a flat pale top with two to four corners of its rim knocked off, and moss creeping up its foot in small patches. A facet is one large triangle, so only its mossiest corner is green, fading across the face; no facet is green all over. Near the tile&rsquo;s side the flow turns along or toward it, each heading the short way, so no whorl forms. The grass for print is cut by the side&rsquo;s plane, so the side is a clean face of whole layers and two tiles butt; the fine grass eases into a smooth line within 1&nbsp;mm of the side (<b>Cut</b>).</p>
+  <p class="note"><b>At the rock, the plants and the tile&rsquo;s side.</b> Short blades and two rings of top leaves are rooted round the rock&rsquo;s foot and round each plant, so the grass meets them on every side. The stand-in rock is a block of broken stone 2.8&nbsp;mm high over the lowest ground under it, sunk into the soil as every stone is, with the thatch banked against it: seventeen facets round and seven up, each facet its own shade of grey, a flat pale top with two to four corners of its rim knocked off, and moss creeping up its foot in small patches. A facet is one large triangle, so only its mossiest corner is green, fading across the face; no facet is green all over. Near the tile&rsquo;s side the flow turns along or toward it, each heading the short way, so no whorl forms; the grass for print keeps the tiling contract below. The fine grass eases into a smooth line within 1&nbsp;mm of the side (<b>Cut</b>).</p>
+
+  <h2>Tiles side by side</h2>
+  <p class="note">Any meadow tile sits beside any other, at any quarter turn or flip, and the seam shows no step. The contract, for the grass for print:</p>
+  <ul class="note">
+    <li><b>The ground meets one level.</b> Within 2.4&nbsp;mm of every side the ground stands at the edge level, 3.4&nbsp;mm over the tile&rsquo;s bottom (the project&rsquo;s own edge level; in the bench the tile&rsquo;s bottom is z&nbsp;=&nbsp;0 and its edge level is 17 layers of 0.2&nbsp;mm). Over the next 4&nbsp;mm in, the tile&rsquo;s own relief and thatch ease up from it.</li>
+    <li><b>The grass at a side follows one rule.</b> Thirty-seven ridges cross each side squarely, near the middles of 37 equal parts. Each ridge&rsquo;s place (up to 0.15 of a part off), how far in it reaches (0.9 to 2.4&nbsp;mm) and how tall it stands at the side (3 to 5 layers, stepping down inward to one) hang only on its place along the side counted from the nearer end. So the rule is the same for every tile and reads the same from either end, and a ridge cut by the side goes on in whatever tile stands beside it. Its grooves are one layer under it. Over the last 4&nbsp;mm before the band the tile&rsquo;s own grain turns to cross the side squarely too, so its ridges run on into the rule&rsquo;s.</li>
+    <li><b>Nothing a tile owns alone lies near a side.</b> No clearing, stone, flower or plant comes within 2.4&nbsp;mm of it.</li>
+  </ul>
+  <p class="note"><b>Board, 3 by 3</b> (a scene) lays nine meadow tiles side by side: tile <i>t</i> is the meadow at the Seed plus 11<i>t</i>, built exactly as a single tile. <b>Shuffle</b> draws each tile a new place and quarter turn; shuffles are numbered, so a shuffle can be seen again. <b>Reset</b> puts the tiles back in order, unturned. The board is built a tile at a time and says how far it has come; Sliced slices each tile. The line under it gives the seams: along every shared side, at every grid step, the step from one tile to the next in the ground and in the printed top (the model&rsquo;s whole layers, which is what prints), for this board and for shuffles 1 to 5.</p>
+  <p class="note">What the contract costs: each side carries a band of short ridges crossing it, and each tile&rsquo;s grain swings round to meet its sides, so a board still shows its squares faintly as a change of grain, though not as a step. The Rock and water tile cannot meet the contract: its water crosses two sides below the edge level, so it is not on the board.</p>
 
   <h2>The plants</h2>
   <p class="note">Each plant can be seen alone in One cluster. They grow in the meadow and in the rock-and-water edge.</p>
@@ -117,7 +128,7 @@ code { font: 13px var(--f-code); }
 
   <h2>Printing it</h2>
   <p class="note"><b>Least thickness of standing parts</b> (under Print, 0.45 to 0.9&nbsp;mm, 0.9 by default): a part that stands free (a flower&rsquo;s stem, shoots, sepals and standing leaves, a tuft&rsquo;s or a sedge&rsquo;s shoots, the rushes&rsquo; tips and stout stems) is at least this wide and this thick. At 0.45 it is one printed line, the weakest thing the printer makes, and Sliced shows a rush&rsquo;s tips lost or laid as single-line columns up to seven layers tall; at 0.9 it is two lines, and they print. Each keeps its length, so a thicker part stands less slender. Lying leaves and fused bodies keep their own sizes.</p>
-  <p class="note"><b>Save STL</b> saves the scene showing, to open in a slicer: in millimetres, z up, the tile&rsquo;s floor at z&nbsp;=&nbsp;0. The tile is one closed solid: the ground and the grass as drawn on top, four upright sides, and a plain slab at least 2.0&nbsp;mm thick under the lowest point of its top, its floor on a whole layer so the grass&rsquo;s tops are whole layers over it (the real tile&rsquo;s connector underside is not this bench&rsquo;s business). Every other part (each plant part, each top leaf of the fine grass, stone and the stand-in rock) is a closed shell of its own, built whole for print: the covered tops and buried floors the view leaves out are put back. The shells overlap the tile and each other; a slicer unions them into one model. The rock is a stand-in, and the water is left out. Before saving, the page checks every shell is closed (each edge shared by exactly two triangles) and wound outward, and says so beside the button with the size, triangles and file size. Published as an Artifact, the page saves a .zip holding the .stl, since the platform saves no .stl.</p>
+  <p class="note"><b>Save STL</b> saves the scene showing, to open in a slicer: in millimetres, z up, the tile&rsquo;s floor at z&nbsp;=&nbsp;0. The tile is one closed solid: the ground and the grass as drawn on top, four upright sides, and its floor at the tile&rsquo;s bottom, so its edge level stands 3.4&nbsp;mm over it as every tile&rsquo;s does (a tile whose top dips within 2.0&nbsp;mm of that is floored lower); the floor lies on a whole layer, so the grass&rsquo;s tops are whole layers over it (the real tile&rsquo;s connector underside is not this bench&rsquo;s business). Every other part (each plant part, each top leaf of the fine grass, stone and the stand-in rock) is a closed shell of its own, built whole for print: the covered tops and buried floors the view leaves out are put back. The shells overlap the tile and each other; a slicer unions them into one model. The rock is a stand-in, and the water is left out. Before saving, the page checks every shell is closed (each edge shared by exactly two triangles) and wound outward, and says so beside the button with the size, triangles and file size. Published as an Artifact, the page saves a .zip holding the .stl, since the platform saves no .stl.</p>
 
   <h2>The light</h2>
   <p class="note">With <b>Lamp</b> on (the default), a low key light from the left, about 40&deg; up, casts shadows, and the room&rsquo;s light fills the shade. The finish is matte, as a painted model on a table is seen. This is matched so the meadow&rsquo;s median brightness is the reference photo&rsquo;s. Off is an even light. The lamp changes no colour of the model.</p>
@@ -590,6 +601,9 @@ function makeFlow(S, W, ground, lenses, wraps, water, base = null) {
     if (S.rim > 0) for (const [ei, [dist, outN]] of [[y, -Math.PI / 2], [W - x, 0], [W - y, Math.PI / 2], [x, Math.PI]].entries()) { const reach = G.EDGE_FLOW[0] + (G.EDGE_FLOW[1] - G.EDGE_FLOW[0]) * s01(0.5 + 0.35 * rimN[0](x, y)), ok = (G.EDGE_OK[0] + (G.EDGE_OK[1] - G.EDGE_OK[0]) * s01(0.5 + 0.35 * rimN[1](x, y))) * D2R, pull = G.EDGE_PULL[0] + (G.EDGE_PULL[1] - G.EDGE_PULL[0]) * s01(0.5 + 0.35 * rimN[2](x, y));
       const wgt = S.rim * s01(1 - Math.max(0, dist) / reach); if (wgt <= 0) continue; let phi = Math.atan2(Math.sin(a - outN), Math.cos(a - outN)); const own = Math.sign(phi || 1), side = own, a0 = Math.abs(phi); let aa = a0 > ok ? ok + (a0 - ok) * (1 - wgt) : a0;
       aa *= 1 - pull * wgt * s01((Math.PI / 2 + G.PULL_SOFT - a0) / (2 * G.PULL_SOFT)); a = outN + side * aa; }
+    /* 3b the grass for print keeps the tiling contract: over the last EASE before the edge band the grain turns to cross the side squarely (the short way, either way along the axis), so the tile's ridges run on into the edge rule's */
+    if (S.grass !== 'fine' && S.rim > 0) for (const [dist, axis] of [[y, Math.PI / 2], [W - x, 0], [W - y, Math.PI / 2], [x, 0]]) { const wgt = S.rim * (1 - s01((dist - TILE.BAND) / TILE.EASE)); if (wgt <= 0) continue;
+      let phi = Math.atan2(Math.sin(a - axis), Math.cos(a - axis)); if (phi > Math.PI / 2) phi -= Math.PI; else if (phi < -Math.PI / 2) phi += Math.PI; a -= wgt * phi; }
     /* 4 by water the grass leans toward it or runs along the shore */
     if (water && S.shore > 0) { const d = water.dist(xc, yc); if (d < G.SHORE_STEER) { const toW = water.dir(xc, yc), wgt = S.shore * s01(1 - d / G.SHORE_STEER), phi = Math.atan2(Math.sin(a - toW), Math.cos(a - toW)), a0 = Math.abs(phi), ok = G.SHORE_OK * D2R; let aa = a0 > ok ? ok + (a0 - ok) * (1 - wgt) : a0; aa *= 1 - G.SHORE_PULL * wgt; a = toW + Math.sign(phi || 1) * aa; } }
     th[j * nx + i] = a; }
@@ -638,17 +652,25 @@ function placeLenses(seed, W, count, ground, flow, area) { if (count <= 0) retur
   for (let i = 0; i < G.LENS_CAND; i++) { const p = [u.uni(G4.CLEAR_RIM, W - G4.CLEAR_RIM), u.uni(G4.CLEAR_RIM, W - G4.CLEAR_RIM)]; if (!area(p[0], p[1])) continue; cand.push({ p, s: -(ground(p[0], p[1]) - BASE) + G.LENS_SCORE_NOISE * sc(p[0], p[1]) }); }
   cand.sort((a, b) => b.s - a.s); const out = [], warp = noise(seed, 'lens-warp', G.LENS_WARP_SIGMA);
   for (const c of cand) { if (out.length >= count) break; if (out.some(o => Math.hypot(o.c[0] - c.p[0], o.c[1] - c.p[1]) < G4.CLEAR_SEP)) continue; const v = stream(seed, 'lens', out.length), hl = v.range(G4.CLEAR_HL);
-    out.push({ c: c.p, axis: flow.at(c.p[0], c.p[1]), hl, hw: hl * v.range(G4.CLEAR_ASPECT), warp: (x, y) => G.LENS_WARP * warp(x, y) }); }
+    const L = { c: c.p, axis: flow.at(c.p[0], c.p[1]), hl, hw: hl * v.range(G4.CLEAR_ASPECT), warp: (x, y) => G.LENS_WARP * warp(x, y) };
+    /* a clearing is the tile's own: none reaches into the edge band (its outline walked, with its warp's reach and its soft edge) */
+    const keep = TILE.BAND + G.LENS_WARP + G.SOIL_EDGE; let inBand = false; for (let k = 0; k < 32 && !inBand; k++) { const t = TAU * k / 32, a = L.hl * Math.sign(Math.cos(t)) * Math.cos(t) ** 2, b = L.hw * Math.sin(t), x = L.c[0] + a * L.axis[0] - b * L.axis[1], y = L.c[1] + a * L.axis[1] + b * L.axis[0]; inBand = Math.min(x, W - x, y, W - y) < keep; }
+    if (!inBand) out.push(L); }
   return out; }
 
 // ---- the scenes ----
 const STANDIN = { rock: { c: [11.5, 12.5], r: 4.6 }, shoreY: 25, calm: BASE - 0.8 };
 /* Round 4's broken stand-in rock: TOP its height over the lowest ground under it (mm: low and broad, as the reference's rocks are; at the blob's 4.5 mm, faceted, it stood as a pillar), GROW its footprint over the blob's, SINK the share of its h sunk under that lowest point (a third of its 1.2 h), FACETS round it and RINGS up it (smaller facets than a pebble's, so it reads as broken stone and not a low-poly block), MOSS how much moss creeps up its foot, BROKEN the smaller stones' sizes (mm) and AT how far out on its foot they lean (share of its radius) */
+/* the tiling contract: any tile beside any tile, at any quarter turn or flip. BAND: within this of a side the grass follows the edge rule alone and the ground and the thatch stand at BASE;
+   EASE: over this, further in, the relief eases from the tile's own to BASE; RIDGES: how many ridges of the edge rule cross each side, near the middles of as many equal parts (WANDER of a part off it either way, mirrored about the side's middle, so the side reads the same from either end);
+   LAYERS: how many layers an edge ridge stands at the side (its groove one fewer), and RUN how far in it reaches: each drawn by a hash of its place counted from the nearer end, so every tile and turn draws the same */
+const TILE = { BAND: 2.4, EASE: 4, RIDGES: 37, WANDER: 0.15, LAYERS: [3, 5], RUN: [0.9, 2.4] };
+const edgeEase = (x, y, W) => s01((Math.min(x, W - x, y, W - y) - TILE.BAND) / TILE.EASE);
 const ROCK4 = { TOP: 2.8, GROW: 1.1, SINK: 0.4, FACETS: 17, RINGS: 7, MOSS: 0.65, BROKEN: [1.1, 1.7], AT: 0.95, CHIPS: [2, 4], CHIP: 0.3 };
 /* the ground: rolling relief at the edge level, low where clearings will sit; with water, a bank falling under the calm level */
 function makeGround(S, W, withWater) { const n1 = noise(S.seed, 'relief', 7), n2 = noise(S.seed, 'relief-fine', 2.5), sw = noise(S.seed, 'shore', 6);
   const shore = x => STANDIN.shoreY + 2.2 * sw(x, 0);
-  return { shore, f: (x, y) => { let z = BASE + S.relief * (0.42 * n1(x, y) + 0.08 * n2(x, y)); if (withWater) { const d = y - shore(x); z = Math.max(z, STANDIN.calm + 0.5 * s01(-(d + 3) / 3)); z -= 3.4 * s01((d + 2.5) / 7); z = Math.max(z, STANDIN.calm - 2.2); } return z; } }; }
+  return { shore, f: (x, y) => { let z = BASE + S.relief * (0.42 * n1(x, y) + 0.08 * n2(x, y)) * edgeEase(x, y, W); if (withWater) { const d = y - shore(x); z = Math.max(z, STANDIN.calm + 0.5 * s01(-(d + 3) / 3)); z -= 3.4 * s01((d + 2.5) / 7); z = Math.max(z, STANDIN.calm - 2.2); } return z; } }; }
 // ---- the meadow's strands, stones and clearings ----
 /* why each number: TIP the point beyond a blade's drawn length, which a strand's way must leave room for; QUILL how far either row of a feather is rooted off its strand; SEP_TEST a strand stops when it comes this share of the spacing from another;
    MIN_KEEP and MIN_LEN no blade is kept shorter than 60% of its drawn length or 3 mm; WISP how far a root strays off its strand; CLEAR_PER_SQ the clearings a square; STONE_R, STONE_H a clearing's stone (mm), PEBBLES, PEBBLE_R its pebbles;
@@ -660,7 +682,7 @@ const P2 = { thatch: [0.09, 0.17, 0.06] };
 function traceArc(p0, length, flow, turn0, plain, reach) { const n = Math.max(1, Math.ceil(length / G.STEP)), dir = (q, s) => { const a = plain + turn0 * Math.pow(Math.max(0, 1 - s / reach), 1.5), c = Math.cos(a), sn = Math.sin(a), v = flow.at(q[0], q[1]); return [c * v[0] - sn * v[1], sn * v[0] + c * v[1]]; };
   const pts = [p0]; let q = p0; for (let i = 0; i < n; i++) { const s = i * G.STEP, d1 = dir(q, s), mid = [q[0] + 0.5 * G.STEP * d1[0], q[1] + 0.5 * G.STEP * d1[1]], d2 = dir(mid, s + 0.5 * G.STEP); q = [q[0] + G.STEP * d2[0], q[1] + G.STEP * d2[1]]; pts.push(q); } return pts; }
 /* strands a spacing apart (evenly spaced streamlines, after Jobard and Lefer): each is traced both ways from a seed one spacing beside a strand before it, and stops where it comes within SEP_TEST of another or of itself */
-function evenStrands(u, W, M, flow, d) {
+function evenStrands(u, W, M, flow, d, fill = false) {
   const cell = d / 2, n = Math.ceil((W + 2 * M) / cell) + 2, grid = new Array(n * n), ci = v => Math.floor((v + M) / cell), dt = G2.SEP_TEST * d;
   const inside = p => p[0] >= -M && p[0] <= W + M && p[1] >= -M && p[1] <= W + M;
   const clear = (p, r) => { const i0 = ci(p[0]), j0 = ci(p[1]), k = Math.ceil(r / cell); for (let j = j0 - k; j <= j0 + k; j++) for (let i = i0 - k; i <= i0 + k; i++) { if (i < 0 || j < 0 || i >= n || j >= n) continue; const c = grid[j * n + i]; if (c) for (const q of c) if ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 < r * r) return false; } return true; };
@@ -669,6 +691,8 @@ function evenStrands(u, W, M, flow, d) {
       if (!inside(nq) || !clear(nq, dt)) break; if (s % 4 === 0 && pts.length > 16) { let back = false; for (let i = 0; i < pts.length - 16; i++) if ((pts[i][0] - nq[0]) ** 2 + (pts[i][1] - nq[1]) ** 2 < dt * dt) { back = true; break; } if (back) break; }
       pts.push(nq); q = nq; } return pts; };
   const strands = [], queue = [[u.uni(0, W), u.uni(0, W)]];
+  /* fill: seeds on a lattice too, taken after the first, so a strand stopped where the flow gathers leaves no patch without strands */
+  if (fill) for (let y = -M; y <= W + M; y += 2 * d) for (let x = -M; x <= W + M; x += 2 * d) queue.push([x, y]);
   for (let qi = 0; qi < queue.length; qi++) { const s = queue[qi]; if (!inside(s) || !clear(s, d)) continue; const pts = run(s, -1).reverse().concat([s], run(s, 1)); if (pts.length < 8) continue;
     for (const p of pts) put(p); strands.push(pts);
     for (let i = 0; i < pts.length; i += 4) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], tx = b[0] - a[0], ty = b[1] - a[1], tn = Math.hypot(tx, ty) || 1; for (const sg of [1, -1]) queue.push([pts[i][0] - sg * d * ty / tn, pts[i][1] + sg * d * tx / tn]); } }
@@ -702,14 +726,14 @@ function stoneMesh(seed, key, s, ground, out, NA, NE) { const n = noise(seed, ke
 
 /* the meadow, and with water the edge: the ground, the flow, flowers, plants, clearings and their stones, the thatch, the strands, the combed mat and the top leaves, the rock and the rushes */
 function meadow2(S, out, withEdge) {
-  const W = SQ, gr = makeGround(S, W, withEdge), ground = gr.f, wet = (x, y) => withEdge && ground(x, y) < STANDIN.calm + 0.02;
+  const W = SQ, printed = S.grass !== 'fine', gr = makeGround(S, W, withEdge), ground = gr.f, wet = (x, y) => withEdge && ground(x, y) < STANDIN.calm + 0.02;
   const water = withEdge ? { dist: (x, y) => Math.max(0, gr.shore(x) - 0.6 - y), dir: () => Math.PI / 2 } : null, rock = withEdge ? STANDIN.rock : null;
   /* how far inside the stand-in rock's footprint, mm (< 0 outside); its 12% roughness left out */
   const rockIn = (x, y) => rock ? (1 - Math.hypot((x - rock.c[0]) / rock.r, (y - rock.c[1]) / (0.82 * rock.r))) * 0.82 * rock.r : -1e3;
   const flowersAt = [], fs = 2.8;   /* a flower's head in the meadow is about 2.8 mm across */
   /* flowers grow in drifts, as wild flowers do: a drift is one bloom, two to four heads about a head and a half apart */
-  if (S.flowers2 > 0) { const u = stream(S.seed, 'flowers'), want = Math.round(S.flowers2 * (W / SQ) ** 2), reach = fs / 2, ok = p => p[0] > reach + 0.5 && p[0] < W - reach - 0.5 && p[1] > reach + 0.5 && p[1] < W - reach - 0.5 && !wet(p[0], p[1]) && !(water && water.dist(p[0], p[1]) < 3) && rockIn(p[0], p[1]) <= -(reach + 0.5);
-    for (let t = 0, d = 0; t < 300 && flowersAt.length < want; t++) { const p = [u.uni(reach + 0.5, W - reach - 0.5), u.uni(reach + 0.5, W - reach - 0.5)]; if (!ok(p)) continue;
+  if (S.flowers2 > 0) { const u = stream(S.seed, 'flowers'), want = Math.round(S.flowers2 * (W / SQ) ** 2), reach = fs / 2, edgeM = reach + TILE.BAND, ok = p => p[0] > edgeM && p[0] < W - edgeM && p[1] > edgeM && p[1] < W - edgeM && !wet(p[0], p[1]) && !(water && water.dist(p[0], p[1]) < 3) && rockIn(p[0], p[1]) <= -(reach + 0.5);
+    for (let t = 0, d = 0; t < 300 && flowersAt.length < want; t++) { const p = [u.uni(edgeM, W - edgeM), u.uni(edgeM, W - edgeM)]; if (!ok(p)) continue;
       if (flowersAt.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 4 * reach)) continue;
       const dv = stream(S.seed, 'drift', d), m = Math.min(want - flowersAt.length, 2 + Math.floor(2.5 * dv())), mine = [];
       for (let k = 0; k < 12 * m && mine.length < m; k++) { const a = dv.uni(0, TAU), r = mine.length ? dv.uni(1.6, 3.2) * reach : 0, base = mine.length ? mine[Math.floor(dv() * mine.length)] : p, q = [base[0] + r * Math.cos(a), base[1] + r * Math.sin(a)];
@@ -746,7 +770,8 @@ function meadow2(S, out, withEdge) {
     lenses.forEach(Lz => { for (let m = 0; m < 2; m++) { const a = pu.uni(0, TAU), ca = Math.cos(a) * Lz.hl * 0.95, sa = Math.sin(a) * Lz.hw * 0.95; sites.push({ p: [Lz.c[0] + Lz.axis[0] * ca - Lz.axis[1] * sa, Lz.c[1] + Lz.axis[1] * ca + Lz.axis[0] * sa], kind: m ? 'tuft3' : 'rosette3' }); } });
     if (rock) for (let m = 0; m < 3; m++) { const a = pu.uni(0, TAU); sites.push({ p: [rock.c[0] + (rock.r + 0.9) * Math.cos(a), rock.c[1] + (0.82 * rock.r + 0.9) * Math.sin(a)], kind: m ? 'tuft3' : 'rosette3' }); }
     for (let t = 0; t < 60; t++) sites.push({ p: [pu.uni(3, W - 3), pu.uni(3, W - 3)], kind: (k => k < 0.55 ? 'tuft3' : k < 0.94 ? 'rosette3' : 'fern3')(pu()) });
-    for (const st of sites) { if (plants.length >= want) break; const p = st.p, r = st.kind === 'tuft3' ? 3 : 4; if (p[0] < r || p[0] > W - r || p[1] < r || p[1] > W - r || wet(p[0], p[1]) || (water && water.dist(p[0], p[1]) < 2) || rockIn(p[0], p[1]) > -0.6) continue;
+    /* a plant's leaves reach about its longest leaf from its middle, and none may lie in the edge band */
+    for (const st of sites) { if (plants.length >= want) break; const p = st.p, r = TILE.BAND + ({ tuft3: 4.5, rosette3: 3.3, fern3: 6 })[st.kind]; if (p[0] < r || p[0] > W - r || p[1] < r || p[1] > W - r || wet(p[0], p[1]) || (water && water.dist(p[0], p[1]) < 2) || rockIn(p[0], p[1]) > -0.6) continue;
       if (flowersAt.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3.5) || plants.some(q => Math.hypot(q.p[0] - p[0], q.p[1] - p[1]) < 6.5) || stones.some(o => Math.hypot(o.c[0] - p[0], o.c[1] - p[1]) < o.r + 2.2)) continue; plants.push(st); } }
   const circles = flowersAt.map(p => ({ c: p, r: G4.FLOWER_R, tuck: G2.FLOWER_TUCK })).concat(stones.map(s => ({ c: s.c, r: s.r + 0.2, tuck: 0 })), plants.map(p => ({ c: p.p, r: p.kind !== 'tuft3' ? G4.ROSETTE_R : G4.PLANT_R, tuck: 0.4 })));
   const blkDepth = (x, y) => { let d = rockIn(x, y); for (const b of circles) d = Math.max(d, b.r - Math.hypot(x - b.c[0], y - b.c[1])); return d; };
@@ -756,6 +781,8 @@ function meadow2(S, out, withEdge) {
   /* the rim turns each heading the short way (its side per point, as the program does), so the grass parts only where it heads straight in from an edge, as a parting at the edge (grass falling away both ways along it), and no whorl is left in the open */
   const swath = makeSwaths(S.seed, W, flow0), sw = S.swaths4 || 0;
   const flow = makeFlow({ ...S, turnAt: sw > 0 ? (x, y) => sw * swath.near(x, y).turn : null }, W, ground, lenses, wraps, water, flow0.base);
+  /* the body of the grass for print, in layers: clumps a few millimetres across (their own noise), taller mid-swath and lower on a seam, so the mat rolls in whole layers */
+  const clumpN = noise(S.seed, 'clump7', PG.CLUMP), bodyOf = (x, y) => PG.BODY[0] + (PG.BODY[1] - PG.BODY[0]) * s01(0.5 + 0.5 * clumpN(x, y) + (sw > 0 ? PG.SWATH * sw * (2 * swath.near(x, y).mid - 1) : 0));
   const mudN = noise(S.seed, 'mud', G.MUD_SIGMA), mud = (x, y) => { if (!water || S.mud2 <= 0) return 0; const d = water.dist(x, y), wd = S.mud2 * Math.pow(clamp(mudN(x, y) * 0.5, 0, 1), 0.8); return d > 0 && wd > 0.2 ? s01(0.5 + (wd - d) / G.SOIL_EDGE) : 0; };
   const soil = (x, y) => Math.max(lensMask(lenses, x, y), mud(x, y));
   const gs = 0.25, gn = Math.round(W / gs) + 1, soilG = new Float32Array(gn * gn); for (let j = 0; j < gn; j++) for (let i = 0; i < gn; i++) soilG[j * gn + i] = soil(i * gs, j * gs);
@@ -767,10 +794,13 @@ function meadow2(S, out, withEdge) {
   /* the pile: a slow tussock field (two noises, features the Size range across) lifts the upper tiers; it thins to nothing toward bare earth and the water, is a little lower at the tile's edge, and banks up against the rock */
   const nT = Math.max(1, Math.round(S.tiers)), hA = S.cover > 0 ? S.hummocks : 0, hn1 = noise(S.seed, 'tussock', S.tussock[0] / 2.2), hn2 = noise(S.seed, 'tussock-broad', S.tussock[1] / 2.2), rG = new Float32Array(gn * gn);
   for (let j = 0; j < gn; j++) for (let i = 0; i < gn; i++) { if (hA <= 0) break; const x = i * gs, y = j * gs, fade = s01((at(soilDist, x, y) - 0.2) / G2.FADE), wf = water ? (wet(x, y) ? 0 : s01(water.dist(x, y) / 3)) : 1;
-    const hum = s01(0.5 + 0.5 * (0.6 * hn1(x, y) + 0.4 * hn2(x, y))), edge = 0.55 + 0.45 * s01(Math.min(x, W - x, y, W - y) / 3), bank = rock ? 0.4 * s01(1 + rockIn(x, y) / 3) : 0;
+    const hum = s01(0.5 + 0.5 * (0.6 * hn1(x, y) + 0.4 * hn2(x, y))), edge = printed ? edgeEase(x, y, W) : 0.55 + 0.45 * s01(Math.min(x, W - x, y, W - y) / 3), bank = rock ? 0.4 * s01(1 + rockIn(x, y) / 3) : 0;
     /* Swaths: the pile rolls with them, taller mid-swath and low along a seam */
     const roll = sw > 0 ? (m => 1 + sw * (SW4.LIFT * m - SW4.DIP * (1 - m)))(swath.near(x, y).mid) : 1; rG[j * gn + i] = hA * (S.grass !== 'fine' ? PG.PILE : 1) * Math.min(1, 0.15 + 0.85 * hum + bank) * fade * wf * edge * roll; }
   const lerpG = g => (x, y) => { const fx = clamp(x / gs, 0, gn - 1.001), fy = clamp(y / gs, 0, gn - 1.001), i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j, k = j * gn + i; return (g[k] * (1 - tx) + g[k + 1] * tx) * (1 - ty) + (g[k + gn] * (1 - tx) + g[k + gn + 1] * tx) * ty; }, rAt = lerpG(rG);
+  /* worked out on the quarter-millimetre grid and read between its points */
+  /* toward bare earth it fades as the pile does, so the mat comes down to the earth and does not end in a wall */
+  const bodyG = new Float32Array(gn * gn); if (printed) for (let j = 0; j < gn; j++) for (let i = 0; i < gn; i++) bodyG[j * gn + i] = bodyOf(i * gs, j * gs) * s01((at(soilDist, i * gs, j * gs) - 0.2) / G2.FADE); const bodyAt = lerpG(bodyG);
   /* the mound is solid (a thatch: raised ground the grass lies on), so whatever it lifts has solid under it and a gap between blades shows a dark mat, never a hole */
   /* the bank: on the muddy margin by the water the earth rises in a low lip where the grass ends (its roots hold the soil; LIP mm, falling over LIP_RUN, under 20 degrees) and is lumpy (BUMP mm of slow noise), so it falls gently to the waterline and is not a flat floor; a stand-in for the ground's relief, and nothing where there is no mud */
   const BANK = { LIP: 0.35, LIP_RUN: 1.6, BUMP: 0.12, SIGMA: 0.9 }, bankN = noise(S.seed, 'bank', BANK.SIGMA), bG = new Float32Array(gn * gn);
@@ -792,19 +822,19 @@ function meadow2(S, out, withEdge) {
       if (bp.length * G.STEP < l + G2.TIP) continue; let ok = true; for (let j = 0; j * G.STEP <= l && ok; j++) ok = valid(bp[j]) || fringe(bp[j]); if (!ok) continue;
       blades.push({ path: bp, length: l, width: Math.max(2 * P3.MINR + 0.05, BARB5.W * wd), layers: 3, lift: 1, tone, strand, k, bold: H * h, shade: 1 - tierH * h, barb: true }); } };
   /* the tiers of the pile, and on top the bold blades (their own strands, sizes and streams, so the mat under them is drawn exactly as without them) */
-  const tierSpecs = [], printed = S.grass !== 'fine';
+  const tierSpecs = [];
   /* the grass for print: PG's tiers of ridges, each on strands of its own (the fine grass's tiers, top leaves and their switches are not drawn) */
-  if (printed) PG.TIERS.forEach((tr, t) => tierSpecs.push({ t, key: 'p', len: tr.len, width: tr.width, spacing: tr.spacing, cover: S.cover * tr.cover, angle: PG.ANGLE, gap: tr.gap, barb: PG.BARB, quill: PG.QUILL, minLen: PG.MIN_LEN, layers: tr.layers }));
+  if (printed) PG.TIERS.forEach((tr, t) => tierSpecs.push({ t, key: 'p7', len: tr.len, width: tr.width, spacing: tr.spacing, cover: S.cover * tr.cover, angle: PG.ANGLE, gap: tr.gap, barb: PG.BARB, quill: PG.QUILL, minLen: PG.MIN_LEN, print: true }));
   else for (let t = 0; t < nT; t++) tierSpecs.push({ t, key: '2', len: S.len4, width: S.width4, spacing: S.spacing4, cover: S.cover, angle: S.angle2, gap: S.gap2, barb: S.barb, quill: G2.QUILL, minLen: G2.MIN_LEN });
   /* two tiers of them, each on strands of its own, the lower one a little lower, so between them they cover the mat and only its dark grooves show */
   if (!printed && S.top4 > 0 && S.cover > 0) for (let b = 0; b < G5.TIERS; b++) tierSpecs.push({ t: nT + b, key: b ? '5.' + b : '5', bold: G5.TIER_H[b], len: S.len5, width: S.width5, spacing: S.spacing5, cover: S.cover * S.top4, angle: G5.ANGLE, gap: G5.GAP, barb: G5.BARB, quill: G5.QUILL, minLen: G5.MIN_LEN });
-  for (const spec of tierSpecs) { const t = spec.t; const strands = S.cover > 0 ? evenStrands(stream(S.seed, 'strands' + spec.key, t), W, G.STRAND_MARGIN, flow, spec.spacing) : []; strandN += strands.length; tierStrands.push(strands);
+  for (const spec of tierSpecs) { const t = spec.t; const strands = S.cover > 0 ? evenStrands(stream(S.seed, 'strands' + spec.key, t), W, G.STRAND_MARGIN, flow, spec.spacing, !!spec.print) : []; strandN += strands.length; tierStrands.push(strands);
     strands.forEach((pts, i) => { const sv = stream(S.seed, 'strand' + spec.key, t, i), side0 = sv() < 0.5 ? -1 : 1, total = (pts.length - 1) * G.STEP; let uu = sv() * 4, k = 0;
       while (uu < total) { const w = stream(S.seed, 'blade' + spec.key, t, i, k);
         /* every draw is made whatever becomes of the root, so one control never shifts another's draws */
         const l0 = w.range(spec.len), wd = w.range(spec.width), hd = w.range(S.height2), lift = w() < 0.5 ? 1 : 2, ang = w.range(spec.angle);
         /* three draws once spent on a stray's turn, kept so every draw after them stays where it was */
-        w(); w(); w(); const plainD = w.uni(-G.FROND_DELTA, G.FROND_DELTA), tone = w.uni(-1, 1), coverU = w(), lat = w.uni(-1, 1) * G2.WISP, gapU = w.uni(0.85, 1.15), spillU = w.uni(0.6, 1.2), boldH = w.range(G5.H);
+        w(); w(); w(); const plainD = w.uni(-G.FROND_DELTA, G.FROND_DELTA), tone = w.uni(-1, 1), coverU = w(), lat = w.uni(-1, 1) * G2.WISP, gapU = w.uni(0.85, 1.15), spillU = w.uni(0.6, 1.2), boldH = w.range(G5.H), bodyU = w.uni(-0.6, 0.6);
         const side = side0 * (k % 2 ? -1 : 1), q = Math.min(Math.floor(uu / G.STEP), pts.length - 2), p = pts[q], p2 = pts[q + 1], tx = p2[0] - p[0], ty = p2[1] - p[1], tn = Math.max(1e-9, Math.hypot(tx, ty));
         uu += spec.gap * l0 * Math.cos(ang * S.herring * D2R) * gapU; k++;
         const off = lat + side * spec.quill * S.herring; let root = [p[0] + off * -ty / tn, p[1] + off * tx / tn]; if (root[0] < -off4 || root[0] >= W + off4 || root[1] < -off4 || root[1] >= W + off4) continue;
@@ -832,8 +862,8 @@ function meadow2(S, out, withEdge) {
             if (!valid(r1)) { dropped++; continue; } res = tryAt(r1); if (res.stop !== null && res.stop < need) { if (res.stop - G2.TIP - 0.5 >= keep) len = res.stop - G2.TIP - 0.5; else { dropped++; continue; } } rerooted++; } }
         if (len < spec.minLen) { dropped++; continue; }
         /* a ridge for print stands its tier's whole layers, one more mid-swath and one fewer on a seam */
-        const pl = spec.layers ? spec.layers + (sw > 0 ? Math.round(sw * (2 * swath.near(root[0], root[1]).mid - 1)) : 0) : 0;
-        blades.push({ path: res.path, length: len, width: wd, layers: spec.layers ? clamp(pl, PG.LAYERS[0], PG.LAYERS[1]) : nL, tier: t, lift, tone, strand: t + ':' + i + (spec.bold ? 'b' : ''), k: k - 1, bold: spec.bold ? boldH * spec.bold : 0, shade: spec.bold ? 1 - spec.bold : 0 });
+        /* a ridge for print stands as many whole layers as the body of the mat there, give or take one of its own */
+        blades.push({ path: res.path, length: len, width: wd, layers: spec.print ? clamp(Math.round(bodyAt(root[0], root[1]) + bodyU), PG.BODY[0], PG.BODY[1]) : nL, tier: t, lift, tone, strand: t + ':' + i + (spec.bold ? 'b' : ''), k: k - 1, bold: spec.bold ? boldH * spec.bold : 0, shade: spec.bold ? 1 - spec.bold : 0 });
         if (spec.bold && S.barbs5 > 0) barbsOf(stream(S.seed, 'barbs5', t, i, k - 1), res.path, len, wd, tone, boldH * spec.bold, spec.bold, t + ':' + i + 'b', k - 1); } }); }
   /* every head is drawn at 0.85 of its size and the plants 1.7 to 2.4 mm tall, so a meadow's flowers are specks of colour 1.6 to 1.9 mm across half sunk in the grass's top (a buttercup no smaller than its petal rule allows, 1.75 mm) */
   flowersAt.forEach((p, i) => cluster3({ ...S, ...KIND_LOOK.flower3, fl3: [1.7, 2.4], bloom: (k => k < 0.5 ? 'daisy' : k < 0.78 ? 'cup' : 'spike')(stream(S.seed, 'drift-bloom', p.drift)()), headScale: 0.85, tileW: W }, 'flower3', p, solid, 1000 + i, out));
@@ -860,12 +890,13 @@ function meadow2(S, out, withEdge) {
     return mix(k, [0.27, 0.20, 0.12], 0.6 * s01(1 - at(soilDepth, x, y) / 1.2)); };
   /* by the water: the mud just above the waterline is dark and damp, and under the water the bed darkens with depth toward a deep green-brown, so the stand-in water reads as water over a bed and not a blue slab */
   const tint = (x, y) => { const th = thatch(x, y), d = water ? STANDIN.calm - ground(x, y) : -9; let base = mix(earth(x, y), PAINT.mud, wet(x, y) ? 0.6 : 0);
-    if (water) base = d > 0 ? mix(base, [0.10, 0.14, 0.11], 0.8 * s01(d / 1.6)) : mix(base, [0.20, 0.15, 0.10], 0.55 * s01(1 + d / 0.4)); return th > 0.02 ? mix(base, P2.thatch, s01(th / 0.25)) : base; };
+    if (water) base = d > 0 ? mix(base, [0.10, 0.14, 0.11], 0.8 * s01(d / 1.6)) : mix(base, [0.20, 0.15, 0.10], 0.55 * s01(1 + d / 0.4)); /* near the side the thatch eases out under the edge rule's ridges, but the mat stays painted as under grass */
+    const mat = Math.max(s01(th / 0.25), printed ? 1 - edgeEase(x, y, W) : 0) * (1 - soil(x, y)); return mat > 0.01 ? mix(base, P2.thatch, mat) : base; };
   /* the blades are combed into the mat (a height field over the thatch) instead of laid as separate solids */
   /* round the rock, two rings of the top tier's leaves as well, one rooted just under its foot and one 1.3 mm out, so the grass laps onto it on every side and its wake (where the flow leaves no strands) is covered, not a pit of bare dark mat */
   const skirts = [].concat(rock ? skirt4(S, 'rock', rock.c, rock.r - 0.3, 0.82 * rock.r - 0.3, G4.SKIRT_LEN, flow) : [],
     rock && S.top4 > 0 && !printed ? skirt4(S, 'rock5', rock.c, rock.r - 0.2, 0.82 * rock.r - 0.2, [2.2, 3.2], flow, G5.TIER_H[0] * S.top4, 0.45) : [], rock && S.top4 > 0 && !printed ? skirt4(S, 'rock5b', rock.c, rock.r + 1.1, 0.82 * rock.r + 1.1, [2.2, 3.2], flow, G5.TIER_H[1] * S.top4, 0.5) : [], ...plants.filter(p => p.kind === 'tuft3').map((p, i) => skirt4(S, 'plant' + i, p.p, G4.PLANT_R - 0.2, G4.PLANT_R - 0.2, G4.PLANT_SKIRT, flow)), ...flowersAt.map((p, i) => skirt4(S, 'flower' + i, p, G4.FLOWER_R, G4.FLOWER_R, G4.PLANT_SKIRT, flow)));
-  const field = (printed ? ridges6 : mat4)(blades.concat(skirts), sw > 0 ? { ...S, swathAt: swath.near } : S, W, solid, tint, lit, out);
+  const field = (printed ? ridges6 : mat4)(blades.concat(skirts), { ...S, swathAt: sw > 0 ? swath.near : null, bodyAt, bare: (x, y) => wet(x, y) || soil(x, y) > 0.5 }, W, solid, tint, lit, out);
   return { W, ground, solid, surface: solid, tint, field, soil, wet, lenses, flowers: flowersAt.length, reeds: reedN, water: withEdge, r2: { tierStrands, hA }, flow: flow.at, plants, stones, rock,
     counts: { blades: field.count, 'covered, left out': out.hidden, strands: strandN, tiers: nT, clearings: lenses.length, pebbles: pebbles.length, plants: plants.length, 'cut short': cut, 're-rooted': rerooted, dropped } }; }
 
@@ -927,42 +958,66 @@ function mat4(blades, S, W, solid, tint, lit, out) {
   /* the narrowest a ridge is drawn as a crest of its own is where its outline comes to one line; past that its point is a tongue that slopes into the mat */
   if (count) out.thinnest(G.LINE_W, Hmin, 'grass ridge');
   return { g, n, Z, H, C, count, tris: 2 * (n - 1) * (n - 1) }; }
-/* The grass for print, in the printer's own units. A blade is a ridge along its way: LAYERS whole layers over the layer the ground prints at under it (layer heights counted from the print's floor, which printMesh puts on a whole layer),
-   so every top is a layer the slicer lays. Its sides are upright. It is its width at the foot for FULL of its length, then narrows straight to one line (TIP_W lines) at its end, so its point is one line laid along it, never narrower;
-   it steps down a layer over its last DOWN[0] of its length and another over its last DOWN[1], and stands a layer lower over its first ROOT mm, where it tucks under the blade before. A blade CREST wide or wider (two lines) carries one more layer on its middle line.
-   Blades are drawn tier by tier, lowest first; each cuts a groove one line wide (MOAT lines) round itself into whatever was drawn before it, so no two ridges touch and every groove is a line the printer leaves open.
-   TIERS: each tier's strands, lengths, widths, how many layers, how far apart along a strand (in blade lengths) and the share of roots that grow; ANGLE, QUILL, BARB the herringbone off the strand. Swaths add a layer mid-swath and take one on a seam, within LAYERS */
-/* PILE: the thatch's mound under the ridges, a share of the Hummocks' height: low, so its terraces lie far apart and the ridges carry the pile's roll */
-const PG = { PILE: 0.4, FULL: 0.45, TIP_W: 1.25, DOWN: [0.3, 0.12], ROOT: 0.5, CREST: 2, MOAT: 1.1, LAYERS: [2, 4], ANGLE: [10, 20], QUILL: 0.25, BARB: 2, MIN_LEN: 2.5,
-  TIERS: [{ spacing: 1.2, len: [4.5, 7.5], width: [0.7, 0.95], layers: 2, gap: 0.6, cover: 1 }, { spacing: 1.45, len: [6, 10], width: [0.75, 0.95], layers: 3, gap: 0.65, cover: 0.85 }] };
+/* The grass for print, in the printer's own units: long strands of single-line ridges combed along the flow and laid over one another as hair is, on a mat that rolls in whole layers.
+   A ridge is WIDTH wide at its foot (a hair over one line to under two) and narrows over its last NARROW of its length to TIP_W lines, a hair over one line, so the slicer lays it as one clean wall and its end is one line laid along it.
+   It stands as many whole layers as the body of the mat where it roots (BODY, give or take one of its own), over the layer the ground prints at under it, counted from the print's floor (printMesh puts it on a whole layer), so every top is a layer the slicer lays.
+   Over its last RUN of its length it steps down a layer at a time to one layer at its end, a long low wedge of whole-layer steps, so its end is a point and not a blunt cap; over its first ROOT mm it is a layer lower, where it tucks under the ridge before it.
+   Ridges are laid lowest first. Round itself each cuts a groove MOAT lines wide (over the third of a line a slicer fuses, so it stays open) into what was laid before, GROOVE layers under its own top (one or two, its own draw) and never under the floor or the first layer, so a groove is a step down to the next ridge, not a well to the ground,
+   and ridges of different heights lie over one another as shingled leaves. The floor is FLOOR layers under the body, laid in every groove and every parting within FILL mm of a ridge. Strands are a ridge and a groove apart; along a strand a ridge starts every GAP of a ridge's length, so each overlaps the next, staggered from strand to strand.
+   CLUMP the size of the body's clumps (mm), SWATH how much a swath raises its middle and lowers its seams; ANGLE, QUILL, BARB a small herringbone off the strand, so ridges cross a little as combed hair does; PILE the thatch's mound under the ridges, a share of the Hummocks' height */
+const PG = { PILE: 0.4, WIDTH: [0.5, 0.72], TIP_W: 1.2, NARROW: 0.5, RUN: 0.6, ROOT: 0.6, MOAT: 0.55, GROOVE: [1, 2], FLOOR: 2, FILL: 1.2, BODY: [2, 5], CLUMP: 2.2, SWATH: 0.35, ANGLE: [3, 8], QUILL: 0.08, BARB: 3, MIN_LEN: 3,
+  TIERS: [{ spacing: 0.88, len: [8, 18], width: [0.5, 0.72], gap: 0.6, cover: 1 }] };
+/* its paint, after the reference: grooves dark green (not black), the lower layers green, the upper a lighter green, straw only on a ridge's upper layers toward its end */
+const P7 = { groove: [0.08, 0.20, 0.07], low: [0.17, 0.35, 0.10], body: [0.32, 0.50, 0.13], crest: [0.58, 0.66, 0.17], straw: [0.84, 0.79, 0.36] };
 function ridges6(blades, S, W, solid, tint, lit, out) {
-  const g = G4.GRID, n = Math.round(W / g) + 1, Z = new Float32Array(n * n), H = new Float32Array(n * n), C = new Float32Array(n * n * 3), SG = new Float64Array(n * n), own = new Int32Array(n * n).fill(-1), LH = S.layer, LW = S.lineW, comb = S.comb;
+  const g = G4.GRID, n = Math.round(W / g) + 1, NN = n * n, Z = new Float32Array(NN), H = new Float32Array(NN), C = new Float32Array(NN * 3), SG = new Float64Array(NN), LH = S.layer, LW = S.lineW, comb = S.comb;
+  /* lv: layers over the ground's printed layer; own: the ridge a cell belongs to (-1 none, -2 a groove, -3 the edge rule's ridge); along: how far along its ridge (0 root, 1 end) */
+  const lv = new Int8Array(NN), own = new Int32Array(NN).fill(-1), along = new Float32Array(NN);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i; Z[k] = SG[k] = solid(i * g, j * g); C.set(tint(i * g, j * g), 3 * k); }
   const q = z => LH * Math.round(z / LH), toneN = noise(S.seed, 'tone4', G4.TONE_SIGMA), moat = PG.MOAT * LW, tipW = PG.TIP_W * LW;
+  const floorAt = k => Math.max(0, Math.round(comb * (S.bodyAt((k % n) * g, Math.floor(k / n) * g) - PG.FLOOR)));
   const swTone = (x, y) => { if (!S.swathAt) return 0; const s = S.swathAt(x, y); return S.swaths4 * SW4.TONE * (2 * s.mid * (0.35 + 0.65 * s.along) - 1); };
-  let count = 0; const order = blades.map((b, i) => i).sort((a, b) => (blades[a].tier ?? 1) - (blades[b].tier ?? 1) || a - b);
-  if (comb > 0) for (const bi of order) { const b = blades[bi], L = b.length, hw0 = Math.max(tipW, b.width) / 2, nl0 = b.layers, x0 = b.path[0][0], y0 = b.path[0][1], tone = clamp(0.9 * toneN(x0, y0) + 0.25 * b.tone + swTone(x0, y0), -1, 1);
-    const half = u => u < PG.FULL * L ? hw0 : hw0 + (tipW / 2 - hw0) * clamp((u - PG.FULL * L) / ((1 - PG.FULL) * L), 0, 1);
-    const layersAt = u => nl0 - (u > (1 - PG.DOWN[0]) * L ? 1 : 0) - (u > (1 - PG.DOWN[1]) * L ? 1 : 0) - (u < PG.ROOT ? 1 : 0);
+  let count = 0; const order = blades.map((b, i) => i).sort((a, b) => blades[a].layers - blades[b].layers || a - b);
+  for (const bi of order) { const b = blades[bi], L = b.length, nl0 = Math.round(comb * b.layers); if (nl0 < 1) continue;
+    const hw0 = clamp(b.width, PG.WIDTH[0], PG.WIDTH[1]) / 2, gd = stream(S.seed, 'groove7', b.strand, b.k)() < 0.5 ? PG.GROOVE[0] : PG.GROOVE[1], n0 = (1 - PG.NARROW) * L;
+    const half = u => u < n0 ? hw0 : hw0 + (tipW / 2 - hw0) * (u - n0) / (PG.NARROW * L);
+    const layersAt = u => u < PG.ROOT ? Math.max(1, nl0 - 1) : Math.max(1, Math.min(nl0, Math.ceil(nl0 * (L - u) / (PG.RUN * L))));
     let drew = false;
     for (let u = -moat; u <= L + moat; u += G5.SAMPLE) { const [p, nn] = spine(b.path, clamp(u, 0, L)), hw = half(clamp(u, 0, L)) + moat;
       for (let d = -hw; d <= hw + 1e-9; d += G5.SAMPLE) { const x = p[0] + nn[0] * d + (u < 0 ? u : u > L ? u - L : 0) * nn[1], y = p[1] + nn[1] * d - (u < 0 ? u : u > L ? u - L : 0) * nn[0], i = Math.round(x / g), j = Math.round(y / g); if (i < 0 || j < 0 || i >= n || j >= n) continue;
-        const ox = i * g - x, oy = j * g - y, dc = d + ox * nn[0] + oy * nn[1], uc = clamp(u, 0, L) + (u < 0 ? u : u > L ? u - L : 0) + ox * nn[1] - oy * nn[0], k = j * n + i, hc = half(clamp(uc, 0, L));
-        if (uc >= 0 && uc <= L && Math.abs(dc) < hc) { const crest = 2 * hc >= PG.CREST * LW - 1e-9 && Math.abs(dc) < LW / 2 ? 1 : 0, nl = Math.round(comb * (layersAt(uc) + crest)); if (nl < 1) continue;
-          const z = q(SG[k]) + nl * LH; Z[k] = z; H[k] = z - SG[k]; own[k] = bi; drew = true;
-          /* the paint follows the ridges: the top layer of a ridge straw-lit toward its end, its lower layers green, its edge darker */
-          C.set(paint4(clamp(1 - Math.abs(dc) / hc, 0, 1) * (0.75 + 0.25 * (nl - 1) / 3), (layersAt(uc) + crest + 1) / 5, uc / L, tone, lit(i * g, j * g, z)), 3 * k); }
-        else if (own[k] >= 0 && own[k] !== bi && Math.abs(dc) < hc + moat && uc > -moat && uc < L + moat) { Z[k] = SG[k]; H[k] = 0; own[k] = -2; C.set(P4.deep, 3 * k); } } }
+        const ox = i * g - x, oy = j * g - y, dc = d + ox * nn[0] + oy * nn[1], uc = clamp(u, 0, L) + (u < 0 ? u : u > L ? u - L : 0) + ox * nn[1] - oy * nn[0], k = j * n + i, hc = half(clamp(uc, 0, L)), T = layersAt(clamp(uc, 0, L));
+        if (uc >= 0 && uc <= L && Math.abs(dc) < hc) { lv[k] = Math.max(T, Math.min(floorAt(k), T + gd)); own[k] = bi; along[k] = uc / L; drew = true; }
+        else if (own[k] !== bi && Math.abs(dc) < hc + moat && uc > -moat && uc < L + moat) { const cut = Math.max(T > 1 ? 1 : 0, T - gd);
+          if (own[k] === -1) { lv[k] = Math.min(floorAt(k), cut); own[k] = -2; } else if (lv[k] > cut) { lv[k] = Math.max(cut, Math.min(floorAt(k), cut)); own[k] = -2; } } } }
     if (drew) { count++; (out.blades2 || (out.blades2 = [])).push({ L, w: 2 * hw0, H: nl0 * LH, lift: 1 }); } }
-  /* what a line cannot lay goes from the model too: at each layer over the ground, the ridges' section is opened by a disc of half the line width (a groove's cut can leave a sliver of the ridge before), so what is drawn is what prints */
-  if (count) { const lv = new Uint8Array(n * n); let top = 0; for (let k = 0; k < n * n; k++) { lv[k] = H[k] > 0 ? Math.round((Z[k] - q(SG[k])) / LH) : 0; top = Math.max(top, lv[k]); }
-    const keep = new Uint8Array(n * n), r2 = (LW / 2 / g) ** 2;
-    for (let l = 1; l <= top; l++) { const m = lv.map(v => v >= l ? 1 : 0), dE = distTo(m, n, n, 0), core = dE.map(d => d > r2 ? 1 : 0), dD = distTo(core, n, n, 1); for (let k = 0; k < n * n; k++) if (m[k] && dD[k] <= r2) keep[k] = l; }
-    for (let k = 0; k < n * n; k++) if (keep[k] < lv[k]) { if (keep[k]) { Z[k] = q(SG[k]) + keep[k] * LH; H[k] = Z[k] - SG[k]; } else { Z[k] = SG[k]; H[k] = 0; C.set(P4.deep, 3 * k); } } }
-  /* the drybrush: a crest over its neighbourhood is lit, a groove under it stays dark */
+  /* where strands part, wider than a groove, the floor is laid too (within FILL of a ridge), so a parting is a low groove and not a hole to the thatch */
+  if (count) { const m = new Uint8Array(NN); for (let k = 0; k < NN; k++) m[k] = own[k] >= 0 ? 1 : 0; const dR = distTo(m, n, n, 1), f2 = (PG.FILL / g) ** 2; for (let k = 0; k < NN; k++) if (own[k] === -1 && dR[k] <= f2) { lv[k] = floorAt(k); own[k] = -2; } }
+  /* the edge rule (TILE): within a run of each side the tile's own ridges give way to ridges across the side at places, runs and heights that hang only on the place along the side, counted from its nearer end, so they are the same for every tile, turn and flip.
+     Each stands its layers at the side and steps down inward to one layer, with a groove one layer under it, so a ridge cut by the side goes on in whatever tile stands beside it. Their places wander a little off an even spacing and their runs and heights differ, so the seam reads as grass and not as a ladder */
+  if (count) { const R = TILE.RIDGES, pitch = W / R, hv = (key, r) => hash2(strHash(key), Math.min(r, R - 1 - r)) / 4294967296, mid = (R - 1) / 2;
+    const place = r => (r + 0.5) * pitch + (r === mid ? 0 : Math.sign(mid - r) * TILE.WANDER * pitch * (2 * hv('edge7-at', r) - 1)), runOf = r => TILE.RUN[0] + (TILE.RUN[1] - TILE.RUN[0]) * hv('edge7-run', r), tallOf = r => TILE.LAYERS[0] + Math.floor((TILE.LAYERS[1] - TILE.LAYERS[0] + 1) * hv('edge7-tall', r));
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = i * g, y = j * g; let d = x, t = y; if (W - x < d) { d = W - x; t = y; } if (y < d) { d = y; t = x; } if (W - y < d) { d = W - y; t = x; }
+      /* grass only: where a side runs under water or over mud (the Rock and water tile) there is no grass to keep the rule */
+      if (d >= TILE.RUN[1] || S.bare(x, y)) continue; const r0 = clamp(Math.floor(t / pitch), 0, R - 1); let r = r0; for (const c of [r0 - 1, r0 + 1]) if (c >= 0 && c < R && Math.abs(t - place(c)) < Math.abs(t - place(r))) r = c;
+      const Lb = runOf(r); if (d >= Lb) continue; const nl = tallOf(r), k = j * n + i, T = Math.round(comb * Math.max(1, Math.min(nl, Math.ceil(nl * (Lb - d) / (0.7 * Lb))))), on = Math.abs(t - place(r)) < tipW / 2;
+      lv[k] = Math.max(0, on ? T : T - 1); own[k] = on ? -3 : -2; along[k] = d / Lb; } }
+  /* what a line cannot lay goes from the model too: at each layer, the ridges' section is opened by a disc of half the line width (a groove's cut can leave a sliver of the ridge before), so what is drawn is what prints */
+  if (count) { let topL = 0; for (let k = 0; k < NN; k++) topL = Math.max(topL, lv[k]);
+    const keep = new Int8Array(NN), r2 = (LW / 2 / g) ** 2;
+    for (let l = 1; l <= topL; l++) { const m = new Uint8Array(NN); for (let k = 0; k < NN; k++) m[k] = lv[k] >= l ? 1 : 0; const dE = distTo(m, n, n, 0), core = dE.map(d => d > r2 ? 1 : 0), dD = distTo(core, n, n, 1); for (let k = 0; k < NN; k++) if (m[k] && dD[k] <= r2) keep[k] = l; }
+    for (let k = 0; k < NN; k++) lv[k] = Math.min(lv[k], keep[k]); }
+  /* the surface and its paint: a ridge's layers green, lighter as it stands taller, straw on its upper layers toward its end; a groove dark green, lighter where it is high; tone in slow swaths and with the swaths' roll */
+  for (let k = 0; k < NN; k++) { if (lv[k] <= 0) continue; const x = (k % n) * g, y = Math.floor(k / n) * g, h = lv[k]; Z[k] = q(SG[k]) + h * LH; H[k] = Z[k] - SG[k];
+    let c = own[k] === -2 || own[k] === -1 ? mix(P7.groove, P7.low, 0.45 * s01(h / 4)) : mix(mix(P7.low, P7.body, s01(h / 3)), P7.crest, s01((h - 2) / 2.5));
+    if (own[k] >= 0 || own[k] === -3) c = mix(c, P7.straw, 0.75 * s01((along[k] - 0.55) / 0.45) * s01((h - 1) / 2));
+    const tone = clamp(0.9 * toneN(x, y) + swTone(x, y), -1, 1); c = mix(c, tone > 0 ? P4.warm : P4.deep, Math.abs(tone) * 0.3); C.set(mix(c, P4.deep, 0.15 * (1 - lit(x, y, Z[k]))), 3 * k); }
+  /* the outline smoothed: one pass of a 1-2-1 blur across the grid's step, so a ridge's side is a slope over two cells and not a saw of grid corners. A layer's middle still cuts each side where it was, so the slice is unchanged; nothing sinks under the ground */
+  if (count) { const Zs = Float32Array.from(Z); for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) { const k = j * n + i; let a = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) a += (2 - Math.abs(di)) * (2 - Math.abs(dj)) * Zs[k + dj * n + di];
+    Z[k] = Math.max(SG[k], a / 16); H[k] = Z[k] - SG[k]; } }
+  /* the drybrush: what stands over its neighbourhood catches the brush, what lies under it stays dark */
   if (count) { const r = 3; for (let j = r; j < n - r; j++) for (let i = r; i < n - r; i++) { const k = j * n + i; let a = 0; for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) a += Z[k + dj * n + di]; const cav = clamp((Z[k] - a / 49) / 0.25, -1, 1);
-    const c = C.subarray(3 * k, 3 * k + 3); C.set(cav > 0 ? mix(c, P4.tip, 0.4 * cav) : mix(c, P4.deep, -0.75 * cav), 3 * k); }
-    out.thinnest(tipW, 1 * LH, 'grass ridge'); }
+    const c = C.subarray(3 * k, 3 * k + 3); C.set(cav > 0 ? mix(c, P4.tip, 0.5 * cav) : mix(c, P4.deep, -0.6 * cav), 3 * k); }
+    out.thinnest(tipW, LH, 'grass ridge'); }
   return { g, n, Z, H, C, count, tris: 2 * (n - 1) * (n - 1) }; }
 /* the top tiers: narrow leaves laid as solids over the fine mat, so close up one sees separate pointed leaves in sprays, lit toward their points over shaded roots, as the reference's feathers.
    G5: H the height a bold blade reaches over the thatch; ROOT the share of that at its root, under the fine mat's top, so its root dives into it; RISE the share of its length over which it climbs to full height;
@@ -1166,7 +1221,7 @@ const STAGES = {
     clear2: { key: 'clear2', name: 'Clearings', unit: '/sq', min: 0, max: 5, step: 0.5, def: 3, hint: 'patches of bare earth on low ground, long along the flow, each with a stone, smaller broken stones, pebbles and grit', look: [] },
     plants3: { key: 'plants3', name: 'Plants', unit: '/sq', min: 0, max: 10, step: 1, def: 5, hint: 'tufts, rosettes and ferns, on the clearings’ rims and at the rock’s foot first; the grass grows round them', look: [] },
     wrap: { key: 'wrap', name: 'Wrap', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the flow parts round clearings, rocks and flowers', look: [] },
-    rim: { key: 'rim', name: 'Rim', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'near the edge blades run along or toward it, never away, each turned the short way; where the grass heads straight in from an edge it parts there, falling away both ways along it', look: [] },
+    rim: { key: 'rim', name: 'Rim', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'near the edge blades run along or toward it, never away, each turned the short way (the grass for print turns further, to cross the side squarely into the edge rule); where the grass heads straight in from an edge it parts there, falling away both ways along it', look: [] },
     shore: { key: 'shore', name: 'Shore', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'grass near the water leans toward it or runs along the shore', look: [] },
     mud2: { key: 'mud2', name: 'Mud', unit: ' mm', min: 0, max: 8, step: 0.5, def: 3, hint: 'a bare strip along the shore, its width wandering up to this', look: [] },
     hummocks: { key: 'hummocks', name: 'Hummocks', unit: ' mm', min: 0, max: 4, step: 0.1, def: 2.2, hint: 'a slow tussock field raises a solid mound the grass lies on (under the grass for print, 0.4 of this); it thins to nothing toward bare earth', look: [['tussock', 'Size', 3, 16, 0.5, [5, 12], ' mm']] },
@@ -1175,12 +1230,13 @@ const STAGES = {
     lap: { key: 'lap', name: 'Lap', unit: ' mm', min: 0, max: 3, step: 0.1, def: 1.5, hint: 'how far a tip may run past an edge: onto the rock’s foot, into a clearing, over the bank', look: [] },
     /* Comb: how far the blades stand out of the mat, for print in whole layers (0: the bare thatch mound) */
     comb: { key: 'comb', name: 'Comb', unit: '', min: 0, max: 1.5, step: 0.05, def: 1, hint: 'how many of its layers each blade stands (the fine grass: its pointed ridges combed into the mat); 0 leaves the bare thatch mound', look: [] },
-    clean4: { key: 'clean4', name: 'Cut', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the fine grass’s mat eases into a smooth line along the tile’s side (the grass for print is cut by the side’s plane)', look: [] },
+    clean4: { key: 'clean4', name: 'Cut', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the fine grass’s mat eases into a smooth line along the tile’s side (the grass for print keeps the edge rule of Tiles side by side instead)', look: [] },
     /* and on top of the fine grass's mat, the top leaves: 0 leaves the mat exactly as Comb made it */
     top4: { key: 'top4', name: 'Top blades', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the fine grass only: two tiers of narrow, separate leaves laid over the mat in sprays, each with a creased flat top, crisp edges, tilted as a shingle from a buried root and a point that dips onto what is under it; they cover the mat, which lies lower and darker under them', look: [['len5', 'Length', 1.5, 14, 0.1, [3, 4.5], ' mm'], ['width5', 'Width', 0.5, 2.6, 0.01, [0.5, 0.58], ' mm'], ['spacing5', 'Strands', 0.5, 4, 0.05, 0.65, ' mm'], ['brush5', 'Brush', 0, 1, 0.05, 1, ''], ['deep5', 'Shingle', 0, 1, 0.05, 0.3, ''], ['notch5', 'Notches', 0, 1, 0.05, 0, ''], ['barbs5', 'Barbs', 0, 1, 0.05, 1, ''], ['twist5', 'Twist', 0, 1, 0.05, 1, ''], ['curl5', 'Curl', 0, 1, 0.05, 1, '']] },
     reedClumps: { key: 'reedClumps', name: 'Rushes', unit: '', min: 0, max: 6, step: 1, def: 3, hint: 'rush beds and sedges, by turns, where the land is just under or over the calm water', look: [['rushStems', 'Stems', 4, 60, 1, 40, '']] } };
   const of = keys => keys.split(' ').map(k => S_[k]);
   STAGES.meadow = of('relief wander meander swaths4 flowers2 clear2 plants3 wrap rim hummocks cover herring lap comb clean4 top4');
+  STAGES.board = STAGES.meadow;
   STAGES.edge = of('relief wander meander swaths4 flowers2 clear2 plants3 wrap rim shore mud2 hummocks cover herring lap comb clean4 top4 reedClumps'); }
 /* the plant's own settings */
 const SHAPE = { cluster: [['kind', 'Plant', Object.entries(KINDS)], ['reedHeight', 'Height', 4, 16, 0.5, [8, 13], ' mm'], ['len3', 'Leaf length', 2, 12, 0.5, [4.5, 7], ' mm'], ['wid3', 'Leaf width', 0.9, 3, 0.05, 1.2, ' mm'], ['lobes', 'Lobes', 0, 6, 1, 4, ''], ['fl3', 'Height', 2, 8, 0.5, [3.5, 5.5], ' mm'], ['bloom', 'Bloom', [['daisy', 'Daisy'], ['cup', 'Buttercup'], ['spike', 'Spike'], ['mixed', 'Mixed']]], ['heads', 'Seed heads', 0, 1, 0.05, 0.16, '']] };
@@ -1188,7 +1244,7 @@ const SHAPE = { cluster: [['kind', 'Plant', Object.entries(KINDS)], ['reedHeight
 const KIND_LOOK = { tuft3: { count: 40, fan: 360, fountain: 1, jitter: 0.5, len3: [4.5, 7], wid3: 1.2 }, rosette3: { count: 8, fan: 360, fountain: 1, jitter: 0.5, len3: [4.5, 6.5], wid3: 2.2 }, flower3: { count: 11, fan: 360, fountain: 1, jitter: 0.5 }, reeds3: { count: 36, fan: 360, fountain: 1, jitter: 0.5, reedHeight: [9, 14] }, sedge3: { count: 40, fan: 360, fountain: 1, jitter: 0.5, len3: [5, 8] }, fern3: { count: 8, fan: 360, fountain: 1, jitter: 0.5, len3: [6, 9] } };
 /* which of the plant's settings each reads, so the panel shows only those */
 const KIND_ROWS = { tuft3: ['len3', 'wid3'], rosette3: ['len3', 'wid3', 'lobes'], flower3: ['fl3', 'bloom'], reeds3: ['reedHeight', 'heads'], sedge3: ['len3'], fern3: ['len3'] };
-const SCENES = { cluster: 'One cluster', meadow: 'Meadow, 35 mm', edge: 'Rock and water' };
+const SCENES = { cluster: 'One cluster', meadow: 'Meadow, 35 mm', edge: 'Rock and water', board: 'Board, 3 by 3' };
 const state = { scene: 'meadow', seed: 7, kind: 'tuft3' };
 /* how the scene prints: which grass (the ridges for print, or the fine grass, which is for the screen and does not print), the printer's layer and line, and the least a standing part may be across, either way (one line to two) */
 const PRINT = [['grass', 'Grass', [['print', 'for print: ridges'], ['fine', 'fine (screen only, does not print)']]], ['layer', 'Layer height', 0.08, 0.28, 0.02, 0.2, ' mm'], ['lineW', 'Line width', 0.3, 0.6, 0.01, 0.42, ' mm'], ['least', 'Least thickness of standing parts', 0.45, 0.9, 0.05, 0.9, ' mm']];
@@ -1204,6 +1260,7 @@ function rowHtml([k, label, a, b, step, def, unit]) {
 const units = {}; for (const r of allSettings()) units[r[0]] = r[6] || '';
 function panel() { const sc = state.scene, st = STAGES[sc]; let h = `<h3>Scene</h3><div class="seg">${Object.entries(SCENES).map(([k, v]) => `<button data-scene="${k}">${v}</button>`).join('')}</div><h3>Print</h3>${PRINT.map(rowHtml).join('')}<div class="seg"><button id="b-stl" title="the scene as it prints, for a slicer: the tile and every part as closed solids, in mm">Save STL</button></div><p id="stl-msg">${stlMsg}</p>`;
   h += rowHtml(['seed', 'Seed', 1, 99, 1, 7, '']);
+  if (sc === 'board') h += `<h3>Board</h3><div class="seg"><button id="b-shuffle" title="every tile to a new place, at a new quarter turn">Shuffle</button><button id="b-reset" title="the tiles in order, unturned">Reset</button></div><p id="board-msg">${boardShuffle ? 'Shuffle ' + boardShuffle : 'In order'}: tile t is the meadow at the Seed plus ${BOARD.STEP}t.</p>`;
   if (SHAPE[sc]) h += `<h3>The plant</h3>` + SHAPE[sc].filter(r => r[0] === 'kind' || KIND_ROWS[state.kind].includes(r[0])).map(rowHtml).join('');
   h += `<h3>Stages, in the order they apply</h3><div class="seg"><button id="b-zero">All at 0</button><button id="b-def">Defaults</button></div>`;
   st.forEach((s, i) => { h += `<div class="stage" id="st-${s.key}"><div class="row"><label for="i-${s.key}"><span class="num" data-open="${s.key}" title="${s.look.length ? 'show its look' : ''}">${i + 1}${s.look.length ? '▸' : ''}</span>${s.name}</label><input type="range" id="i-${s.key}" data-k="${s.key}" min="${s.min}" max="${s.max}" step="${s.step}"><output id="o-${s.key}"></output></div><p class="hint">${s.hint}</p>${s.look.length ? `<div class="look">${s.look.map(rowHtml).join('')}</div>` : ''}</div>`; });
@@ -1212,6 +1269,7 @@ function panel() { const sc = state.scene, st = STAGES[sc]; let h = `<h3>Scene</
   for (const b of $('panel').querySelectorAll('[data-scene]')) b.addEventListener('click', () => { state.scene = b.dataset.scene; panel(); update(true); });
   for (const b of $('panel').querySelectorAll('[data-open]')) b.addEventListener('click', e => { e.preventDefault(); $('st-' + b.dataset.open).classList.toggle('open'); });
   $('b-stl').addEventListener('click', e => saveSTL(e.currentTarget));
+  if (sc === 'board') { $('b-shuffle').addEventListener('click', () => { boardShuffle++; panel(); update(); }); $('b-reset').addEventListener('click', () => { boardShuffle = 0; panel(); update(); }); }
   $('b-zero').addEventListener('click', () => { for (const s of STAGES[state.scene]) state[s.key] = s.min < 0 ? 0 : s.min; update(); });
   $('b-def').addEventListener('click', () => { for (const s of STAGES[state.scene]) state[s.key] = state.scene === 'cluster' && KIND_LOOK[state.kind][s.key] !== undefined ? KIND_LOOK[state.kind][s.key] : s.def; update(); });
   sync(); }
@@ -1228,7 +1286,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 /* the shadows hang on the lamp and the model, not on the eye: they are cast again only when either changes (a build, the lamp, a camera button that moves it), so turning the view draws the scene once a frame, not twice */
 renderer.shadowMap.autoUpdate = false; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; sun.castShadow = true; sky.intensity = 0.68; sun.intensity = 0.92; sky.groundColor.setHex(0x7a8070);
 let objs = [], curW = 0, lastCam = 'low', box = null, lamp = true;
-const setLamp = on => { lamp = on; for (const o of objs) if (o.material.specular && !o.userData.flat) o.material.specular.setHex(on ? 0x060606 : 0x222222); sky.intensity = on ? 0.68 : 0.5; sun.intensity = on ? 0.92 : 0.8; sky.groundColor.setHex(on ? 0x7a8070 : 0x606a78); sun.castShadow = on; for (const o of objs) { o.castShadow = on && !o.userData.flat; o.receiveShadow = on && !o.userData.flat; } const b = document.querySelector('[data-lamp]'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); cam(lastCam); };
+const setLamp = on => { lamp = on; for (const o of objs) o.traverse(m => { if (m.material && m.material.specular && !m.userData.flat) m.material.specular.setHex(on ? 0x060606 : 0x222222); }); sky.intensity = on ? 0.68 : 0.5; sun.intensity = on ? 0.92 : 0.8; sky.groundColor.setHex(on ? 0x7a8070 : 0x606a78); sun.castShadow = on; for (const o of objs) o.traverse(m => { m.castShadow = on && !m.userData.flat; m.receiveShadow = on && !m.userData.flat; }); const b = document.querySelector('[data-lamp]'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); cam(lastCam); };
 const cam = which => { lastCam = which; const W = curW, c = W / 2; controls.target.set(c, c, BASE + (W < 25 ? 2 : 0));
   if (which === 'top') camera.position.set(c, c - 0.01, BASE + W * 2.4); else if (which === 'low') camera.position.set(c - W * 0.55, c - W * 1.55, BASE + W * 0.55); else if (box && W < 34) { /* close on a single plant: framed on what was made */ const m = [(box[0] + box[3]) / 2, (box[1] + box[4]) / 2, (box[2] + box[5]) / 2], r = Math.max(2, Math.hypot(box[3] - box[0], box[4] - box[1], box[5] - box[2])); controls.target.set(...m); camera.position.set(m[0] - r * 0.55, m[1] - r * 1.5, m[2] + r * 0.55); }
   else { camera.position.set(c - W * 0.2, c - W * 0.62, BASE + W * 0.3); controls.target.set(c, c - W * 0.05, BASE + 0.5); }
@@ -1239,6 +1297,9 @@ const cam = which => { lastCam = which; const W = curW, c = W / 2; controls.targ
 const draw = () => renderer.render(scene, camera); controls.addEventListener('change', draw);
 const fit = () => { const v = $('view'), w = v.clientWidth, h = v.clientHeight; renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); draw(); };
 new ResizeObserver(fit).observe($('view'));
+/* everything drawn is taken off the scene and its buffers freed (the Board's tiles are groups of meshes) */
+const clearObjs = () => { for (const o of objs) { scene.remove(o); o.traverse(m => { if (m.geometry) { m.geometry.dispose(); m.material.dispose(); } }); } objs = []; };
+const addObjs = list => { for (const o of list) { o.traverse(m => { m.castShadow = lamp && !m.userData.flat; m.receiveShadow = lamp && !m.userData.flat; }); scene.add(o); objs.push(o); } };
 /* the ground under everything: a height grid in dirt (mud by the water, its bare clearings the same dirt), the tile's sides dark, the water a flat calm plane */
 /* a meadow gives its combed mat as a field: drawn as it is, point for point; a plant alone stands on plain earth */
 function groundObjects(info) { const F = info.field, W = info.W, st = F ? F.g : 0.25, n = F ? F.n : Math.round(W / st) + 1, pos = new Float32Array(n * n * 3), col = new Float32Array(n * n * 3), idx = [];
@@ -1271,16 +1332,19 @@ function paintFaces(out, list, color) { const P = out.p, T = out.t, pos = new Fl
 let last = null;
 /* the bench's budgets: a tile scene is built and shown in under MS milliseconds, with under TRIS triangles, or the measures line says it is over */
 const BUDGET = { MS: 2000, TRIS: 1.5e6 };
-function show(res) { const tShow = performance.now(), { out, info } = res; for (const o of objs) { scene.remove(o); o.geometry.dispose(); o.material.dispose(); } objs = [];
-  objs.push(...groundObjects(info));
+/* a built scene's objects: the ground and the mat, the parts, and the overhang painted on them, with the overhang's numbers */
+function tileObjects(out, info) { const objs = groundObjects(info);
   if (out.t.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out.p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(out.c, 3)); g.setIndex(out.t.length > 65535 ? new THREE.Uint32BufferAttribute(out.t, 1) : new THREE.Uint16BufferAttribute(out.t, 1)); g.computeVertexNormals();
     /* under the lamp the parts are matte, as a painted model under a matt varnish is: a sheen near the lamp's line washed the leaves pale */
     objs.push(new THREE.Mesh(g, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: lamp ? 0x060606 : 0x222222 }))); }
   /* the stand-in rock is not a plant: its faces are left out of the numbers */
   /* nor are the clearings' stones and pebbles; and the blades sit on the thatch, which is solid, so faces inside it are buried like faces in the ground */
   const rks = out.parts.filter(p => p.kind === 'rock' || p.kind === 'stone'), skip = rks.length ? v => rks.some(rk => v >= rk.from && v <= rk.from + rk.n) : () => false;
-  const ov = overhang(out, info.solid || info.ground, skip), band = ov.band, red = ov.red, bandA = ov.st.band, redA = ov.st.red;
-  if (band.length) objs.push(paintFaces(out, band, 0xF08C2A)); if (red.length) objs.push(paintFaces(out, red, 0xD83A2E));
+  const ov = overhang(out, info.solid || info.ground, skip);
+  if (ov.band.length) objs.push(paintFaces(out, ov.band, 0xF08C2A)); if (ov.red.length) objs.push(paintFaces(out, ov.red, 0xD83A2E));
+  return { objs, ov }; }
+function show(res) { const tShow = performance.now(), { out, info } = res; clearObjs();
+  const made = tileObjects(out, info), ov = made.ov, bandA = ov.st.band, redA = ov.st.red; objs = made.objs;
   for (const o of objs) { o.castShadow = lamp && !o.userData.flat; o.receiveShadow = lamp && !o.userData.flat; scene.add(o); }
   box = null; if (out.p.length) { box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; for (let i = 0; i < out.p.length; i += 3) for (let k = 0; k < 3; k++) { box[k] = Math.min(box[k], out.p[i + k]); box[k + 3] = Math.max(box[k + 3], out.p[i + k]); } }
   renderer.shadowMap.needsUpdate = true; if (info.W !== curW) { curW = info.W; cam(lastCam); } draw(); const shownMs = performance.now() - tShow;
@@ -1316,8 +1380,9 @@ function closeShell(p, t) { const nv = p.length / 3, f = Float32Array.from(p), o
 /* the scene as it prints: built with every part closed, the tile's top (the ground and the mat as drawn) on four upright sides and a flat floor STL.BASE_MM under its lowest point, all moved so the floor is at z = 0; the water sheet is left out */
 function printMesh(S) { const t0 = performance.now(), { out, info } = build({ ...S, forPrint: true }), W = info.W, F = info.field, g = F ? F.g : 0.25, n = F ? F.n : Math.round(W / g) + 1;
   const zt = new Float64Array(n * n); let zmin = Infinity; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const z = F ? F.Z[j * n + i] : info.ground(i * g, j * g); zt[j * n + i] = z; zmin = Math.min(zmin, z); }
-  /* the floor lies on a whole layer, so the grass's tops, whole layers over it, are layers the slicer lays */
-  const LH = S.layer || 0.2, z0 = LH * Math.floor((zmin - STL.BASE_MM) / LH + 1e-9), ring = []; for (let i = 0; i < n - 1; i++) ring.push([i, 0]); for (let j = 0; j < n - 1; j++) ring.push([n - 1, j]); for (let i = n - 1; i > 0; i--) ring.push([i, n - 1]); for (let j = n - 1; j > 0; j--) ring.push([0, j]);   /* the rim, anticlockwise from above */
+  /* the floor is the tile's bottom, z = 0 in the bench's own heights, so every tile's edge level stands BASE over it and tiles side by side meet; only a tile whose top dips nearer it than BASE_MM is floored lower, on a whole layer.
+     Either way the floor lies on a whole layer, so the grass's tops, whole layers over it, are layers the slicer lays */
+  const LH = S.layer || 0.2, z0 = Math.min(0, LH * Math.floor((zmin - STL.BASE_MM) / LH + 1e-9)), ring = []; for (let i = 0; i < n - 1; i++) ring.push([i, 0]); for (let j = 0; j < n - 1; j++) ring.push([n - 1, j]); for (let i = n - 1; i > 0; i--) ring.push([i, n - 1]); for (let j = n - 1; j > 0; j--) ring.push([0, j]);   /* the rim, anticlockwise from above */
   const tp = [], tt = [], M = ring.length, nn = n * n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) tp.push(Math.min(W, i * g), Math.min(W, j * g), zt[j * n + i] - z0);
   for (const [i, j] of ring) tp.push(Math.min(W, i * g), Math.min(W, j * g), 0); tp.push(W / 2, W / 2, 0);
   for (let j = 0; j + 1 < n; j++) for (let i = 0; i + 1 < n; i++) { const a = j * n + i; tt.push(a, a + 1, a + n, a + 1, a + n + 1, a + n); }
@@ -1442,6 +1507,7 @@ async function zipOne(name, data) { const raw = new Uint8Array(data), crc = crc3
 const downloadsNs = window.claude && window.claude.use ? window.claude.use('downloads').catch(() => null) /* no downloads here: the link is used */ : null;
 let stlMsg = '';
 async function saveSTL(btn) { const say = (t, bad) => { stlMsg = `<span${bad ? ' class="over"' : ''}>${t}</span>`; const m = $('stl-msg'); if (m) m.innerHTML = stlMsg; };
+  if (state.scene === 'board') { say('Save STL saves one tile: pick the Meadow and its seed.', true); return; }
   btn.disabled = true; btn.textContent = 'Building STL…'; await new Promise(r => setTimeout(r, 40));   /* lets the label show before the build holds the page */
   try { const { bytes, report: r } = printMesh(state), base = `${state.scene === 'cluster' ? KINDS[state.kind].toLowerCase() : state.scene}-seed${state.seed}`, mb = v => (v / 1048576).toFixed(1) + ' MB';
     const sums = `${r.parts.toLocaleString()} parts and the tile; ${r.tris.toLocaleString()} triangles; ${(r.box[3] - r.box[0]).toFixed(1)} × ${(r.box[4] - r.box[1]).toFixed(1)} × ${(r.box[5] - r.box[2]).toFixed(1)} mm; ${mb(r.bytes)}; built in ${(r.ms / 1000).toFixed(1)} s`;
@@ -1456,10 +1522,47 @@ async function saveSTL(btn) { const say = (t, bad) => { stlMsg = `<span${bad ? '
 window.__printMesh = printMesh; window.__zipOne = zipOne;
 /* Sliced: after the model is shown, the scene is sliced (a second or two) and drawn in its place, with the print measures under the picture; a newer change drops a slice not yet begun */
 let sliced = false, sliceN = 0;
-const showSliced = () => { const my = ++sliceN; $('tag').textContent += ' · Slicing…'; setTimeout(() => { if (my !== sliceN || !sliced) return; const r = sliceScene(state); for (const o of objs) { scene.remove(o); o.geometry.dispose(); o.material.dispose(); }
-  objs = slicedObjects(r); for (const o of objs) { o.castShadow = lamp; o.receiveShadow = lamp; scene.add(o); } renderer.shadowMap.needsUpdate = true; draw();
+const showSliced = () => { const my = ++sliceN; $('tag').textContent += ' · Slicing…'; setTimeout(() => { if (my !== sliceN || !sliced) return; const r = sliceScene(state); clearObjs(); addObjs(slicedObjects(r)); renderer.shadowMap.needsUpdate = true; draw();
   $('tag').textContent = $('tag').textContent.replace(' · Slicing…', ' · sliced'); $('stats').innerHTML += '<br>' + sliceText(r.st); window.__sliced = r.st; }, 30); };
-let pending = 0; const update = recam => { sync(); clearTimeout(pending); pending = setTimeout(() => { last = build(state); show(last); if (sliced) showSliced(); }, 30); };
+// ---------- the Board: meadow tiles side by side, to see that any tile sits beside any tile ----------
+/* BOARD: N tiles a side; tile t is the meadow at the Seed plus STEP times t, built exactly as a single tile is (no lower detail). A shuffle k > 0 draws, from its own stream, which tile stands in each place and its quarter turn; shuffle 0 is the tiles in order, unturned */
+const BOARD = { N: 3, STEP: 11 };
+let boardShuffle = 0, boardN = 0;
+const boardLayout = k => { const n = BOARD.N * BOARD.N, order = [...Array(n).keys()], turn = new Array(n).fill(0); if (k > 0) { const u = stream(k, 'board-shuffle'); for (let i = n - 1; i > 0; i--) { const j = Math.floor(u() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } for (let i = 0; i < n; i++) turn[i] = Math.floor(u() * 4); } return { order, turn }; };
+/* the tiles' builds, kept while nothing but the shuffle changes (a shuffle moves tiles, it does not change them) */
+const boardCache = new Map(), boardSet = t => ({ ...state, scene: 'meadow', seed: state.seed + BOARD.STEP * t });
+const boardTile = t => { const S = boardSet(t), key = JSON.stringify(S); if (!boardCache.has(key)) { if (boardCache.size >= BOARD.N * BOARD.N * 2) boardCache.clear(); boardCache.set(key, build(S)); } return boardCache.get(key); };
+/* a place on the board as a point of the tile standing there: the place's own square, turned back by the tile's quarter turns about its middle (whole quarter turns, so a side's points are exact) */
+const toTile = (W, slot, turn, X, Y) => { const x = X - (slot % BOARD.N) * W - W / 2, y = Y - Math.floor(slot / BOARD.N) * W - W / 2, r = [[x, y], [y, -x], [-x, -y], [-y, x]][turn]; return [r[0] + W / 2, r[1] + W / 2]; };
+/* the seams: along every side two tiles share, at every grid step, the step in the ground's height and in the printed top (the model's own whole layers, which is what prints) from one tile to the other */
+function seamSteps(k, tiles) { const { order, turn } = boardLayout(k), W = SQ, ground = [], top = [];
+  const at = (slot, X, Y) => { const { info } = tiles[order[slot]], F = info.field, [x, y] = toTile(W, slot, turn[slot], X, Y), xc = clamp(x, 0, W), yc = clamp(y, 0, W); return { g: info.ground(xc, yc), z: F.Z[clamp(Math.round(yc / F.g), 0, F.n - 1) * F.n + clamp(Math.round(xc / F.g), 0, F.n - 1)] }; };
+  for (let s = 0; s < BOARD.N * BOARD.N; s++) { const c = s % BOARD.N, r = Math.floor(s / BOARD.N), g = tiles[0].info.field.g;
+    for (const [nb, vert] of [[c + 1 < BOARD.N ? s + 1 : -1, false], [r + 1 < BOARD.N ? s + BOARD.N : -1, true]]) { if (nb < 0) continue;
+      for (let t = 0; t <= W + 1e-9; t += g) { const X = vert ? c * W + t : (c + 1) * W, Y = vert ? (r + 1) * W : r * W + t, e = 1e-7, a = at(s, X - (vert ? 0 : e), Y - (vert ? e : 0)), b = at(nb, X + (vert ? 0 : e), Y + (vert ? e : 0));
+        ground.push(Math.abs(a.g - b.g)); top.push(Math.abs(a.z - b.z)); } } }
+  return { ground, top }; }
+const worstAndTypical = a => { const q = a.slice().sort((x, y) => x - y); return { worst: q[q.length - 1] || 0, typical: q[Math.floor(q.length / 2)] || 0, share: a.filter(v => v > 1e-6).length / Math.max(1, a.length) }; };
+const seamText = (m, what) => `${what}: ground step worst <b${m.ground.worst > 1e-6 ? ' class="over"' : ''}>${m.ground.worst.toFixed(3)} mm</b>, typical ${m.ground.typical.toFixed(3)}; printed top step worst <b>${m.top.worst.toFixed(2)} mm</b>, typical ${m.top.typical.toFixed(2)}, on ${(100 * m.top.share).toFixed(1)}% of the seam`;
+const seamMeasure = (shuffles, tiles) => { const g = [], z = []; for (const k of shuffles) { const r = seamSteps(k, tiles); g.push(...r.ground); z.push(...r.top); } return { ground: worstAndTypical(g), top: worstAndTypical(z) }; };
+/* the board drawn tile by tile, a little at a time so the page says how far it has come; Sliced slices each tile in turn. A newer change or shuffle drops a board not yet drawn */
+function showBoard() { const my = ++boardN, W = SQ, n = BOARD.N * BOARD.N, { order, turn } = boardLayout(boardShuffle), t0 = performance.now(); clearObjs(); let tris = 0, buildMs = 0, sliceMs = 0, red = 0, band = 0, down = 0;
+  const label = `board, ${BOARD.N} by ${BOARD.N} · seeds ${state.seed} to ${state.seed + BOARD.STEP * (n - 1)} · ${boardShuffle ? 'shuffle ' + boardShuffle : 'in order'}${sliced ? ' · sliced' : ''}`;
+  if (curW !== BOARD.N * W) { curW = BOARD.N * W; cam(lastCam); }
+  const step = s => { if (my !== boardN) return; if (s === n) return finish(); $('tag').textContent = `${label} · building tile ${s + 1} of ${n}…`;
+    setTimeout(() => { if (my !== boardN) return; const t1 = performance.now(), res = boardTile(order[s]); buildMs += res.info.ms;
+      let list; if (sliced) { const t2 = performance.now(), r = sliceScene(boardSet(order[s])); sliceMs += performance.now() - t2; list = slicedObjects(r); for (const m of list) tris += m.geometry.attributes.position.count / 3; }
+      else { const made = tileObjects(res.out, res.info); list = made.objs; red += made.ov.st.red; band += made.ov.st.band; down += made.ov.st.down; tris += res.out.t.length / 3 + res.info.field.tris; }
+      /* the tile's own frame: its middle at the place's middle, turned by its quarter turns */
+      const inner = new THREE.Group(), outer = new THREE.Group(); inner.position.set(-W / 2, -W / 2, 0); for (const o of list) inner.add(o); outer.add(inner); outer.position.set((s % BOARD.N) * W + W / 2, Math.floor(s / BOARD.N) * W + W / 2, 0); outer.rotation.z = turn[s] * Math.PI / 2;
+      addObjs([outer]); renderer.shadowMap.needsUpdate = true; draw(); step(s + 1); }, 0); };
+  const finish = () => { $('tag').textContent = label; const tiles = [...Array(n).keys()].map(boardTile), here = seamMeasure([boardShuffle], tiles), all = seamMeasure([1, 2, 3, 4, 5], tiles), ms = performance.now() - t0;
+    $('stats').innerHTML = `Board of ${n} tiles, each the meadow at its own seed, built exactly as a single tile: built in <b>${(buildMs / 1000).toFixed(1)} s</b>${sliced ? `, sliced in <b>${(sliceMs / 1000).toFixed(1)} s</b>` : ''}, drawn in all in <b>${(ms / 1000).toFixed(1)} s</b>; <b>${Math.round(tris).toLocaleString()}</b> triangles${sliced ? '' : `; overhang orange ${(100 * band / Math.max(1e-9, down)).toFixed(3)}%, red ${(100 * red / Math.max(1e-9, down)).toFixed(3)}%`}<br>` +
+      seamText(here, `Seams of this board (${2 * BOARD.N * (BOARD.N - 1)} sides shared)`) + '<br>' + seamText(all, 'Seams of shuffles 1 to 5');
+    window.__board = { here, all, buildMs, sliceMs, ms, tris }; };
+  step(0); }
+window.__seams = (shuffles, set = {}) => { Object.assign(state, set); const tiles = [...Array(BOARD.N * BOARD.N).keys()].map(boardTile); return seamMeasure(shuffles, tiles); };
+let pending = 0; const update = recam => { sync(); clearTimeout(pending); pending = setTimeout(() => { if (state.scene === 'board') { showBoard(); return; } boardN++; last = build(state); show(last); if (sliced) showSliced(); }, 30); };
 window.__slice = s => sliceScene({ ...state, ...s }).st;
 /* the build alone, for checks: every stage at 0 must give the bare input */
 window.__build = s => build({ ...state, ...s });
