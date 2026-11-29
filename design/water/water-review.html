@@ -1,0 +1,240 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Looks, Reviewed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column. Verdict, score table, one section per look (best and worst picture side by side, then defects), shared failures, what real water does, recommendations. Tokens are the dharmatiles visual system's, copied from water.html. */
+:root {
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --plate: #D9E0EB;
+  --bg: #F3F2EC; --panel: #E6EAE1; --raised: #FCFCF8; --line: #C9D1C8; --line-2: #AEBBB0;
+  --ink: #1D2922; --muted: #657168; --accent: #287B62; --on-accent: #F5FFF9; --err: #B3261E; --r: 5px; --r-lg: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; --err: #F2827A; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; --err: #F2827A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font: 800 40px/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 6px; }
+h2 { font: 600 26px/1.1 var(--f-display); text-transform: uppercase; margin: 40px 0 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+h3 { font: 600 20px/1.1 var(--f-display); text-transform: uppercase; margin: 30px 0 8px; }
+p, li { max-width: 74ch; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--err); border-radius: var(--r-lg); padding: 12px 16px; margin: 12px 0 8px; }
+.verdict ol { margin: 0; padding-left: 20px; } .verdict li { margin: 4px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--raised); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 12px var(--f-code); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--panel); }
+td.n { font: 600 14px var(--f-code); text-align: center; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); background: var(--plate); }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+figcaption b { color: var(--ink); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; align-items: start; }
+.wide { margin: 12px 0; }
+@media (max-width: 680px) { .pair { grid-template-columns: 1fr; } }
+.tag { display: inline-block; font: 600 11px var(--f-code); text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px; border-radius: var(--r); border: 1px solid var(--line-2); margin-right: 6px; }
+.tag.best { color: var(--accent); border-color: var(--accent); } .tag.worst { color: var(--err); border-color: var(--err); }
+ul.defects li, ol.recs li { margin: 6px 0; }
+code { font: 13px var(--f-code); }
+a { color: var(--accent); }
+.note { color: var(--muted); font-size: 13px; }
+.num { font: 600 13px var(--f-code); }
+</style>
+<main>
+  <h1>Water Looks, Reviewed</h1>
+  <p class="lede">An adversarial look at the seven looks on <a href="water.html">Water on the Bench</a>, rendered headless at true height in every scene, with water paint and plain grey. 28 Nov 2026. Scale: a 35 mm square is about 2 m at 28 mm figure scale, so 1 mm is about 6 cm.</p>
+
+  <div class="verdict">
+    <ol>
+      <li><b>No look is good enough to ship.</b> None reads as water in a narrow channel at arm&rsquo;s length.</li>
+      <li><b>Closest: Wind ripples</b> in tight water. It is the only one whose crests read as wavelets at a glance. In plain grey it reads as wet sand.</li>
+      <li><b>The common failure:</b> every look stamps one even texture over all of the tight water. Nothing is calm, nothing is caused. Even texture with no calm reads as a material: sand, foil, fabric, corrugated sheet.</li>
+      <li><b>The heights are wrong for a print.</b> Still pond and Flowing stream sit inside about one 0.2 mm layer and will print as stair-stepped contour lines. Trial goes the other way: 28% of its surface is steeper than 45&deg;.</li>
+      <li><b>Today&rsquo;s bank swells cause the channel problem.</b> They run lengthwise along each bank, not across the channel, and every look sits on a calmed copy of them.</li>
+    </ol>
+  </div>
+
+  <figure class="wide"><img src="review/all-looks-ch115.jpg" width="880" height="492" alt="The seven looks side by side in an 11.5 mm channel, top view" loading="lazy">
+    <figcaption><b>All seven looks, 11.5 mm channel, seed 62, from the top.</b> Today: smooth lengthwise rolls. Trial: chevron corrugation. Still pond: faint target rings around the rock. Flowing stream: a woven grid of dashes. Wind: diagonal sinuous crests. Raindrops: overlapping circles. Hammered: crumpled foil.</figcaption></figure>
+  <figure class="wide"><img src="review/all-looks-ch6.jpg" width="880" height="492" alt="The seven looks in a 6 mm channel, top view" loading="lazy">
+    <figcaption><b>The same at 6 mm, where the owner&rsquo;s complaint is sharpest.</b> Today is one bright hump along the middle. Trial reads as a ladder. The other five are noise at this width: none has a clear crest that crosses the channel.</figcaption></figure>
+
+  <h2>The scores</h2>
+  <p>&ldquo;Reads as water&rdquo; is out of 10 at arm&rsquo;s length, painted and gloss-coated, as I judge it from the renders. Tight water means channels 6 to 12 mm wide. Open means water more than 32 mm wide. The open score is close to Today&rsquo;s for every look, because every look leaves open water as Today makes it.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Look</th><th>Verdict in one line</th><th>Tight</th><th>Open</th><th>Worst flaw</th></tr></thead>
+    <tbody>
+      <tr><td>Today</td><td>Open chaos works; channels are gutters of jelly.</td><td class="n">2</td><td class="n">6</td><td>In a 6 mm channel the water has 3.6 mm of relief and piles almost to bank height against the rock.</td></tr>
+      <tr><td>Trial</td><td>Reads as ripples, but as corrugated sheet or tyre tread.</td><td class="n">3</td><td class="n">5</td><td>Identical chevrons 2 mm apart with rows of sharp cones along both banks; 28% of the surface is steeper than 45&deg;.</td></tr>
+      <tr><td>Still pond</td><td>The calmest, and nearly flat in print.</td><td class="n">4</td><td class="n">6</td><td>Local relief of 0.27 mm (1.4 layers), with target rings around a rock that stands still.</td></tr>
+      <tr><td>Flowing stream</td><td>Plaid, not current.</td><td class="n">3</td><td class="n">6</td><td>Crests cut into dashes by the streaks make a woven grid; the rock&rsquo;s V wake cannot be seen.</td></tr>
+      <tr><td>Wind ripples</td><td>The best wavelets, and the same everywhere.</td><td class="n">5</td><td class="n">6</td><td>The same diagonal field in every scene, whatever the shape; unpainted it is sand ripples.</td></tr>
+      <tr><td>Raindrops</td><td>Overlapping circles, about ten times too big.</td><td class="n">3</td><td class="n">5</td><td>Rings up to 10 mm in radius (60 cm real) read as thrown stones; where they cross, lumps.</td></tr>
+      <tr><td>Hammered</td><td>Crumpled foil, as the name says.</td><td class="n">2</td><td class="n">6</td><td>A network of ridges with Y-junctions; around a rock it pinches into a starburst.</td></tr>
+    </tbody></table></div>
+
+  <figure class="wide"><img src="review/profiles.jpg" width="900" height="860" alt="Height profiles of the seven looks along a 20 mm line, at true scale, with 0.2 mm layer lines" loading="lazy">
+    <figcaption><b>Each look along the middle of the 11.5 mm channel, at true height (1:1).</b> Today is flat in the middle: its relief is all in the rolls along the banks. Still pond and Flowing stream move by about one layer, which prints as a few contour steps. Trial is a sawtooth about 2 mm apart and 0.3&ndash;0.4 mm tall: printable, but perfectly regular. Wind, Raindrops and Hammered are 2 to 3 layers, which is about right in height.</figcaption></figure>
+
+  <p class="note">Measured over the water of the 11.5 mm channel, seed 62, at least 1.5 mm from shore and 4 mm from the tile&rsquo;s edge. &ldquo;Local relief&rdquo; is the 5&ndash;95% spread of height above a 3 mm blur (the ripple scale). Today 1.13 mm (5.7 layers); Trial 0.72 mm, 28% steeper than 45&deg;; Still 0.28 mm; Stream 0.34 mm; Wind 0.46 mm; Rain 0.60 mm; Hammered 0.59 mm. In the 6 mm channel Today&rsquo;s total relief is 3.59 mm. Still pond and Flowing stream have 97&ndash;100% of their surface flatter than 27&deg;, the slope below which each 0.2 mm layer step is wider than the 0.4 mm line, so the steps show.</p>
+
+  <h2>Look by look</h2>
+
+  <h3>Today</h3>
+  <div class="pair">
+    <figure><img src="review/today-open-chaos.jpg" width="900" height="675" alt="Today, open water at three squares, close view" loading="lazy">
+      <figcaption><span class="tag best">best</span><b>Open water, 3 squares, close.</b> The chaos reads as choppy water from this angle. Faults: the rings round each rock are a tight, sharp target (centre), and from the top the same field reads as wrinkled foil.</figcaption></figure>
+    <figure><img src="review/today-6mm-rock.jpg" width="900" height="675" alt="Today, 6 mm channel, close on the rock" loading="lazy">
+      <figcaption><span class="tag worst">worst</span><b>6 mm channel, by the rock.</b> The water heaves up about 2.8 mm against the rock (right), nearly to the top of the bank, like gel. Down the left there is one smooth lengthwise trough. The notches along the near shore follow the page&rsquo;s stand-in bank.</figcaption></figure>
+  </div>
+  <figure class="wide" style="max-width:520px"><img src="review/today-channel-top.jpg" width="700" height="700" alt="Today, 11.5 mm channel, top view" loading="lazy">
+    <figcaption><b>11.5 mm channel from the top.</b> One roll hugs each bank, and the middle is flat (see the profile). There is a pale box at the left end where the 4 mm edge calm stops in a straight line.</figcaption></figure>
+  <ul class="defects">
+    <li><b>Crests run along the banks, not across the water.</b> The land emitter measures distance from the bank, with wavelengths of 5&ndash;16 mm (<code>BAND_LAND</code>) and the longest the tallest (<code>AMP_EXP</code> 1.4). In a channel narrower than one long wave, that leaves one hump along each bank. Ripples in a channel are expected to cross it, so it reads as a gutter.</li>
+    <li><b>Height does not shrink with the water.</b> Each emitter&rsquo;s train is normalised to unit spread, then scaled by <code>K.AMP</code>, so a 6 mm ditch gets the swell of a lake: 3.6 mm of relief, 75&deg; slopes. <code>THING_GAIN</code> and <code>WAKE</code> heap it against the rock.</li>
+    <li><b>Rocks wear targets.</b> Thing rings of 2&ndash;4.5 mm, sharpened (<code>SHORT_SHARP</code> 0.9), and the nearest emitter wins (<code>EMIT_SHARP</code> 8). That makes concentric rings, which is what a dropped stone does, not a stone that stands.</li>
+    <li><b>Edge artefacts</b>, which every look inherits: see the shared failures.</li>
+  </ul>
+
+  <h3>Trial</h3>
+  <div class="pair">
+    <figure><img src="review/trial-6mm-top.jpg" width="700" height="700" alt="Trial, 6 mm channel, top view" loading="lazy">
+      <figcaption><span class="tag best">best</span><b>6 mm channel, top.</b> Here the crests do cross the channel, and it reads as ripples. It also reads as a ladder: rungs evenly spaced, all the same strength, from one end to the other.</figcaption></figure>
+    <figure><img src="review/trial-channel-macro.jpg" width="900" height="675" alt="Trial, 11.5 mm channel, macro view" loading="lazy">
+      <figcaption><span class="tag worst">worst</span><b>11.5 mm channel, low and close.</b> Chevrons as even as a tyre tread fill the middle. Along both banks (top and bottom rows) are lines of small pointed cones. The bright crests show zig-zag highlights because they are only one or two grid cells wide.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="review/trial-mouth-top.jpg" width="700" height="700" alt="Trial, channel into open water, top view" loading="lazy">
+      <figcaption><b>Channel into open water.</b> The chevrons stop in a straight vertical line just short of the mouth (lower left), with a bright curved halo. The open water past it is a different water.</figcaption></figure>
+    <figure><img src="review/trial-pond-close.jpg" width="900" height="675" alt="Trial, pond, close view" loading="lazy">
+      <figcaption><b>Pond.</b> Five heavy rings round the rock read as tree rings or a whirlpool. Local relief is 2.1 mm, about ten layers. The rim of the pond is stepped and toothed (upper right).</figcaption></figure>
+  </div>
+  <ul class="defects">
+    <li><b>Too regular.</b> The Run source is three wavelengths that never decay (<code>decay 1e9</code>), so every crest has the same height and spacing from end to end. <code>RUN_BOW</code> 0.8 &times; distance to the bank bends every crest into the same V.</li>
+    <li><b>Spikes along the banks.</b> Room shrinks the bank&rsquo;s waves down to <code>ROOM_MIN</code> 1.6 mm, which is 8 grid cells. <code>SHORT_SHARP</code> 0.9 then turns them into cones. Steepest slope 73&deg;; 28% of the area is steeper than 45&deg;. A 0.4 mm nozzle cannot draw a crest 0.2&ndash;0.4 mm wide, so these will print as random blobs.</li>
+    <li><b>A seam at the hand-over.</b> The Run&rsquo;s weight is <code>1 &minus; room</code>, and room is a function of width, so the ripples end where the width passes a threshold. That is a line, and lines in water read as cuts.</li>
+    <li><b>Louder rings</b> (<code>rings</code> 0.5 triples a thing&rsquo;s strength) make the target worse in every scene.</li>
+  </ul>
+
+  <h3>Still pond</h3>
+  <div class="pair">
+    <figure><img src="review/still-pond-close.jpg" width="900" height="675" alt="Still pond, pond scene, close view" loading="lazy">
+      <figcaption><span class="tag best">best</span><b>Pond, close.</b> The most water-like picture of the round, but it is the picture of a pebble just dropped in: even rings 2.6 mm apart reach the far shore. A rock that has stood there for years makes no rings.</figcaption></figure>
+    <figure><img src="review/still-channel-plain.jpg" width="900" height="675" alt="Still pond, 11.5 mm channel, plain grey, close view" loading="lazy">
+      <figcaption><span class="tag worst">worst</span><b>11.5 mm channel, plain grey.</b> Unpainted, nearly flat. The only figure is rings spreading from the rock across the whole channel, bank to bank, like a target or contour lines. At 0.2 mm layers this is what will show: a few stair-step contours.</figcaption></figure>
+  </div>
+  <ul class="defects">
+    <li><b>Below the print&rsquo;s resolution.</b> Local relief is 0.27&ndash;0.29 mm. The broad swell is 0.14 &times; noise at 10 mm, and the lap is 0.2 mm high. All of the surface is flatter than 27&deg;, so FDM will render it as layer terraces, the very topographic lines the page was trying to avoid.</li>
+    <li><b>Rings reach too far.</b> The ring term <code>exp(&minus;td/6)</code> with crests 2.6 mm apart is still visible 15 mm out. With <code>(0.3 + 0.7&middot;T)</code> it stays strong in open water too.</li>
+    <li><b>The lap beads.</b> A 1.9 mm cosine at the bank, broken by <code>smooth(0.5 + 0.9&middot;pb)</code>, leaves short bright beads along the shore rather than a lap.</li>
+  </ul>
+
+  <h3>Flowing stream</h3>
+  <div class="pair">
+    <figure><img src="review/stream-channel-top.jpg" width="700" height="700" alt="Flowing stream, 11.5 mm channel seed 7, top view" loading="lazy">
+      <figcaption><span class="tag best">best</span><b>11.5 mm channel, seed 7, top.</b> There is a sense of crests across the flow downstream of the rock. But the crests are chopped into short dashes in rows and columns, so it reads as corduroy or basketweave. It does not read as a current.</figcaption></figure>
+    <figure><img src="review/stream-turn-top.jpg" width="700" height="700" alt="Flowing stream, channel turning, top view" loading="lazy">
+      <figcaption><span class="tag worst">worst</span><b>The turn.</b> Bright streaks fan and cross at the bend (upper middle) and a grid of dashes fills the leg. No line follows the bend: the water looks crumpled, not turned.</figcaption></figure>
+  </div>
+  <figure class="wide" style="max-width:620px"><img src="review/stream-wake-macro.jpg" width="900" height="675" alt="Flowing stream, looking upstream at the rock" loading="lazy">
+    <figcaption><b>Looking upstream at the rock (seed 62).</b> No V wake can be seen. The trailing water is soft broad folds across the channel, like a rumpled sheet, with no pillow and no calm pocket behind the rock.</figcaption></figure>
+  <ul class="defects">
+    <li><b>Plaid by construction.</b> The crests are multiplied by <code>smooth(0.45 + 0.35&middot;streak)</code>, and the streaks are spots smeared along the flow. Lengthwise stripes times crosswise crests make a woven grid.</li>
+    <li><b>The wake is too small to print.</b> The arm&rsquo;s Gaussian is 0.6 mm wide, with amplitude 0.45 &times; current &times; Amount, on a base calmed by 85%. It is below one layer and below the nozzle.</li>
+    <li><b>Flat overall.</b> Local relief is 0.34 mm, and 99% of the surface is flatter than 27&deg;. Same fate as Still pond.</li>
+    <li><b>The current&rsquo;s field folds at bends.</b> It is the gradient of a geodesic distance smoothed over 2.5 mm, which diverges at an inside corner, so the 6.4 mm streaks fan there.</li>
+    <li>In a pond (no mouth) it is just Today, calmed: target rings again.</li>
+  </ul>
+
+  <h3>Wind ripples</h3>
+  <div class="pair">
+    <figure><img src="review/wind-channel-top.jpg" width="700" height="700" alt="Wind ripples, 11.5 mm channel, top view" loading="lazy">
+      <figcaption><span class="tag best">best</span><b>11.5 mm channel, top.</b> Short sinuous crests, broken and all leaning one way. This is the only picture in the round that reads as wind on water at a glance. It is also evenly busy from bank to bank and end to end.</figcaption></figure>
+    <figure><img src="review/wind-channel-plain.jpg" width="900" height="675" alt="Wind ripples, 11.5 mm channel, plain grey, close view" loading="lazy">
+      <figcaption><span class="tag worst">worst</span><b>Same, in plain grey.</b> Unpainted, it is a sand bar: even crest spacing, sharp crests and broad troughs, all aligned. That is the signature of wind-blown sand ripples. Drybrush will pick out exactly this.</figcaption></figure>
+  </div>
+  <figure class="wide" style="max-width:520px"><img src="review/wind-pond-top.jpg" width="700" height="700" alt="Wind ripples, pond, top view" loading="lazy">
+    <figcaption><b>Pond.</b> The same 210&deg; diagonal field as in the channel, cut by the pond&rsquo;s outline. There is no calm lee under the upwind shore (upper left) and no patches that can be seen.</figcaption></figure>
+  <ul class="defects">
+    <li><b>Sand spectrum.</b> Ten waves, all within &plusmn;20&deg; of one direction and 1.7&ndash;4 mm long, sharpened with <code>v + 0.3(v&sup2; &minus; 1)</code>. That is narrow in both direction and length, which is what sand ripples are. Water wavelets spread wider in direction and come in packets.</li>
+    <li><b>The causes do not show.</b> The lee is <code>smooth((fetch &minus; 0.8)/12)</code>, but in a channel the fetch is short everywhere, so the lee is the same everywhere. The patch mask is <code>1 &minus; gust + gust&middot;smooth(0.45 + 0.9&middot;noise)</code>, which never reaches zero. Result: no calm water anywhere.</li>
+    <li><b>Ignores the water&rsquo;s shape.</b> One fixed direction in every scene. A breeze along a channel is the usual case and should be the default.</li>
+  </ul>
+
+  <h3>Raindrops</h3>
+  <div class="pair">
+    <figure><img src="review/rain-channel-top.jpg" width="700" height="700" alt="Raindrops, 11.5 mm channel seed 7, top view" loading="lazy">
+      <figcaption><span class="tag best">best</span><b>11.5 mm channel, seed 7, top.</b> Two clean ring packets (right) read as drops on water. The rest is a tangle of arcs.</figcaption></figure>
+    <figure><img src="review/rain-tee-close.jpg" width="900" height="675" alt="Raindrops, T junction, close view" loading="lazy">
+      <figcaption><span class="tag worst">worst</span><b>The T, close.</b> Where rings cross, the surface turns to lumps and pits (left half). Arcs stop dead against the banks. It reads as chain mail or a doodle of circles.</figcaption></figure>
+  </div>
+  <ul class="defects">
+    <li><b>Wrong scale.</b> Ring radius runs from 0.6 to 9.6 mm, which is 4 to 55 cm at scale. Real raindrop rings are a few cm, under 0.5 mm here, so they cannot print. Exaggerated tenfold, they read as stones thrown in.</li>
+    <li><b>Hard clipping.</b> A ring is cut if either of two sample points is dry, with no fade, so arcs end in straight cuts near the banks.</li>
+    <li><b>Frozen weather.</b> Rain is a moment, not a terrain style. Every tile of a river frozen in rain is an odd thing to own.</li>
+  </ul>
+
+  <h3>Hammered</h3>
+  <div class="pair">
+    <figure><img src="review/hammer-channel-top.jpg" width="700" height="700" alt="Hammered, 11.5 mm channel, top view" loading="lazy">
+      <figcaption><span class="tag best">best</span><b>11.5 mm channel, top.</b> It does hide that the water is narrow, and under gloss it would sparkle. It still reads as crumpled foil or crinkled cellophane, not water.</figcaption></figure>
+    <figure><img src="review/hammer-pond-top.jpg" width="700" height="700" alt="Hammered, pond, top view" loading="lazy">
+      <figcaption><span class="tag worst">worst</span><b>Pond.</b> Around the rock the cells pinch into a starburst of radial creases (centre), like fabric gathered at a button.</figcaption></figure>
+  </div>
+  <ul class="defects">
+    <li><b>The wrong primitive.</b> Voronoi ridges (<code>f2 &minus; f1</code>) form a network that meets in Y-junctions. That is the shape of foil, cracked mud and quilting. A water surface makes crests that end and fade, not a closed network.</li>
+    <li><b>Starburst.</b> The cell size shrinks near things (<code>sc&middot;(1 &minus; 0.25&middot;N)</code>), so the lattice is squeezed toward the rock and the cell walls line up radially.</li>
+  </ul>
+
+  <h2>What all of them get wrong</h2>
+  <p>These matter more than any one look&rsquo;s faults. Fix them and most looks get better at once. Leave them and no new look will work.</p>
+  <ol class="recs">
+    <li><b>Texture everywhere, calm nowhere.</b> Every look fills 100% of the tight water at about one strength. Real water at this size is mostly glassy, with texture only where something makes it: a wind lane, a riffle, a wake. Without calm to set it off, the eye reads the texture as the material itself (sand, foil, fabric). This is the main reason &ldquo;none of them are great&rdquo;.</li>
+    <li><b>Two waters stacked.</b> Each look is <code>base</code> (Today&rsquo;s relief, calmed by 60&ndash;85%) plus <code>extra</code> (its pattern). The rest of Today&rsquo;s lengthwise rolls stays under every pattern. The blend over widths of 10&ndash;32 mm makes a band where neither water reads. Open water is Today&rsquo;s whatever the look, so a T or a mouth joins two different waters.</li>
+    <li><b>Heights that do not suit the printer.</b> Some looks are under one layer (Still, Stream); one is fins and spikes one or two grid cells wide (Trial). Only Wind, Rain and Hammered sit at a printable 2&ndash;3 layers.</li>
+    <li><b>Rings round standing rocks.</b> Today, Trial and Still all give a rock a target. That is the sign of a stone just dropped. A rock in still water makes nothing you could print. A rock in flowing water makes a pillow upstream, a V of two or three crests, and a calm pocket behind.</li>
+    <li><b>The tile&rsquo;s edge shows.</b> A straight 4 mm calm band (<code>RIM_FADE</code>) draws a box inside every tile. The edge &ldquo;pin&rdquo; switches edges at the diagonal (<code>along = min(x, W&minus;x) &lt; min(y, W&minus;y) ? y : x</code>), which leaves a diagonal crease at every open corner. The page notes that its edge is laid in directly, so check whether <code>water.rs</code> has the same crease.</li>
+    <li><b>One bank gets nothing.</b> Water by a single bank is wider than 32 mm, so <code>tight</code> is 0 and every look leaves it alone. Still pond&rsquo;s numbers there match Today&rsquo;s to 0.01 mm. The bank&rsquo;s long lengthwise roll, the same fault as in channels, stays.</li>
+  </ol>
+  <div class="pair">
+    <figure><img src="review/edge-corner-crease.jpg" width="600" height="600" alt="Crop of the top right corner of the channel-into-open-water scene" loading="lazy">
+      <figcaption><b>Today, channel into open water, upper-right corner.</b> A straight diagonal crease runs in from the corner. It is the edge pin switching from one edge to the other. Every look has it.</figcaption></figure>
+    <figure><img src="review/edge-rim-box.jpg" width="600" height="600" alt="Crop of the left end of the Still pond channel" loading="lazy">
+      <figcaption><b>Still pond, left end of the channel.</b> The texture stops at a straight line about 4 mm in from the tile&rsquo;s edge, leaving a smoothed strip: the rim calm. Where two tiles butt, that strip doubles to 8 mm.</figcaption></figure>
+  </div>
+  <figure class="wide"><img src="review/one-bank-same.jpg" width="892" height="470" alt="Today and Still pond, one bank, side by side" loading="lazy">
+    <figcaption><b>One bank: Today (left) and Still pond (right).</b> Identical. Every look does this beside a single bank.</figcaption></figure>
+
+  <h2>What real water at this scale does</h2>
+  <ul>
+    <li><b>Most of it is flat.</b> At 1:56 a real ripple of a few centimetres is under half a millimetre, below the nozzle. Gloss and paint carry still water. Good resin pours and sculpted river sections leave large areas smooth and put relief only where it means something.</li>
+    <li><b>Texture has a cause and an edge.</b> A gust lays a dark patch of fine ripple (a cat&rsquo;s paw) with a fairly sharp edge, on glassy water. The lee of an upwind bank stays glassy for some distance. In a stream, the fast thread down the middle carries standing waves, and the edges and eddies are smooth.</li>
+    <li><b>Narrow running water reads by its flow lines.</b> Long tongues and streaks run along the channel, converging into a V where it narrows. A short train of cross crests sits in the fast thread only, then goes glassy again. At a bend the fast line swings to the outside bank.</li>
+    <li><b>Rocks in a current</b> have a raised pillow on the upstream face, a V of two or three crests, a foam line where the wake meets the bank, and a calm eddy pocket right behind. Still water gives a rock nothing but a tiny meniscus.</li>
+    <li><b>Sculpted water exaggerates spacing, not height.</b> It reads with crests 2&ndash;5 mm apart, 0.3&ndash;0.8 mm high, round on top (wider than the 0.4 mm line), and never perfectly regular. It is never everywhere.</li>
+  </ul>
+
+  <h2>What to do next</h2>
+  <ol class="recs">
+    <li><b>Take the bank swells out of tight water, and make height follow width.</b> In water under about 20 mm wide, give the land emitter zero weight instead of calming it. Stop normalising each train to unit spread, and set amplitude in mm from the local width (for example, crest height no more than width/20, and never above 0.8 mm). <i>We will know it worked when</i> the 6 mm channel&rsquo;s total relief is 0.6 mm or less, no roll hugs a bank in the top view, and the profile&rsquo;s middle is not flat.</li>
+    <li><b>Make calm the default, and texture something with a cause.</b> Build one mask from causes: the fetch past the lee for wind, flow speed (narrowings, the outside of bends) for current, and wakes downstream of rocks. Texture only where the mask says, with edges you can see. Aim for 25&ndash;45% of tight water textured. <i>We will know it worked when</i> the top view shows glassy areas in every scene, and the share of area with more than one layer of local relief lands in that range for every seed.</li>
+    <li><b>Design to the printer.</b> Crests 2.5&ndash;5 mm apart, 0.3&ndash;0.6 mm high (2&ndash;3 layers), round on top with a radius of at least 0.6 mm, slopes no steeper than about 35&deg;. Drop <code>ROOM_MIN</code> 1.6 and any sharpening that makes a crest narrower than the line. Put spacing, direction and length variety in, at least &plusmn;40&deg; and crest lengths that vary, so it is not sand. <i>We will know it worked when</i> no area is steeper than 45&deg;, local relief is 1.5&ndash;3 layers, the plain-grey render no longer reads as sand or corrugation, and a printed test strip shows crests and no stair contours.</li>
+    <li><b>Give rocks the right forms.</b> In flow: a pillow upstream, a V of two or three crests at about 20&deg; that you can see (printable height, not a 0.6 mm Gaussian), and a calm pocket behind. In still water: nothing but the shore lip. Remove the ring emitter for things. <i>We will know it worked when</i> no closed ring circles any rock in any scene, and the wake is the clearest thing in the stream&rsquo;s top view.</li>
+    <li><b>One water, judged against references.</b> Make tight and open water from the same cause-driven generator, so a mouth or a T has no seam. Fix the corner crease (blend the pin by both edges near a corner) and the straight rim band. Put reference pictures of real streams and good sculpted water beside the renders, at the same view. <i>We will know it worked when</i> the mouth and T top views show no straight line or halo, the corner crop is clean, and the owner, seeing the renders beside the references, does not call it unnatural.</li>
+  </ol>
+  <p class="note">Method: headless Chrome drove the page&rsquo;s own <code>build()</code> with each look&rsquo;s defaults (seed 62 unless stated; one rock; 1 square, and 3 for open water). Pictures are the page&rsquo;s Top and Close cameras, plus low macro views. Plain grey was rendered with the light turned down so its shading reads. The page&rsquo;s banks are stand-ins, so stepping on the bank faces is not a water fault.</p>
+</main>
