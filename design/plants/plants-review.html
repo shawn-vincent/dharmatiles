@@ -1,0 +1,248 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plants, Reviewed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; pictures full column width; pairs side by side on a wide screen, stacked on a phone. Tokens are the dharmatiles visual system's, as in plants.html. */
+:root {
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --plate: #D9E0EB;
+  --bg: #F3F2EC; --panel: #E6EAE1; --raised: #FCFCF8; --line: #C9D1C8; --line-2: #AEBBB0;
+  --ink: #1D2922; --muted: #657168; --accent: #287B62; --on-accent: #F5FFF9; --r: 5px; --r-lg: 10px;
+  --over: #D83A2E; --band: #F08C2A; --err: #B3261E;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; --err: #FF8A80; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #081319; --panel: #0E2028; --raised: #172D37; --line: #29454D; --line-2: #3B5C66;
+  --ink: #EAF7F5; --muted: #91A9AD; --accent: #38C9B3; --on-accent: #051513; --err: #FF8A80; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font: 800 40px/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 6px; }
+h2 { font: 600 26px/1.1 var(--f-display); text-transform: uppercase; margin: 40px 0 10px; }
+h3 { font: 600 19px/1.2 var(--f-display); text-transform: uppercase; margin: 28px 0 6px; }
+p, li { max-width: 75ch; }
+.lede { color: var(--muted); margin: 0 0 14px; }
+.verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--err); border-radius: var(--r-lg); padding: 12px 16px; }
+.verdict ol { margin: 0; padding-left: 20px; } .verdict li { margin: 4px 0; }
+figure { margin: 14px 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--plate); }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 5px; }
+figcaption b { color: var(--ink); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 720px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--raised); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+th { font: 600 11.5px var(--f-code); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--panel); }
+td.n { font: 600 13px var(--f-code); text-align: center; white-space: nowrap; }
+.lo { color: var(--err); } .mid { color: var(--band); } .hi { color: var(--accent); }
+code { font: 13px var(--f-code); }
+.defects { padding-left: 20px; } .defects li { margin: 5px 0; }
+.cause { color: var(--muted); }
+.meas td:first-child { font-weight: 600; }
+.o { color: var(--band); font-weight: 600; } .r { color: var(--over); font-weight: 600; }
+</style>
+<main>
+<h1>Plants, Reviewed</h1>
+<p class="lede">A hostile visual review of <code>plants.html</code> (Plants on the Bench), rendered headless at true size, seeds 3, 7 and 21, from Top, Low, Close and from the reference pictures' own views. Judged against the two approved references, <code>reference/grass/meadow-approved.jpg</code> and <code>sixty-squares.jpg</code>. 28 November 2026.</p>
+
+<div class="verdict">
+<ol>
+  <li><b>Nothing is good enough.</b> No proposal reads as its plant at both arm's length and close up, and none of the plants made of leaves would print.</li>
+  <li><b>Closest: the meadow.</b> Its layout is right in kind (a flow, shingled rows, about the reference's share of bare earth). Its mark and its relief are wrong.</li>
+  <li><b>The blade is a pod, not a blade.</b> Every meadow blade is 1.8 mm wide and 1.5 to 2.0 mm tall: as tall as it is wide, with a rounded nose. Up close the meadow is a pile of rice grains, bananas or cobbles.</li>
+  <li><b>The leaf plants fail the print outright.</b> Red overhang runs at 13 to 49% of the downward area (budget 0.1%), and tips taper to 0.16 mm, a third of one line.</li>
+  <li><b>The common failure:</b> the things are sized for printing first and shaped second. Sections are round, tips are blunt or impossibly thin, nothing mounds, and every edge (rim, rock, water, clearing) is a cut, not a meeting.</li>
+</ol>
+</div>
+
+<h2>1. The scorecard</h2>
+<p>Scores out of 10. "Reads" asks: would someone not told say the right plant name, on the table and close up. "Prints" asks: 0.4 mm nozzle, 0.2 mm layers, no supports, the gate's overhang budget.</p>
+<div class="wrap"><table>
+<thead><tr><th>Proposal</th><th>Verdict</th><th>Reads</th><th>Prints</th><th>Worst flaw</th></tr></thead>
+<tbody>
+<tr><td>One blade (today's)</td><td>A seed pod lying down.</td><td class="n lo">2</td><td class="n hi">8</td><td>Section 1.8 mm wide by 1.8 mm tall with a round nose; 5 mm long, so 2.8 : 1.</td></tr>
+<tr><td>Meadow, 35 mm</td><td>Right flow, wrong mark: a field of rice grains.</td><td class="n lo">3</td><td class="n mid">6</td><td>Flat 2 mm carpet of identical pods; stubs at rim and clearings read as cobbles.</td></tr>
+<tr><td>Meadow at rock and water</td><td>The edges are cuts.</td><td class="n lo">2</td><td class="n mid">5</td><td>A bare moat round the rock and a bare strip at the water; red 0.14 to 0.23%.</td></tr>
+<tr><td>One leaf (agreed model)</td><td>A noodle bridge.</td><td class="n lo">3</td><td class="n lo">1</td><td>Lean 31 + arch 106 = tip points down into the ground; 14% red under the arch.</td></tr>
+<tr><td>Tuft of leaves</td><td>The only thing that looks like a plant.</td><td class="n mid">5</td><td class="n lo">2</td><td>One-sided 120&deg; fan; 13% red; last 1.4 mm of every leaf under one line wide.</td></tr>
+<tr><td>Rosette of leaves</td><td>A dropped caltrop.</td><td class="n lo">2</td><td class="n lo">0</td><td>Wants 3.2 mm wide leaves, gets 1.1 mm spikes; 47 to 49% red.</td></tr>
+<tr><td>Flower of leaves</td><td>A lamp post.</td><td class="n lo">3</td><td class="n lo">1</td><td>Square 1 mm stem with a square cap above the petals; 26% red under the petals.</td></tr>
+<tr><td>Reed clump of leaves</td><td>An agave or a pineapple top.</td><td class="n lo">2</td><td class="n mid">6</td><td>3.6 mm wide triangular straps, nothing like a rush or a cattail.</td></tr>
+<tr><td>Flower (today's)</td><td>A cartoon daisy from above, a button from the side.</td><td class="n mid">4</td><td class="n hi">9</td><td>Fat domes on cones, 2.5 mm tall; half buried by 2 mm grass in the meadow.</td></tr>
+<tr><td>Reeds (today's)</td><td>A bunch of fingers. Asparagus.</td><td class="n lo">2</td><td class="n hi">9</td><td>Stems 3.4 to 4.6 mm wide with round tips, all from one 0.35 mm spot.</td></tr>
+</tbody></table></div>
+
+<h2>2. The meadow against the references</h2>
+<p>Same view as the reference's main picture, as near as one 35 mm square allows.</p>
+<div class="pair">
+  <figure><img src="review/ref-meadow-main.jpg" alt="The approved meadow reference: a board of long combed grass in hummocks, rocks in small earth clearings"><figcaption><b>Reference.</b> Thin strands, laid nearly flat, combed into waves. The grass is a thick pile that rolls in hummocks. Bare earth is a small ring round each stone, with pebbles.</figcaption></figure>
+  <figure><img src="review/meadow-7-main.jpg" alt="The meadow proposal, seed 7, same view: fat pod-shaped blades, a large empty clearing"><figcaption><b>Meadow, seed 7.</b> Pods, not strands. A flat carpet with no hummocks. Two big empty clearings with no stone and a few lost pods. At left, blades turned end-on by the rim rule read as a cobbled street.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="review/ref-closeup.jpg" alt="Reference close-up: flat lanceolate strands in herringbone sprays"><figcaption><b>Reference close-up.</b> Each strand is flat, long and pointed, with a crease along it. Strands diverge from a spine like a feather, and tips lift off the mat.</figcaption></figure>
+  <figure><img src="review/meadow-21-texture.jpg" alt="Meadow close-up, seed 21: rounded sausage-like blades all parallel"><figcaption><b>Meadow close, seed 21.</b> Shingled, yes, but every blade is a rounded sausage, all parallel (within 4&deg;), each with the same pinch mark near the nose where the ridge closes.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="review/ref-top.jpg" alt="Reference top view"><figcaption><b>Reference, top.</b> Fine texture, varied tone, about one stony clearing per square.</figcaption></figure>
+  <figure><img src="review/meadow-21-top.jpg" alt="Meadow top, seed 21"><figcaption><b>Meadow top, seed 21.</b> Coarse, even scales of one size. Bare patches are empty and torn at the rim (top right).</figcaption></figure>
+</div>
+<figure><img src="review/ref-bare-earth.jpg" alt="Reference top view beside a mask of bare earth in orange"><figcaption><b>How bare earth was measured:</b> the reference top view and its colour mask (orange earth, grey stone, green grass). The same mask was run on the renders' top views.</figcaption></figure>
+
+<div class="wrap"><table class="meas">
+<thead><tr><th>Measure</th><th>Reference (estimated)</th><th>Meadow (measured)</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>Strand width</td><td>0.5 to 0.85 mm</td><td>1.8 mm for every blade (4 lines); the Half width range 0.8 to 1.25 does nothing</td><td>2 to 3.5 times too wide, and no variety</td></tr>
+<tr><td>Strand length</td><td>5 to 8.5 mm</td><td>2.8 to 8.5 mm drawn (3.5 to 6.5 times the swath factor 0.8 to 1.1), many cut to 1.5 mm</td><td>Shorter on average; stubs the reference never shows</td></tr>
+<tr><td>Length : width</td><td>8 : 1 to 12 : 1</td><td>1.6 : 1 to 4.7 : 1</td><td>Reads as grain, not blade</td></tr>
+<tr><td>Strand height : width</td><td>flat, well under 1</td><td>0.8 to 1.1 (1.5 to 2.0 mm tall on 1.8 mm)</td><td>Round section: the pod look</td></tr>
+<tr><td>Rows across a square</td><td>about 40 to 60 (rows 0.6 to 0.9 mm apart)</td><td>about 18 (strands 1.9 mm apart)</td><td>2 to 3 times too coarse</td></tr>
+<tr><td>Blades per square</td><td>not countable; several deep</td><td>1,321 to 1,372</td><td>Count is not the problem; size is</td></tr>
+<tr><td>Bare earth, top view</td><td>18% of the land (ring round each stone)</td><td>12% (seed 7), 13% (21), 21% (3); at the water 11 to 22%</td><td>Share is close; the shape is wrong: one or two big empty lenses, 10 to 18 mm long, often at the rim</td></tr>
+<tr><td>Relief of the grass</td><td>hummocks; grass top rises and falls by millimetres</td><td>one even 1.5 to 2 mm layer over the ground</td><td>No mounding at all (see side view)</td></tr>
+</tbody></table></div>
+<p class="note">Reference sizes are read from the main view, where one 35 mm base block at the front edge spans about 285 of 1,536 pixels; they are estimates to about &plusmn;30%. The reference is a painted render, not a print: it shows the look, not a proof that 0.5 mm strands print.</p>
+
+<h2>3. Each proposal</h2>
+
+<h3>One blade</h3>
+<figure><img src="review/blade.jpg" alt="One blade from top, low and close"><figcaption><b>Best and worst are the same picture.</b> Top, Low, Close. 5 mm long, 1.8 mm wide, 1.8 mm tall. From every side it is a bean pod or a grain of rice. Prints: yes, no overhang, nothing under a line.</figcaption></figure>
+<ul class="defects">
+  <li>As tall as it is wide. <span class="cause">Cause: <code>height</code> 1.5 to 2.0 mm gives 8 to 10 layers on a 4-line stroke; nothing makes the blade lower than it is wide.</span></li>
+  <li>Width never varies. <span class="cause">Cause: <code>lineCounts</code> clamps to 4 lines whenever half width is 0.79 mm or more, so the meadow's 0.8 to 1.25 range is all one width.</span></li>
+  <li>Round nose, no point. <span class="cause">Cause: <code>CAP</code> 0.3 mm round ends on every layer and a one-line top layer; the "Ends" stage tapers to a soft blob, not a tip that lifts.</span></li>
+  <li>No crease or midrib; a pinch near the nose. <span class="cause">Cause: the closing ridge (<code>drawn(0.85)</code>, <code>drawn(0.5)</code>) shrinks the top ring about its centroid, which dents the tip end.</span></li>
+</ul>
+
+<h3>Meadow</h3>
+<div class="pair">
+  <figure><img src="review/meadow-7-top.jpg" alt="Meadow seed 7 top"><figcaption><b>Best: seed 7, Top.</b> The flow sweeps and parts round the clearings; at a glance it is a combed field. But the scales are coarse and all one size, and the clearing is a hole, not a place.</figcaption></figure>
+  <figure><img src="review/meadow-3-low.jpg" alt="Meadow seed 3 low: knobbly edge, tangle at a corner"><figcaption><b>Worst: seed 3, Low.</b> The left 5 mm is cobbles: blades turned to run along the rim, seen end-on, and stubs cut to 1.5 mm. A tangle with red at the left corner. A clearing a quarter of the tile, with stray pods afloat in it.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="review/meadow-7-side.jpg" alt="Meadow side view: an even flat carpet"><figcaption><b>Seed 7, side.</b> One even layer, 1.5 to 2 mm, over the stand-in ground. The reference's whole character is its hummocks; there are none.</figcaption></figure>
+  <figure><img src="review/meadow-7-close.jpg" alt="Meadow close at a clearing edge"><figcaption><b>Seed 7, Close at a clearing.</b> The grass ends in a wall of blunt noses. A lone sprig stands upright at bottom left like a cocoon.</figcaption></figure>
+</div>
+<ul class="defects">
+  <li>Pods, not strands (see the blade). Everything below follows from it, but is a fault of its own too.</li>
+  <li>No pile, no hummocks. <span class="cause">Cause: every blade is drawn on the ground with its own height; nothing stacks blades over blades or varies the depth of the mat by a slow field. The swaths change length only.</span></li>
+  <li>Stubs become cobbles. <span class="cause">Cause: a blade cut at the rim, a clearing or a rock is kept down to <code>FROND_MIN_LEN</code> 1.5 mm, and its height only falls by (cut / length)<sup>0.8</sup>, floored at 0.3: a 1.5 mm stub can stay 1 mm tall and 1.8 mm wide.</span></li>
+  <li>A seam 9 to 15 mm in from the rim. <span class="cause">Cause: the rim rule turns headings within <code>EDGE_FLOW</code> 9 to 15 mm of an edge, side picked per point; on seed 3 and 21 the turned band meets the interior flow at a visible fault.</span></li>
+  <li>Clearings are empty holes. <span class="cause">Cause: 1.3 to 1.8 lenses per square, each 10 to 18 mm long, placed on low ground with no stone, and 10% sprigs (<code>SPRIG_PROB</code>) that read as lost pods. The reference's clearings are smaller, each round a stone, with pebbles.</span></li>
+  <li>Repetition. <span class="cause">Cause: one width, one profile, one paint ramp root to crest on every blade, and strays only 5%: the eye counts the units.</span></li>
+  <li>Overhang as counted: <span class="o">0.51 to 0.85% orange</span>, <span class="r">0.02 to 0.32% red</span> (seed 3 over budget), though faces a union would hide are counted too.</li>
+</ul>
+<div class="pair">
+  <figure><img src="review/try-thin-main.jpg" alt="A trial: thinner, longer blades"><figcaption><b>A trial, not a proposal:</b> seed 7 with length 7 to 11, half width 0.45 to 0.6, height 0.8 to 1.2, strands 1.2 mm apart. The combing reads far better at arm's length. So length and spacing matter.</figcaption></figure>
+  <figure><img src="review/try-thin-texture.jpg" alt="The trial up close: noodles"><figcaption><b>The same trial, close.</b> Now they are noodles: 2 lines (0.9 mm) is the floor, the section is still round and the nose still blunt. Overhang rose to <span class="o">5.1%</span> and <span class="r">1.5%</span>. Parameters alone will not get there; the section must change.</figcaption></figure>
+</div>
+
+<h3>Meadow at rock and water</h3>
+<div class="pair">
+  <figure><img src="review/edge-7-top.jpg" alt="Edge seed 7 top"><figcaption><b>Best: seed 7, Top.</b> The flow does part round the rock and lean to the water. But under the rock, blades all point at it and are cut on one circle: a serrated, mown ring.</figcaption></figure>
+  <figure><img src="review/edge-7-rock.jpg" alt="Close at the rock: a moat of bare earth"><figcaption><b>Worst: seed 7, at the rock.</b> A clean bare moat, 1 to 3 mm wide, all round. Front blades are cut flat and stand like fingers. The reference's grass laps against and over its stones.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="review/edge-7-low.jpg" alt="Edge seed 7 low"><figcaption><b>Seed 7, Low.</b> Grass stops 2 to 6 mm short of the water on a flat mud shelf. Today's reeds stand like two fists of fingers. Left foreground: cobbles again.</figcaption></figure>
+  <figure><img src="review/edge-3-low.jpg" alt="Edge seed 3 low"><figcaption><b>Seed 3, Low.</b> Bare earth takes the whole left of the tile; a curled scrap with red at its heart (centre left) where blades fold.</figcaption></figure>
+</div>
+<ul class="defects">
+  <li>The moat. <span class="cause">Cause: roots within the rock's radius plus <code>FOOT</code> 0.45 are moved out along the flow, blades that reach it are cut and dropped under 1.5 mm, and the wrap turns the rest tangential: nothing ever lays a tip onto the rock.</span></li>
+  <li>The bare shore. <span class="cause">Cause: grass stops where the ground is under calm + 0.02, and the mud strip (<code>MUD_MAX</code> 4) is bare; no blade overhangs the bank or dips toward the water.</span></li>
+  <li>Red where blades fold and cross: <span class="r">0.14 to 0.23%</span>. <span class="cause">Likely cause: the fold test stops a blade only at a turn sharper than about 60&deg; in one 0.25 mm step, so gentler tight curves near the rock and the rim still lay blades over one another.</span></li>
+</ul>
+
+<h3>One leaf (the agreed model)</h3>
+<figure><img src="review/leaf.jpg" alt="One leaf top, low and close"><figcaption><b>Best and worst: the default leaf.</b> From the top it is a fine lanceolate leaf. From the side it is a croissant or a worm bridge: the tip curls back down to the ground. <span class="o">12.6% orange</span>, <span class="r">14.0% red</span>; tip 0.16 mm wide.</figcaption></figure>
+<ul class="defects">
+  <li>Arches into the ground. <span class="cause">Cause: lean 31&deg; plus arch 106&deg; puts the tip at 137&deg; from upright, pointing down.</span></li>
+  <li>Unprintable underside. <span class="cause">Cause: a 0.4 to 0.45 mm sheet bent past 55&deg; with nothing under it; the page builds no wedge.</span></li>
+  <li>Tips that will not print. <span class="cause">Cause: a tip of 18&deg; makes the last 1.4 mm narrower than one 0.45 mm line; the stat leaves out only the last 0.5 mm and still reads 0.16 mm.</span></li>
+  <li>A smooth noodle: no midrib, no edge. The cup is a parabola of 45%, which at 2 mm wide is a 0.45 mm rise, invisible.</li>
+</ul>
+
+<h3>Tuft of leaves</h3>
+<div class="pair">
+  <figure><img src="review/tuft-7.jpg" alt="Tuft seed 7"><figcaption><b>Best: seed 7.</b> Low and Close, it is a grass clump, the most plant-like thing on the page. From the top it is half a star: a one-sided fan, nothing like the sixty-squares tufts.</figcaption></figure>
+  <figure><img src="review/tuft-3.jpg" alt="Tuft seed 3"><figcaption><b>Worst: seed 3.</b> A wing or a hand: all leaves sweep one way; outer ones lie nearly flat on air, orange and red beneath. <span class="r">12.7 to 13.0% red</span>.</figcaption></figure>
+</div>
+<figure><img src="review/ref-sixty-rows.jpg" alt="Sixty squares reference, top row and part of the second"><figcaption><b>Reference, sixty squares.</b> Tufted field, meadow patch and natural meadow: broad pointed leaves, 2 to 3 mm wide, in radial clumps that overlap, lying low. The proposal's tuft is a thin one-sided fan by comparison.</figcaption></figure>
+<ul class="defects">
+  <li>One-sided. <span class="cause">Cause: Fan 120&deg; with a single heading.</span></li>
+  <li>Floating sheets. <span class="cause">Cause: Fountain adds 42&deg; to the outer leaves: 72&deg; from upright, 0.4 mm thick.</span></li>
+  <li>Thin, dark, unpainted-looking: 1.4 mm leaves with 0.16 mm tips. Too fine to catch a drybrush, too fine to print.</li>
+</ul>
+
+<h3>Rosette of leaves</h3>
+<figure><img src="review/rosette-7.jpg" alt="Rosette seed 7"><figcaption><b>Best and worst: seed 7.</b> A star of spikes flat on the ground, two crossing up the middle. Not a plantain or a dandelion. <span class="r">46.6% red</span> (49.0% on seed 3).</figcaption></figure>
+<ul class="defects">
+  <li>Spikes, not broad leaves. <span class="cause">Cause: the rosette asks for 3.2 mm width, but the leaf's tip angle (18&deg;, shared with the single-leaf scene) caps the width to 2 &times; (6 &minus; u) &times; tan 9&deg;: about 1.1 mm at the widest point.</span></li>
+  <li>Hovering. <span class="cause">Cause: lean 78&deg; with a bowl cup: a 0.4 mm sheet almost level, held up only at the root.</span></li>
+</ul>
+
+<h3>Flower of leaves</h3>
+<figure><img src="review/flower-leaves-7.jpg" alt="Flower of leaves seed 7"><figcaption><b>Best and worst: seed 7.</b> From above, a five-petal flower. From the side, a lamp post: a square green pillar 7.6 mm tall, a square cap above the petals, petals as flat cream slabs with red beneath. <span class="r">26% red</span>.</figcaption></figure>
+<ul class="defects">
+  <li>Square stem with a cap. <span class="cause">Cause: the stem is a leaf with width = thickness = 1.0, no taper, no cup: a 1 mm square bar. It is <code>stemH + 0.6</code> long, so it pokes 0.6 mm above the petal base.</span></li>
+  <li>Petals level on air. <span class="cause">Cause: <code>lean0</code> 78&deg; with a bowl cup of &minus;25%.</span></li>
+  <li>Stem leaves stick out at 65&deg; like arms. <span class="cause">Cause: a fixed lean 45&deg; plus the leaf's arch 20&deg;.</span></li>
+  <li>Scale: 7 mm tall over 2 mm grass is a sunflower at 28 mm scale. In the meadow (below) it towers like a street lamp.</li>
+</ul>
+<figure><img src="review/edge-7-leafplants.jpg" alt="Edge scene with flowers and reeds made of leaves"><figcaption><b>Edge, seed 7, plants of leaves.</b> Flowers as lamp posts with green blocks on top; reed clumps as two agaves. <span class="o">1.4% orange</span>, <span class="r">1.8% red</span> for the scene.</figcaption></figure>
+
+<h3>Reed clump of leaves</h3>
+<figure><img src="review/reeds-leaves-7.jpg" alt="Reed clump of leaves seed 7"><figcaption><b>Best and worst: seed 7.</b> An aloe or a pineapple top. Prints well (0 red, <span class="o">0.6 to 1.0% orange</span>), but that is all.</figcaption></figure>
+<ul class="defects">
+  <li>Wrong plant. <span class="cause">Cause: <code>REED_LEAF</code> is 3.6 mm wide, widest at 15% of its length, a 30&deg; tip, 1.4 mm thick: a succulent strap. Reeds and rushes are many thin round stems; sedges are thin keeled blades arching out at the top; cattails add a brown head.</span></li>
+  <li>Seven straps is too few. A rush clump at this scale wants 15 to 30 stems.</li>
+</ul>
+
+<h3>Flower (today's)</h3>
+<div class="pair">
+  <figure><img src="review/flower-today-7.jpg" alt="Today's flower seed 7"><figcaption><b>Best: seed 7, Top.</b> A clear cartoon daisy at arm's length. Close and Low: a yellow dome on a ring of white cones, a button. 0 overhang; the thinnest part is 2 mm.</figcaption></figure>
+  <figure><img src="review/meadow-7-daisy.jpg" alt="Today's flower in the meadow"><figcaption><b>Worst: in the meadow, seed 7.</b> The flower is 2.5 mm tall in 2 mm grass; a pod lies over a petal; it looks dropped in, not grown.</figcaption></figure>
+</div>
+<ul class="defects">
+  <li>Fat. <span class="cause">Cause: petals are domes on inverted cones (good for overhang) but 2 mm wide and 0.5 mm high each, with a 3 mm dome: no petal edge to catch paint.</span></li>
+  <li>No stem or leaves, so no reading from the side.</li>
+</ul>
+
+<h3>Reeds (today's)</h3>
+<figure><img src="review/reeds-today-7.jpg" alt="Today's reeds seed 7"><figcaption><b>Best and worst: seed 7.</b> Seven fat fingers from one point, 8 to 13 mm tall. Asparagus, or a cactus. 0 overhang; the thinnest tip is 0.82 mm.</figcaption></figure>
+<ul class="defects">
+  <li>Too thick. <span class="cause">Cause: <code>R.HW</code> 1.7 to 2.3 mm half widths: stems 3.4 to 4.6 mm wide, about 20 cm in the world.</span></li>
+  <li>Too tight and too few. <span class="cause">Cause: <code>SPREAD</code> 0.35 mm and 7 stems: a bundle, not a clump.</span></li>
+  <li>Round tips. <span class="cause">Cause: the tip cap is a quarter ellipse of 2.2 &times; half width &times; tip scale; reeds end in points or heads.</span></li>
+</ul>
+
+<h2>4. Failures they share</h2>
+<ol class="defects">
+  <li><b>Round sections.</b> Blade, today's reeds and the noodle leaf are all round or nearly so. Grass and leaves read by a flat face and a sharp edge. Light rolls off a round section with no edge to drybrush.</li>
+  <li><b>Tips are blunt or impossible.</b> The blade and today's reeds end in round noses; the leaves end in 0.16 mm needles. Nothing ends in a printable point (a 1-line tip that lifts).</li>
+  <li><b>Printability bolted on, not built in.</b> The blade solves print by stacking whole lines, and pays with its look. The leaf plants solve look first and ignore print (13 to 49% red). Neither designs the shape inside the print's rules.</li>
+  <li><b>No relief in the grass.</b> One even layer. The references' grass is a mass with hummocks and valleys; that is most of their look.</li>
+  <li><b>Edges are cuts.</b> Rim, rock, water and clearing all end the grass by shortening blades, which leaves stubs, moats and serrated rings. In the reference, grass thins, laps over and tumbles at every edge.</li>
+  <li><b>Wrong scale for 28 mm.</b> 1.8 mm grass blades, 4 mm reed stems, a 7.6 mm flower stem with a 1 mm square section: each is a few times too heavy for the tile.</li>
+  <li><b>One of everything, many times.</b> One blade width, one profile, one paint ramp; seven identical-looking reed straps. The procedure shows.</li>
+</ol>
+
+<h2>5. What to change next, in order</h2>
+<ol class="defects">
+  <li><b>Redesign the blade section: flat, long, pointed, with a crest.</b> Base 2 to 3 lines wide, 3 to 5 layers tall (0.6 to 1.0 mm), length 6 to 10 mm; the top layer a single-line crest that runs to the tip and rises a layer or two at the end, so the tip lifts; no round cap. Remove the 4-line clamp so width varies. <i>We know it worked when</i> a Close render beside the reference close-up has blades at 6 : 1 or longer and height under 0.6 of width, the side profile shows lifted tips, and the gate still reads 0 red for one blade.</li>
+  <li><b>Build the meadow as a pile with hummocks.</b> Stack blades in two or three tiers on a slow tussock field (5 to 12 mm across), so the grass top rises and falls by 1.5 to 3 mm and thins toward bare earth instead of ending in a wall. <i>We know it worked when</i> the side view at the reference's low angle shows swells and valleys, and the top of the grass varies by at least 1.5 mm across every square on four seeds.</li>
+  <li><b>Herringbone strands.</b> Along each strand, alternate blades &plusmn;15 to 30&deg; off the spine, each tip over the next base, strands 0.8 to 1.2 mm apart. <i>We know it worked when</i> the top view at the reference top inset's scale shows feathers, not scales, and a viewer cannot pick out a unit.</li>
+  <li><b>Edges meet, never cut.</b> Drop or re-root any blade that would be cut under 60% of its length (no stubs); let tips lap onto the rock's foot and over the bank; make clearings fewer and smaller (about one per square, 6 to 10 mm, round a stone, with pebbles); settle the rim side once per stretch. <i>We know it worked when</i> no blade under 3 mm remains, the rock and shore close-ups show grass touching both, and four seeds' top views show no seam 9 to 15 mm in from the rim.</li>
+  <li><b>Plants: shape inside the print rules, then per-plant looks.</b> Every leaf steeper than 55&deg; from flat or supported by what is under it; tips end in a full line; each kind owns its tip angle. Flower: thin round stem, cupped petal disc on a cone, at 3 to 5 mm tall. Reeds: 15 to 30 round stems about 1 mm thick, some with heads. Keep today's flower as the meadow daisy, made smaller and finer. <i>We know it worked when</i> each plant's stats read red at or under 0.1% and the thinnest over 0.45 mm, and someone not told names each plant from a four-seed contact sheet.</li>
+</ol>
+</main>
