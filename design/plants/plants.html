@@ -89,7 +89,7 @@ code { font: 13px var(--f-code); }
     <li><b>Notches</b> (0): teeth cut into each edge. They barely show and a printed line would round them away, so they are off.</li>
   </ul>
   <p class="note"><b>Clearings and stones.</b> Two to four patches of bare earth, 11 to 17&nbsp;mm long, lie along the flow on low ground. Their earth is painted as soil: a mottle, a fine speckle, a damp shade under the grass. Each holds an angular stone with a flat pale top, two or three smaller broken stones against it, pebbles, and grit. The grass thins out toward a clearing instead of ending in a wall.</p>
-  <p class="note"><b>At the rock, the plants and the tile&rsquo;s side.</b> Short blades and two rings of top leaves are rooted round the rock&rsquo;s foot and round each plant, so the grass meets them on every side. The stand-in rock is a block of broken stone 2.8&nbsp;mm high, seated on the thatch: twelve facets round and five up, a pale top, and moss creeping up its foot in patches. Near the tile&rsquo;s side the flow turns along or toward it, each heading the short way, so no whorl forms. Within 1&nbsp;mm of the side the relief eases into a smooth line (<b>Cut</b>), so the side is a clean flat face and two tiles butt.</p>
+  <p class="note"><b>At the rock, the plants and the tile&rsquo;s side.</b> Short blades and two rings of top leaves are rooted round the rock&rsquo;s foot and round each plant, so the grass meets them on every side. The stand-in rock is a block of broken stone 2.8&nbsp;mm high, seated on the thatch: twelve facets round and five up, each facet its own shade of grey, a pale top, and moss creeping up its foot in small patches. Near the tile&rsquo;s side the flow turns along or toward it, each heading the short way, so no whorl forms. Within 1&nbsp;mm of the side the relief eases into a smooth line (<b>Cut</b>), so the side is a clean flat face and two tiles butt.</p>
 
   <h2>The plants</h2>
   <p class="note">The Round 3 plants are in One cluster, and in the meadow and the edge scene.</p>
@@ -97,8 +97,8 @@ code { font: 13px var(--f-code); }
     <li><b>Tuft</b>: a tussock of lying leaves combed with the meadow&rsquo;s flow over a low hump, with a few slim shoots rising from its heart. In the meadow the shoots arch over with the comb, so they read as its leaves and not as horns.</li>
     <li><b>Rosette</b>: a dandelion-like ring of broad lobed leaves on the ground (7 to 10 in the meadow), with a few young leaves standing in its heart.</li>
     <li><b>Flower</b>: a thin curving stem with leaves at its foot and one of three heads. A <b>daisy</b> is a scalloped button 1.7 to 2.2&nbsp;mm across whose petals are paint. A <b>buttercup</b> is a half-closed gold cup held by five sepals. A <b>spike</b> is small florets set in a spiral up a 2&nbsp;mm spike.</li>
-    <li><b>Rushes</b>: a bed of two or three stands along the bank, 4 to 12&nbsp;mm tall, with a small sedge between them. Each stand is one solid mass in a mound of mud: broad at its foot, thinning upward, its surface fluted with the lines of many stems (grooves 0.25&nbsp;mm deep, about a line apart). Its top is ragged. Flat leaves and round stems peel off its upper sides and top as short free points, 2 to 3.4&nbsp;mm long. One or two stout stems rise higher from inside it, and one may carry a cattail&rsquo;s head that sits against the mass. Strap leaves lie out from its foot onto the mud, most toward the water.</li>
-    <li><b>Sedge</b>: a low tussock, the same build at a smaller size. Its body is a mound 3 to 4&nbsp;mm across, its grooves swept round as combed leaves are, leaning the way it has flopped. Short leaves leave it as free points, and long leaves lie out from it, mostly to one side.</li>
+    <li><b>Rushes</b>: a bed of two or three stands along the bank, 4 to 12&nbsp;mm tall, with a small sedge between them. Each stand is one solid mass in a mound of mud, made of two or three clumps fused at the foot: the tallest in the middle, the others shorter and to the sides, each leaning out a little, so the stand fans out and steps down at its sides. Each clump is broad at its foot and thins upward, its surface fluted with the lines of many stems (grooves 0.25&nbsp;mm deep, about a line apart). Two stems in five end part way up, where the mass steps in, so the flutes are of many lengths. About one in six is a dead brown leaf hanging down the side, as relief on the mass. Its top is ragged. Flat leaves and round stems peel off its upper sides and top as short free points, 2 to 3.4&nbsp;mm long. One or two stout stems rise higher from inside it, and one may carry a cattail&rsquo;s head that sits against the mass. Strap leaves lie out from its foot onto the mud, most toward the water.</li>
+    <li><b>Sedge</b>: a low tussock, the same build at a smaller size. Its body is a mound 2.6 to 3.4&nbsp;mm across, its grooves swept round as combed leaves are, leaning the way it has flopped. Many short leaves leave it all over as free points, so its top is points and not a fluted dome, and long leaves lie out from it, mostly to one side.</li>
     <li><b>Fern</b>: seven or eight fronds lying on the ground, each cut into pinnae.</li>
   </ul>
   <p class="note">In the meadow, flowers grow in small drifts of one bloom, their heads half sunk in the grass. Tufts and rosettes sit on each clearing&rsquo;s rim and at the rock&rsquo;s foot, then anywhere on land 6.5&nbsp;mm apart; a fern is rare. By the water, rush beds and sedges stand by turns on a bare muddy margin with pebbles along the waterline. The mud is dark and damp just above the waterline. Under the stand-in water the bed darkens with depth, and the water has a faint ripple.</p>
@@ -389,14 +389,22 @@ function body3(o, out, what) {
   const phase = (th, t) => N * th + twist * t + 1.6 * (0.6 * Math.sin(3 * th + j[2]) + 0.4 * Math.sin(7 * th + j[0]));
   const groove = (th, t) => Math.pow(0.5 + 0.5 * Math.cos(phase(th, t)), 4);
   /* a groove is shallower where the body is narrow, so its top closes round, not into a star */
-  const rad = (th, t) => { const r = rho(th) * shape(t); return Math.max(0.12, r - depth * groove(th, t) * clamp(r / 0.8, 0, 1)); };
+  /* o.ends(k): the share of the height where the k-th stem (the ridge between two grooves) ends; above it that ridge steps in by o.step, so the mass steps in as stems end and the flutes are of many lengths, not a column.
+     o.drape(k): [where, depth] of a dead leaf hanging down that stem's side, as relief: it stands out most at its top and thins to a point a quarter of the height lower, so going up it only widens gently (a few degrees past upright) and then steps in */
+  const ridge = (th, t) => { const ph = phase(th, t), k = Math.floor(ph / TAU), w = Math.pow(0.5 - 0.5 * Math.cos(ph), 2); let d = 0;
+    if (o.ends) d += o.step * w * s01((t - o.ends(k)) / 0.06);
+    if (o.drape) { const dr = o.drape(k); if (dr && t <= dr[0]) { const u = clamp((t - dr[0] + 0.25) / 0.25, 0, 1); d -= dr[1] * u * Math.pow(w, 1 + 3 * (1 - u)); } }
+    return d; };
+  const rad = (th, t) => { const r = rho(th) * shape(t); return Math.max(0.12, r - depth * groove(th, t) * clamp(r / 0.8, 0, 1) - (o.ends || o.drape ? ridge(th, t) : 0)); };
+  /* a ring's centre moves with the body's mean height at that share of it, not each point's own: with a ragged top, points of one ring stand at different heights, and moved each by its own height a leaning ring folded over itself near the top */
+  const tm = Array.from({ length: K }, (_, k) => top(TAU * k / K)).reduce((a, b) => a + b, 0) / K;
   const ctr = h => [c[0] + lean[0] * h, c[1] + lean[1] * h], rings = [], col = [];
-  for (let i = 0; i <= NT; i++) { const t = i / NT, ring = [];
-    for (let k = 0; k < K; k++) { const th = TAU * k / K, h = top(th) * t, q = ctr(h), r = rad(th, t); ring.push([q[0] + r * Math.cos(th), q[1] + r * Math.sin(th), z0 + h]); col.push(paint(t, h, groove(th, t), Math.floor(phase(th, t) / TAU), th)); }
+  for (let i = 0; i <= NT; i++) { const t = i / NT, ring = [], q = ctr(tm * t);
+    for (let k = 0; k < K; k++) { const th = TAU * k / K, h = top(th) * t, r = rad(th, t); ring.push([q[0] + r * Math.cos(th), q[1] + r * Math.sin(th), z0 + h]); col.push(paint(t, h, groove(th, t), Math.floor(phase(th, t) / TAU), th)); }
     rings.push(ring); }
   const m = ringMesh(rings); col.push(col[0], col[col.length - 1]); out.add(m.pos, m.tris, col, what);
-  const inside = p => { const h = p[2] - z0; if (h < 0) return true; const q = ctr(h), th = Math.atan2(p[1] - q[1], p[0] - q[0]), t = h / top(th); return t <= 1 && Math.hypot(p[0] - q[0], p[1] - q[1]) < rad(th, t) - 0.05; };
-  return { inside, rad, top, ctr, z0 };
+  const inside = p => { const h = p[2] - z0; if (h < 0) return true; let q = ctr(h), th = Math.atan2(p[1] - q[1], p[0] - q[0]), t = h / top(th); q = ctr(tm * t); th = Math.atan2(p[1] - q[1], p[0] - q[0]); t = h / top(th); return t <= 1 && Math.hypot(p[0] - q[0], p[1] - q[1]) < rad(th, t) - 0.05; };
+  return { inside, rad, top, ctr, at: t => ctr(tm * t), z0 };
 }
 /* a free part rooted in a body: from where it is rooted it is walked along its way until it leaves the body; that is where it stands free from, and the standing rule is measured from there */
 const leaves3 = (bd, at, psi, lean, far = 10) => { const w = way3(at, psi, far, s => lean(s * far)); for (let u = 0; u < far; u += 0.05) if (!bd.inside(w(u).p)) return u; return far; };
@@ -601,38 +609,56 @@ function cluster3(P, kind, c, ground, key, out) {
       const v = stream(P.seed, 'rush3-stand', key, s), H = clamp(v.range(P.reedHeight) * 0.85 * size, 4, 12), tipL = v.uni(1.4, 2.2), Hm = H - tipL, A = v.uni(1.6, 2.3) * (0.7 + 0.3 * size), B = A * v.uni(0.55, 0.72);
       const rag = jit * v.uni(0.16, 0.3), jag = [v.uni(0, TAU), v.uni(0, TAU), v.uni(0, TAU)], twist = v.uni(-0.5, 0.5), lt = Math.tan(tilt * D2R), lean = [lt * Math.cos(lead), lt * Math.sin(lead)];
       /* kept on the tile: its centre is moved in until its foot, its lean and its tips' reach are all inside the side */
-      const ext = A * 1.15 + Hm * lt + 2.4, W = P.tileW; let q = [c[0] + da * ca - dc * sa, c[1] + da * sa + dc * ca]; if (W) { if (ext * 2 > W) return; q = [clamp(q[0], ext, W - ext), clamp(q[1], ext, W - ext)]; }
-      const zq = ground(q[0], q[1]), zl = low(q, A), z0 = zl - P3.SINK, top = th => (Hm + zq - zl) * (1 + rag * (0.55 * Math.sin(2 * th + jag[0]) + 0.25 * Math.sin(5 * th + jag[1]) + 0.25 * Math.sin(13 * th + jag[2]))) + P3.SINK;
+      /* a stand is two or three sub-clumps fused at the foot (its own stream), each sunk from the lowest ground under its own foot: the tallest near the middle, the others shorter, smaller and set off to the sides, each leaning out from the stand's middle by 6 to 15 degrees, so the stand fans a little toward its top and steps down at its sides, not one column */
+      const sub = stream(P.seed, 'rush3-sub', key, s), nsub = size > 0.7 ? 3 : 2, fanT = Math.tan(15 * D2R);
+      const ext = A * 1.15 + 0.4 * A + Hm * (lt + fanT) + 2.4, W = P.tileW; let q = [c[0] + da * ca - dc * sa, c[1] + da * sa + dc * ca]; if (W) { if (ext * 2 > W) return; q = [clamp(q[0], ext, W - ext), clamp(q[1], ext, W - ext)]; }
+      const zq = ground(q[0], q[1]), zl = low(q, A);
       /* its outline: a little flared at the foot (the stems spread into the mud), narrowing to half of that by four fifths of its height, then closing in a ragged dome, so it is a sheaf and not a stump */
       const shape = t => (1.1 - 0.1 * s01(t / 0.15) - 0.5 * Math.pow(t, 1.1)) * (t > 0.8 ? Math.sqrt(1 - 0.85 * ((t - 0.8) / 0.2) ** 2) : 1);
       const green = i => mix([0.26, 0.42, 0.11], [0.60, 0.68, 0.24], lineTone(s, i)), dead = i => lineTone(s + 7, i) < 0.2;
-      const paint = (t, h, g, i) => { const mm = h - P3.SINK; let k = mix([0.17, 0.13, 0.08], [0.32, 0.24, 0.12], s01(mm / 0.6));
-        k = mix(k, dead(i) ? [0.62, 0.54, 0.30] : green(i), s01((mm - 0.4) / 1.0)); k = mix(k, C3.rushTip, 0.4 * s01((t - 0.55) / 0.45)); return mix(k, [0.05, 0.08, 0.03], 0.5 * g); };
-      const N = Math.round(TAU * Math.sqrt((A * A + B * B) / 2) / 0.55);
-      const bd = body3({ c: q, z0, A, B, axis: along + v.normal(0, 0.2), top, shape, N, depth: 0.25, twist, lean, paint, jag, lobe: 0.08 }, out, 'rush');
+      /* stems of many lengths: two in five end between three and seven tenths of the way up, as a shoulder the mass steps in from; about one in six of them is a dead leaf hanging down its side, brown */
+      const endsOf = j => k => { const e = hash2(strHash('rush3-ends') ^ key, (k + 4096) * 7 + s * 3 + j) / 4294967296; return e < 0.4 ? 0.3 + e : 2; };
+      const drapeOf = j => k => { const e = hash2(strHash('rush3-drape') ^ key, (k + 4096) * 7 + s * 3 + j) / 4294967296; return e < 0.18 ? [0.35 + 1.5 * e, 0.16] : null; };
+      const hung = (j, i) => hash2(strHash('rush3-drape') ^ key, (i + 4096) * 7 + s * 3 + j) / 4294967296 < 0.18;
+      const bds = [];
+      for (let j = 0; j < nsub; j++) {
+        const hj = j === 0 ? 1 : sub.uni(0.55, 0.85), sj = j === 0 ? sub.uni(0.7, 0.8) : sub.uni(0.55, 0.7), Aj = A * sj, Bj = B * sj, oa = (j === 0 ? sub.uni(0, TAU) : lead + Math.PI * (j - 1) + sub.normal(0, 0.6)), od = j === 0 ? sub.uni(0, 0.15) * A : sub.uni(0.25, 0.4) * A;
+        const qj = [q[0] + od * Math.cos(oa), q[1] + od * Math.sin(oa)], fj = Math.tan(jit * 2 * sub.uni(j === 0 ? 3 : 6, j === 0 ? 8 : 15) * D2R), lj = [lean[0] + fj * Math.cos(oa), lean[1] + fj * Math.sin(oa)], Hj = Hm * hj, zj = Math.min(zl, low(qj, 1.2 * Aj)), jg = j === 0 ? jag : [sub.uni(0, TAU), sub.uni(0, TAU), sub.uni(0, TAU)];
+        const top = th => (Hj + zq - zj) * (1 + rag * (0.55 * Math.sin(2 * th + jg[0]) + 0.25 * Math.sin(5 * th + jg[1]) + 0.25 * Math.sin(13 * th + jg[2]))) + P3.SINK;
+        /* each clump its own cast (its own draws): one a little more of last year's straw, another a little deeper, so from across the table the stand reads as clumps and not one sheaf */
+        const cy = sub.uni(0, 0.25), cd = sub.uni(0, 0.15);
+        const paint = (t, h, g, i) => { const mm = h - P3.SINK, hg = hung(j, i); let k = mix([0.17, 0.13, 0.08], [0.32, 0.24, 0.12], s01(mm / 0.6));
+          k = mix(k, hg ? [0.40, 0.29, 0.15] : dead(i) ? [0.62, 0.54, 0.30] : green(i), s01((mm - 0.4) / 1.0)); k = mix(k, C3.rushTip, (hg ? 0.15 : 0.4) * s01((t - 0.55) / 0.45)); return mix(mix(k, [0.62, 0.56, 0.30], cy), [0.05, 0.08, 0.03], 0.5 * g + cd); };
+        const N = Math.round(TAU * Math.sqrt((Aj * Aj + Bj * Bj) / 2) / 0.55);
+        bds.push(body3({ c: qj, z0: zj - P3.SINK, A: Aj, B: Bj, axis: along + v.normal(0, 0.2), top, shape, N, depth: 0.25, twist: twist + sub.uni(-0.3, 0.3), lean: lj, paint, jag: jg, lobe: 0.08, ends: endsOf(j), step: 0.3, drape: drapeOf(j) }, out, 'rush')); }
+      /* the tips and stout stems are shared out among the sub-clumps by height; a part rooted in one is free only once it has left them all */
+      const inside = p => bds.some(b => b.inside(p)), pick = x => { const w = bds.map(b => b.top(0)), tw = w.reduce((a, b) => a + b, 0); let a = x * tw; for (const b of bds) { a -= b.top(0); if (a <= 0) return { ...b, inside }; } return { ...bds[0], inside }; };
+      const bd0 = { ...bds[0], inside };
       /* the foot: a low mound of mud round the mass, its sides only rising */
       const Rm = 0.5 * (A + B) + 0.7; revolve3(q, zl - 0.2, [[Rm, 0], [Rm - 0.15, zq - zl + 0.3], [Rm - 0.5, zq - zl + 0.45], [0.01, zq - zl + 0.5]], t => mix([0.17, 0.13, 0.08], [0.26, 0.20, 0.11], s01(t / 0.7)), out, 'rush');
       /* the free tips over its upper part: a stand of size 1 has 32 (fewer with a smaller count), half flat leaves folded down the midrib, half round rush stems, each rooted 1.2 to 6 mm (at most six tenths of its height) under the top on its side (so leaves peel off its sides at many heights and it is no fluted column),
          leaning out 4 to 14 degrees (the lower ones up to 10 more) and bending on to as much as 40 over 2.5 mm, and standing free 2 to 3.4 mm (each its own), so the top breaks into a spray of points of different heights; the stand's own lean pulls them its way */
       const nt = Math.max(3, Math.round(n / 40 * (10 + 22 * size))), a0 = v.uni(0, TAU);
-      for (let i = 0; i < nt; i++) { const tv = stream(P.seed, 'rush3-tip', key, s, i), th = a0 + TAU * (i + 0.45 * tv.uni(-1, 1)) / nt, Ht = top(th), dn = tv.uni(1.2, Math.max(1.3, Math.min(6, 0.6 * Ht))), tr = Math.max(0.3, 1 - dn / Ht), qq = bd.ctr(Ht * tr), rr = 0.45 * bd.rad(th, tr), at = [qq[0] + rr * Math.cos(th), qq[1] + rr * Math.sin(th), z0 + Ht * tr];
+      for (let i = 0; i < nt; i++) { const tv = stream(P.seed, 'rush3-tip', key, s, i), bd = pick(tv()), th = a0 + TAU * (i + 0.45 * tv.uni(-1, 1)) / nt, Ht = bd.top(th), dn = tv.uni(1.2, Math.max(1.3, Math.min(6, 0.6 * Ht))), tr = Math.max(0.3, 1 - dn / Ht), qq = bd.at(tr), rr = 0.45 * bd.rad(th, tr), at = [qq[0] + rr * Math.cos(th), qq[1] + rr * Math.sin(th), bd.z0 + Ht * tr];
         const l0 = 4 + 10 * fo * tv() + 10 * fo * s01((dn - 2) / 2.5), l1 = Math.min(40, l0 + (8 + 18 * tv()) * fo), lf = u => l0 + (l1 - l0) * s01((u - 1.2) / 2.5), psi = Math.atan2(Math.sin(th) + 2 * lt * Math.sin(lead), Math.cos(th) + 2 * lt * Math.cos(lead)) + jit * tv.normal(0, 0.15);
-        const flat = tv() < 0.5, Wt = flat ? tv.uni(0.6, 0.8) : 2 * tv.uni(0.25, 0.28), Lf = tv.uni(2.0, 3.4), brown = tv.uni(0.1, 0.35), free = leaves3(bd, at, psi, lf), L = free + Lf, TIP = flat ? P3.LEAF_TIP : 1.0;
+        const flat = tv() < 0.5, Wt = flat ? tv.uni(0.5, 0.66) : 2 * tv.uni(0.25, 0.28), Lf = tv.uni(2.0, 3.4), brown = tv.uni(0.1, 0.35), free = leaves3(bd, at, psi, lf), L = free + Lf, TIP = flat ? P3.LEAF_TIP : 1.0;
+        /* a root that is not inside the stand (a stem that ended there and stepped the mass in) would leave a flat end hanging in the air: that tip is left out */
+        if (!free) continue;
         const hw = u => u < free ? Wt / 2 : Wt / 2 + (P3.MINR - Wt / 2) * clamp((u - free) / Math.max(1e-6, L - TIP - free), 0, 1) ** 0.8, sb = free / L, gi = green(i + 50);
         strand3(way3(at, psi, L, s2 => lf(s2 * L)), L, psi, hw, flat ? () => P3.MINR + 0.02 : hw, s2 => mix(mix(mix([0.32, 0.24, 0.12], gi, s01((s2 - sb + 0.1) / 0.15)), C3.rushTip, 0.6 * s01((s2 - sb) / (1 - sb))), C3.rushPoint, 0.7 * s01((s2 - 1 + brown) / brown)), out, 'rush', TIP, flat ? 0.35 : 0, free); }
       /* the stout stems: one or two in a big stand (one in four of the small), rooted deep in the mass near its middle, nearly upright (2 to 8 degrees), 0.6 mm thick to half way up what stands free, standing 2.4 to 4 mm over the mass;
          the first may carry a cattail's head (velvet brown, 1 to 1.1 mm thick and 2.2 to 3 long, its foot 0.7 mm down in the mass, so it sits against it), with the stem going on over it as a spike */
       const nst = size > 0.8 ? 1 + (v() < 0.5 ? 1 : 0) : v() < 0.25 ? 1 : 0;
-      for (let i = 0; i < nst; i++) { const sv = stream(P.seed, 'rush3-stout', key, s, i), aa = sv.uni(0, TAU), rr = sv.uni(0, 0.35) * B, hh = 0.3 * Hm, qq = bd.ctr(hh), at = [qq[0] + rr * Math.cos(aa), qq[1] + rr * Math.sin(aa), z0 + hh];
+      for (let i = 0; i < nst; i++) { const bd = bd0, sv = stream(P.seed, 'rush3-stout', key, s, i), aa = sv.uni(0, TAU), rr = sv.uni(0, 0.25) * B, hh = 0.3 * Hm, qq = bd.ctr(hh), at = [qq[0] + rr * Math.cos(aa), qq[1] + rr * Math.sin(aa), bd.z0 + hh];
         const la = 2 + 6 * sv(), psi = lead + sv.normal(0, 0.6), lf = () => la, free = leaves3(bd, at, psi, lf), r0 = sv.uni(0.29, 0.31), headed = i === 0 && heads < 3 * P.heads * size, hl = sv.uni(2.2, 3.0), RH = sv.uni(0.5, 0.55), spikeL = sv.uni(0.9, 1.3);
         const Lf = headed ? hl - 0.7 + spikeL : sv.uni(2.4, 4.0), L = free + Lf, h0 = free - 0.7, h1 = h0 + hl;
         const stemR = u => u < free ? r0 : P3.MINR + (r0 - P3.MINR) * (1 - s01(((u - free) / Lf - 0.5) / 0.3));
         const rad = !headed ? stemR : u => { const d = u - h0; if (d < 0 || d > hl) return stemR(u); return Math.max(stemR(u), Math.min(stemR(u) + P3.HEAD_SLOPE * d, RH, RH - (d - (hl - 0.4)) * (RH - stemR(u)) / 0.4)); };
         const gi = green(i + 90), velvet = s2 => mix([0.24, 0.14, 0.07], [0.40, 0.25, 0.13], 0.5 + 0.5 * Math.sin(17 * s2 * L));
         strand3(way3(at, psi, L, lf), L, psi, rad, rad, s2 => headed && s2 * L > h0 + 0.2 && s2 * L < h1 - 0.1 ? velvet(s2) : mix(mix(gi, C3.rushTip, 0.5 * s01((s2 * L - free) / Lf)), C3.rushPoint, 0.7 * s01((s2 - 0.9) / 0.1)), out, 'rush', headed ? P3.TIP : 1.3, 0, free); }
-      /* leaves lying out from its foot onto the mud, from under the mass (its edge), most toward the water: strap leaves 0.6 to 0.75 mm wide and 2.2 to 4.5 long, straw or still green, coming down to the ground at their point */
-      const nf = 2 + Math.floor(3 * v() * size);
-      for (let i = 0; i < nf; i++) { const fv = stream(P.seed, 'rush3-fallen', key, s, i), psi = tdir + fv.normal(0, 0.9), r0 = 0.8 * bd.rad(psi, 0), at = [q[0] + r0 * Math.cos(psi), q[1] + r0 * Math.sin(psi)], L = fv.uni(2.2, 4.5), Wf = fv.uni(0.6, 0.75), dry = fv() < 0.55, fc = jit * fv.normal(0, 14), Lt = onTile(at, psi, L, fc); if (!Lt) continue;
+      /* leaves lying out from its foot onto the mud, from under the mass (its edge), most toward the water: three to six of them, strap leaves 0.6 to 0.75 mm wide and 2.6 to 5 long, straw or still green, so a few lie across the mud, coming down to the ground at their point */
+      const nf = 3 + Math.floor(4 * v() * size);
+      for (let i = 0; i < nf; i++) { const fv = stream(P.seed, 'rush3-fallen', key, s, i), psi = tdir + fv.normal(0, 0.9), r0 = 0.8 * bd0.rad(psi, 0) + 0.3, at = [q[0] + r0 * Math.cos(psi), q[1] + r0 * Math.sin(psi)], L = fv.uni(2.6, 5), Wf = fv.uni(0.6, 0.75), dry = fv() < 0.55, fc = jit * fv.normal(0, 14), Lt = onTile(at, psi, L, fc); if (!Lt) continue;
         pad3(at, psi, fc, Lt, strap3(Wf, Lt, 0.4), (sv2, x) => (0.36 + 0.3 * (1 - sv2) ** 2) * Math.pow(Math.max(0, 1 - x * x), 0.4), ground, (sv2, x) => mix(dry ? mix([0.36, 0.28, 0.14], [0.66, 0.58, 0.34], s01(sv2 / 0.5)) : mix([0.30, 0.24, 0.12], [0.42, 0.54, 0.18], s01(sv2 / 0.3)), C3.deep, 0.4 * x * x), out, 'rush leaf', ground, 0.03, 7); } });
     /* low sedge between the stands, on the land's side: a small tussock half way between the first two */
     if (ns > 1) { const sv = stream(P.seed, 'rush3-sedge', key), da = side * d1 / 2, dc = sv.uni(0.9, 1.6) * (P.toWater !== undefined ? -1 : 1), q = [c[0] + da * ca - dc * sa, c[1] + da * sa + dc * ca];
@@ -651,16 +677,16 @@ function cluster3(P, kind, c, ground, key, out) {
       const Lt = onTile(at, psi, L, cu); if (!Lt) continue;
       pad3(at, psi, cu, Lt, s => W / 2 * (s < 0.15 ? 0.8 + 0.2 * s / 0.15 : 1 - 0.55 * ((s - 0.15) / 0.85) ** 1.1), (s, x) => (0.3 + 0.1 * tier) * (0.3 + 0.7 * s01((1 - s) / 0.35)) * (Math.pow(Math.max(0, 1 - x * x), 0.3) - 0.25 * Math.exp(-((x / 0.3) ** 2)) * (1 - s)),
         mz, (s, x) => mix(sedgePaint(0.25 + 0.75 * s, 0.75 + 0.12 * tier), C3.deep, 0.3 * Math.exp(-((x / 0.3) ** 2))), out, 'sedge leaf', ground, 0.03, 9); }
-    /* the body: 3.2 to 4 mm across times its size and 1 to 1.4 tall over the hump, higher on its flopped side, leaning that way (14 degrees), domed, its grooves a line apart sweeping round by 0.9 radians as they rise, as combed leaves do (swept further, it read as a pine cone) */
-    const RB = hab.uni(1.6, 2.0) * sScale, HB = hab.uni(1.0, 1.4) * sScale, zl = low(c, RB), jag = [hab.uni(0, TAU), hab.uni(0, TAU), hab.uni(0, TAU)], fl = [Math.cos(flop), Math.sin(flop)];
+    /* the body: 2.6 to 3.4 mm across times its size and 0.9 to 1.2 tall over the hump (larger, its fluted flanks showed between the points as a striped melon), higher on its flopped side, leaning that way (14 degrees), domed, its grooves a line apart sweeping round by 0.9 radians as they rise, as combed leaves do (swept further, it read as a pine cone) */
+    const RB = hab.uni(1.3, 1.7) * sScale, HB = hab.uni(0.9, 1.2) * sScale, zl = low(c, RB), jag = [hab.uni(0, TAU), hab.uni(0, TAU), hab.uni(0, TAU)], fl = [Math.cos(flop), Math.sin(flop)];
     const top = th => (HB + MH + z - zl) * (1 + 0.2 * Math.cos(th - flop) + 0.1 * Math.sin(4 * th + jag[0])) + P3.SINK, shape = t => Math.max(0.1, Math.pow(1 - Math.pow(t, 1.8), 0.55));
-    const bd = body3({ c, z0: zl - P3.SINK, A: RB, B: 0.9 * RB, axis: flop, top, shape, N: Math.round(TAU * RB / 0.5), depth: 0.22, twist: sweep * 0.9, lean: [0.25 * fl[0], 0.25 * fl[1]], jag, lobe: 0.1,
-      paint: (t, h, g) => mix(sedgePaint(0.25 + 0.65 * t, 0.9), C3.deep, 0.45 * g) }, out, 'sedge leaf');
-    /* the fringe: six tenths of the count, short flat leaves folded down the midrib (0.5 to 0.58 mm across), rooted all over the body (half of them on its flopped side), so its fluting shows only between them, leaning out 36 to 50 degrees (so they lie over it as combed leaves, not spikes) and pulled the way it flops,
-       standing free 1.1 to 1.7 mm from where they leave it, so its top breaks into points; painted no further than the grass's yellow-green (straw points read as a star of spikes); well inside the standing rule */
-    const nf = Math.max(3, Math.round(0.6 * n * Math.min(1, sScale)));
-    for (let i = 0; i < nf; i++) { const v = stream(P.seed, 'sedge3', key, i), th = v() < 0.5 ? flop + v.normal(0, 0.8) : v.uni(0, TAU), tr = v.uni(0.25, 0.75), Ht = top(th), qq = bd.ctr(Ht * tr), rr = 0.5 * bd.rad(th, tr), at = [qq[0] + rr * Math.cos(th), qq[1] + rr * Math.sin(th), bd.z0 + Ht * tr];
-      const psi = Math.atan2(Math.sin(th) + 0.8 * fl[1], Math.cos(th) + 0.8 * fl[0]) + jit * v.normal(0, 0.2), l0 = 36 + 6 * fo * v(), lf = u => l0 + 8 * fo * s01(u / 2), W = v.uni(0.5, 0.58), Lf = v.uni(1.1, 1.7) * Math.max(0.85, Math.min(1, sScale)), free = leaves3(bd, at, psi, lf), L = free + Lf;
+    const bd = body3({ c, z0: zl - P3.SINK, A: RB, B: 0.9 * RB, axis: flop, top, shape, N: Math.round(TAU * RB / 0.5), depth: 0.14, twist: sweep * 0.9, lean: [0.25 * fl[0], 0.25 * fl[1]], jag, lobe: 0.1,
+      paint: (t, h, g, i) => mix(sedgePaint(0.2 + 0.5 * t + 0.25 * (hash2(strHash('sedge3-line') ^ key, i + 4096) / 4294967296 - 0.5), 0.9), C3.deep, 0.3 * g) }, out, 'sedge leaf');
+    /* the fringe: 1.1 times the count, short flat leaves folded down the midrib (0.5 to 0.56 mm across), rooted all over the body from a fifth of its height to near its top (a third of them on its flopped side), so its top is points and not a striped dome between them, leaning out 36 to 50 degrees (so they lie over it as combed leaves, not spikes) and pulled the way it flops,
+       standing free 1 to 1.4 mm from where they leave it, so its top breaks into points; painted no further than the grass's yellow-green (straw points read as a star of spikes); well inside the standing rule */
+    const nf = Math.max(3, Math.round(1.1 * n * Math.min(1, sScale)));
+    for (let i = 0; i < nf; i++) { const v = stream(P.seed, 'sedge3', key, i), th = v() < 0.35 ? flop + v.normal(0, 0.8) : v.uni(0, TAU), tr = v.uni(0.2, 0.95), Ht = top(th), qq = bd.at(tr), rr = 0.5 * bd.rad(th, tr), at = [qq[0] + rr * Math.cos(th), qq[1] + rr * Math.sin(th), bd.z0 + Ht * tr];
+      const psi = Math.atan2(Math.sin(th) + 0.8 * fl[1], Math.cos(th) + 0.8 * fl[0]) + jit * v.normal(0, 0.2), l0 = 36 + 6 * fo * v(), lf = u => l0 + 8 * fo * s01(u / 2), W = v.uni(0.5, 0.56), Lf = v.uni(1.0, 1.4) * Math.max(0.85, Math.min(1, sScale)), free = leaves3(bd, at, psi, lf), L = free + Lf;
       const hw = u => u < free ? W / 2 : W / 2 + (P3.MINR - W / 2) * clamp((u - free) / Math.max(1e-6, L - P3.LEAF_TIP - free), 0, 1) ** 0.8, sb = free / L;
       strand3(way3(at, psi, L, s => lf(s * L)), L, psi, hw, () => P3.MINR, s => sedgePaint(0.35 + 0.45 * s01((s - sb) / (1 - sb)), 0.9), out, 'sedge leaf', P3.LEAF_TIP, 0.5, free); } }
 }
@@ -904,9 +930,11 @@ function stoneMesh(seed, key, s, ground, out, NA, NE) { const n = noise(seed, ke
   /* drybrushed as a painted stone is: dark where it meets the earth, its own grey on its sides, a pale catch on its top (a faceted stone's top table pale, as the reference's are) */
   const pc = s.paint || PAINT.stone; orient(pos, tris); const paint = q => { const f = clamp((q[2] - zb) / top, 0, 1), g = pc.map(x => Math.min(1, x * (s.facet ? 0.45 + 0.6 * f : 0.5 + 0.85 * f))); const k = s.facet ? mix(g, [0.68, 0.67, 0.63], 0.6 * s01((f - 0.7) / 0.25)) : g;
     /* moss: a stone that has lain long in the grass is green at its foot, creeping up in patches (s.moss at most) */
-    return s.moss ? mix(k, mix([0.20, 0.32, 0.09], [0.44, 0.54, 0.17], s01(0.5 + 0.4 * n(q[0] * 2.3, q[1] * 2.3))), s.moss * (1 - s01((f - 0.2) / 0.35)) * s01(0.4 + 0.7 * n(q[0] * 1.7 + 9, q[1] * 1.7 + q[2]))) : k; };
+    /* in patches with clear edges, a millimetre or two across, never a wash over a whole face */
+    return s.moss ? mix(k, mix([0.20, 0.32, 0.09], [0.44, 0.54, 0.17], s01(0.5 + 0.4 * n(q[0] * 2.3, q[1] * 2.3))), s.moss * (1 - s01((f - 0.25) / 0.4)) * s01((n(q[0] * 3.1 + 9, q[1] * 3.1 + q[2] * 2) + 0.1) / 0.3)) : k; };
   if (!s.facet) { out.add(pos, tris, pos.map(paint), 'stone'); return; }
-  const fp = [], ft = []; for (const t of tris) { const b = fp.length; for (const v of t) fp.push(pos[v]); ft.push([b, b + 1, b + 2]); } out.add(fp, ft, fp.map(paint), 'stone'); }
+  /* each facet its own shade of the stone (a tenth either way, its own stream), so the faces read as chips and breaks of different ages, not one grey */
+  const fp = [], ft = [], fc = [], ch = stream(seed, 'chip', key); for (const t of tris) { const b = fp.length, sh = 1 + 0.1 * ch.uni(-1, 1); for (const v of t) { fp.push(pos[v]); fc.push(paint(pos[v]).map(x => Math.min(1, x * sh))); } ft.push([b, b + 1, b + 2]); } out.add(fp, ft, fc, 'stone'); }
 
 /* the Round 2 meadow: the same ground, flow, flowers, rock, water and reeds as today's; the clearings, the strands, the blades and the pile are new */
 function meadow2(S, out, withEdge) {
