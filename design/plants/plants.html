@@ -80,7 +80,8 @@ code { font: 13px var(--f-code); }
 
   <h2>The meadow (Round 4, the default)</h2>
   <p class="note"><b>The mat.</b> The ground is raised by a mound of thatch, and fine blades are combed into it. Together they make one height field, drawn every 0.1&nbsp;mm. A height field has no face that looks down, so every point of it prints. Each blade is a low pointed ridge, 5 to 8.5&nbsp;mm long and about 1&nbsp;mm wide. It is low at its root and high at its point, so each point lies over the next root like a shingle. The paint is a drybrush: dark in the grooves, yellow-green on the crests, straw at the points, with slow swaths of light and shade across the tile.</p>
-  <p class="note"><b>The top leaves.</b> Two tiers of narrow leaves lie on the mat as solids of their own, so their edges stay crisp. A leaf is 3 to 4.5&nbsp;mm long and 0.5 to 0.58&nbsp;mm wide, on strands 0.65&nbsp;mm apart, so they overlap closely and no one leaf shows its whole length. Its top is folded down the midrib, its edge rolls over and drops straight into the thatch, and its point dips onto what is under it. Along each strand the leaves leave by turns left and right, so a strand reads as a spray. A leaf may root on bare earth near the grass, so the grass ends in a ragged fringe. Their switches, under Top blades:</p>
+  <p class="note"><b>Swaths</b> (1). The grass lies in broad swaths, 8 to 15&nbsp;mm across and longer along the flow. Each swath turns its own way off the flow, 15 to 32&deg; to one side or the other, so neighbours lie in clearly different directions. Between two swaths the turn bends softly over a seam, never in a whorl. The pile stands taller in the middle of a swath and lower along a seam. The paint follows: dark in a seam, straw where a swath stands tall toward its downstream end, where it rolls over. The clearings, the plants and the rock stay where they were.</p>
+  <p class="note"><b>The top leaves.</b> Two tiers of narrow leaves lie on the mat as solids of their own, so their edges stay crisp. A leaf is 3 to 4.5&nbsp;mm long and 0.5 to 0.58&nbsp;mm wide, on strands 0.65&nbsp;mm apart, so they overlap closely and no one leaf shows its whole length. Its top is folded down the midrib, its edge rolls over and drops straight into the thatch, and its point dips onto what is under it. It has no floor: that would lie inside the thatch. The parts of a leaf&rsquo;s top that lie under other leaves are left out, and a leaf wholly under others goes, since none of it shows; its walls stay where it does, as they cast the shadows in the grooves. This takes about a third of the meadow&rsquo;s triangles away and changes nothing seen. Along each strand the leaves leave by turns left and right, so a strand reads as a spray. A leaf may root on bare earth near the grass, so the grass ends in a ragged fringe. Their switches, under Top blades:</p>
   <ul class="note">
     <li><b>Shingle</b> (0.3): how steeply a leaf climbs from its buried root. Higher, the points stand up as shards.</li>
     <li><b>Brush</b> (1): the reference&rsquo;s range of paint, from near black at the root to straw at the point, with a pale midrib. Then a drybrush, laid as a painter&rsquo;s would fall on the printed pile. A leaf face that looks up and stands over its neighbours catches yellow-green. A leaf on top turns straw over its last third, and its body is a cool blue-green. A leaf that lies low, or under another, takes a near-black wash. It is worked out at each corner from the leaf&rsquo;s own normal and the height of the leaves round it, with no blur.</li>
@@ -90,7 +91,7 @@ code { font: 13px var(--f-code); }
     <li><b>Notches</b> (0): teeth cut into each edge. They barely show and a printed line would round them away, so they are off.</li>
   </ul>
   <p class="note"><b>Clearings and stones.</b> Two to four patches of bare earth, 11 to 17&nbsp;mm long, lie along the flow on low ground. Their earth is painted as soil: a mottle, a fine speckle, a damp shade under the grass. Each holds an angular stone with a flat pale top, two or three smaller broken stones against it, pebbles, and grit. The grass thins out toward a clearing instead of ending in a wall.</p>
-  <p class="note"><b>At the rock, the plants and the tile&rsquo;s side.</b> Short blades and two rings of top leaves are rooted round the rock&rsquo;s foot and round each plant, so the grass meets them on every side. The stand-in rock is a block of broken stone 2.8&nbsp;mm high, seated on the thatch: seventeen facets round and seven up, each facet its own shade of grey, a flat pale top with two to four corners of its rim knocked off, and moss creeping up its foot in small patches. Near the tile&rsquo;s side the flow turns along or toward it, each heading the short way, so no whorl forms. Within 1&nbsp;mm of the side the relief eases into a smooth line (<b>Cut</b>), so the side is a clean flat face and two tiles butt.</p>
+  <p class="note"><b>At the rock, the plants and the tile&rsquo;s side.</b> Short blades and two rings of top leaves are rooted round the rock&rsquo;s foot and round each plant, so the grass meets them on every side. The stand-in rock is a block of broken stone 2.8&nbsp;mm high, seated on the thatch: seventeen facets round and seven up, each facet its own shade of grey, a flat pale top with two to four corners of its rim knocked off, and moss creeping up its foot in small patches. A facet is one large triangle, so only its mossiest corner is green, fading across the face; no facet is green all over. Near the tile&rsquo;s side the flow turns along or toward it, each heading the short way, so no whorl forms. Within 1&nbsp;mm of the side the relief eases into a smooth line (<b>Cut</b>), so the side is a clean flat face and two tiles butt.</p>
 
   <h2>The plants</h2>
   <p class="note">The Round 3 plants are in One cluster, and in the meadow and the edge scene.</p>
@@ -119,7 +120,7 @@ code { font: 13px var(--f-code); }
 
   <h2>How it differs from Today</h2>
   <p class="note"><b>Today</b> (Grass: Today) is a faithful port of the program&rsquo;s grass element as it is now: blades stacked from 0.2&nbsp;mm layers on strands 1.9&nbsp;mm apart, shortened where they meet the rim, a clearing, a rock or the water, with today&rsquo;s flowers and reeds. It uses the program&rsquo;s constants (<code>grass/blade.rs</code>, <code>grass/fronds.rs</code>, <code>grass/mod.rs</code>, <code>flowers.rs</code>, <code>reeds.rs</code>). The page&rsquo;s noise is its own, so a seed here is not the program&rsquo;s seed.</p>
-  <p class="note">Round 4 is a proposal and is not in the program. Its mat is drawn as the ground&rsquo;s own surface; in the program it would be the soil raised under the grass, one solid with the tile. The top leaves and the plants are separate solids, and every one of their faces is counted for overhang, even those a union would remove. The ground&rsquo;s relief, the rock, the stones and the water are stand-ins for the grass to meet, and are left out of the numbers. The paint is the page&rsquo;s; the program gives grass one material.</p>
+  <p class="note">Round 4 is a proposal and is not in the program. Its mat is drawn as the ground&rsquo;s own surface; in the program it would be the soil raised under the grass, one solid with the tile. The top leaves and the plants are separate solids, and every one of their faces is counted for overhang, even those a union would remove, except the tops of leaves under other leaves, which are left out. The ground&rsquo;s relief, the rock, the stones and the water are stand-ins for the grass to meet, and are left out of the numbers. The paint is the page&rsquo;s; the program gives grass one material.</p>
 
   <h2>The older looks</h2>
   <ul class="note">
@@ -712,6 +713,8 @@ function makeFlow(S, W, ground, lenses, wraps, water, base = null) {
       const e = 0.4, gx = (ground(clamp(xc + e, 0, W), yc) - ground(clamp(xc - e, 0, W), yc)) / (2 * e), gy = (ground(xc, clamp(yc + e, 0, W)) - ground(xc, clamp(yc - e, 0, W))) / (2 * e), sl = Math.hypot(gx, gy), f = G.TERRAIN_FOLLOW * clamp(sl / tanMax, 0, 1);
       bx[j * nx + i] = (1 - f) * Math.cos(a1) + (sl > 1e-9 ? -f * gx / sl : 0); by[j * nx + i] = (1 - f) * Math.sin(a1) + (sl > 1e-9 ? -f * gy / sl : 0); }
     let vx = bx[j * nx + i], vy = by[j * nx + i], a;
+    /* Round 4's swaths turn the plain flow, before it wraps anything, so the clearings, the rock and the rim still have their say */
+    if (S.turnAt) { const t = S.turnAt(x, y), c = Math.cos(t), s = Math.sin(t); [vx, vy] = [c * vx - s * vy, s * vx + c * vy]; }
     /* 2 the flow wraps each clearing and rock: inward headings lose their inward part, and part sideways at the upstream tip (a shape's give, Round 2's rock, lets some of it through) */
     if (S.wrap > 0) shapes.forEach((L, k) => { const ed = lensEdge(L, x, y), wgt = S.wrap * defl[k][1] * (1 - (L.give || 0)) * (1 - s01(ed.d / defl[k][0])), g2 = Math.max(1e-9, Math.hypot(ed.gx, ed.gy)), nx_ = ed.gx / g2, ny_ = ed.gy / g2, inward = Math.min(0, vx * nx_ + vy * ny_), side = Math.tanh(ed.b / G.PARTING_SOFT);
       vx -= wgt * inward * nx_ + G.PARTING_PUSH * wgt * inward * side * -L.axis[1]; vy -= wgt * inward * ny_ + G.PARTING_PUSH * wgt * inward * side * L.axis[0]; const n = Math.max(1e-9, Math.hypot(vx, vy)); vx /= n; vy /= n; });
@@ -749,7 +752,20 @@ function makeSwaths(seed, W, flow) { const M = G.MARGIN, u = stream(seed, 'swath
   const ax = sites.map(p => flow.at(p[0], p[1])), ph = sites.map(() => u.uni(-1, 1)), lo = sites.map(() => Infinity), hi = sites.map(() => -Infinity);
   const assign = (x, y) => { const wp = G.SWATH_WARP * warpN(x, y); let best = [0, Infinity, 0]; for (let k = 0; k < sites.length; k++) { const dx = x - sites[k][0], dy = y - sites[k][1], a = dx * ax[k][0] + dy * ax[k][1], b = -dx * ax[k][1] + dy * ax[k][0], d = Math.hypot(a, b / G.SWATH_ASPECT) + wp * ph[k]; if (d < best[1]) best = [k, d, a]; } return best; };
   for (let y = -M; y <= W + M; y += 0.75) for (let x = -M; x <= W + M; x += 0.75) { const [k, , a] = assign(x, y); lo[k] = Math.min(lo[k], a); hi[k] = Math.max(hi[k], a); }
-  return (x, y) => { const [k, , a] = assign(x, y); return isFinite(lo[k]) ? clamp((a - lo[k]) / Math.max(1, hi[k] - lo[k]), 0, 1) : 0.5; }; }
+  const along = (x, y) => { const [k, , a] = assign(x, y); return isFinite(lo[k]) ? clamp((a - lo[k]) / Math.max(1, hi[k] - lo[k]), 0, 1) : 0.5; };
+  /* Round 4's Swaths: each cell is a swath with a turn of its own off the flow (SW4.TURN either way, its own stream), so neighbours lie in clearly different ways.
+     near(x, y): the turn there, blended over the cells by how much nearer the nearest is (over SOFT), so a seam is a soft bend and never a whorl (two turns differ by at most twice TURN's top, under 90 degrees);
+     mid, 0 on a seam and 1 SEAM in from it; and the place along the cell, 0 to 1 downstream */
+  const tu = stream(seed, 'swath-turn'), turn = sites.map(() => (tu() < 0.5 ? -1 : 1) * tu.range(SW4.TURN) * D2R);
+  along.near = (x, y) => { const wp = G.SWATH_WARP * warpN(x, y), d = new Float64Array(sites.length); let d1 = Infinity, d2 = Infinity, k1 = 0;
+    for (let k = 0; k < sites.length; k++) { const dx = x - sites[k][0], dy = y - sites[k][1], a = dx * ax[k][0] + dy * ax[k][1], b = -dx * ax[k][1] + dy * ax[k][0]; d[k] = Math.hypot(a, b / G.SWATH_ASPECT) + wp * ph[k]; if (d[k] < d1) { d2 = d1; d1 = d[k]; k1 = k; } else if (d[k] < d2) d2 = d[k]; }
+    let tw = 0, ws = 0; for (let k = 0; k < sites.length; k++) { const w = Math.exp(-(d[k] - d1) / SW4.SOFT); if (w < 1e-4) continue; tw += w * turn[k]; ws += w; }
+    const a = (x - sites[k1][0]) * ax[k1][0] + (y - sites[k1][1]) * ax[k1][1];
+    return { turn: tw / ws, mid: s01((d2 - d1) / SW4.SEAM), along: isFinite(lo[k1]) ? clamp((a - lo[k1]) / Math.max(1, hi[k1] - lo[k1]), 0, 1) : 0.5 }; };
+  return along; }
+/* SW4, Round 4's Swaths: TURN how far each swath turns off the flow (degrees, either way); SOFT how soft the seam's bend is and SEAM how far in from it a swath reaches its full height (in the cells' own measure, about mm);
+   LIFT how much taller the pile stands mid-swath and DIP how much lower on a seam (shares of the Hummocks' height); TONE how strongly the paint follows: dark on a seam, straw where the swath is tall toward its downstream end, where it rolls over */
+const SW4 = { TURN: [15, 32], SOFT: 1.5, SEAM: 7, LIFT: 0.35, DIP: 0.35, TONE: 0.55 };
 /* clearings: lens centres on low ground, apart, kept from the rim, axis along the flow (flow.rs place_lenses, in kind) */
 /* P: the sizes to place by (the program's G; Round 2 passes smaller, rounder clearings) */
 function placeLenses(seed, W, count, ground, flow, area, P = G) { if (count <= 0) return []; const u = stream(seed, 'lenses'), sc = noise(seed, 'lens-score', 6), cand = [];
@@ -937,13 +953,16 @@ function stoneMesh(seed, key, s, ground, out, NA, NE) { const n = noise(seed, ke
   for (let e = 0; e < NE; e++) for (let a = 0; a < NA; a++) { const a1 = (a + 1) % NA, p = e * NA; tris.push([p + a, p + a1, p + NA + a1], [p + a, p + NA + a1, p + NA + a]); }
   const top = (s.facet ? 1.2 : 1.4) * s.h, tp = pos.length; pos.push([s.c[0], s.c[1], zb + top + (s.facet ? 0 : 0.05)]); for (let a = 0; a < NA; a++) tris.push([NE * NA + a, NE * NA + (a + 1) % NA, tp]);
   /* drybrushed as a painted stone is: dark where it meets the earth, its own grey on its sides, a pale catch on its top (a faceted stone's top table pale, as the reference's are) */
-  const pc = s.paint || PAINT.stone; orient(pos, tris); const paint = q => { const f = clamp((q[2] - zb) / top, 0, 1), g = pc.map(x => Math.min(1, x * (s.facet ? 0.45 + 0.6 * f : 0.5 + 0.85 * f))); const k = s.facet ? mix(g, [0.68, 0.67, 0.63], 0.6 * s01((f - 0.7) / 0.25)) : g;
+  const pc = s.paint || PAINT.stone; orient(pos, tris); const mossOf = (q, f) => s.moss * (s.facet ? 1 - s01((f - 0.3) / 0.12) : 1 - s01((f - 0.25) / 0.4)) * s01((n(q[0] * 3.1 + 9, q[1] * 3.1 + q[2] * 2) + (s.facet ? -0.4 : 0.1)) / 0.3);
+  const paint = (q, mossy = true) => { const f = clamp((q[2] - zb) / top, 0, 1), g = pc.map(x => Math.min(1, x * (s.facet ? 0.45 + 0.6 * f : 0.5 + 0.85 * f))); const k = s.facet ? mix(g, [0.68, 0.67, 0.63], 0.6 * s01((f - 0.7) / 0.25)) : g;
     /* moss: a stone that has lain long in the grass is green at its foot, creeping up in patches (s.moss at most) */
-    /* in patches with clear edges, a millimetre or two across, never a wash over a whole face; on a faceted stone a corner is green only at the foot (under a third of its height) and only one in three, since a facet's corners all green would paint the whole facet */
-    return s.moss ? mix(k, mix([0.20, 0.32, 0.09], [0.44, 0.54, 0.17], s01(0.5 + 0.4 * n(q[0] * 2.3, q[1] * 2.3))), s.moss * (s.facet ? 1 - s01((f - 0.3) / 0.12) : 1 - s01((f - 0.25) / 0.4)) * s01((n(q[0] * 3.1 + 9, q[1] * 3.1 + q[2] * 2) + (s.facet ? -0.4 : 0.1)) / 0.3)) : k; };
+    /* in patches with clear edges, a millimetre or two across, never a wash over a whole face; on a faceted stone a corner is green only at the foot (under a third of its height) and only one in three */
+    return s.moss && mossy ? mix(k, mix([0.20, 0.32, 0.09], [0.44, 0.54, 0.17], s01(0.5 + 0.4 * n(q[0] * 2.3, q[1] * 2.3))), mossOf(q, f)) : k; };
   if (!s.facet) { out.add(pos, tris, pos.map(paint), 'stone'); return; }
-  /* each facet its own shade of the stone (a tenth either way, its own stream), so the faces read as chips and breaks of different ages, not one grey */
-  const fp = [], ft = [], fc = [], ch = stream(seed, 'chip', key); for (const t of tris) { const b = fp.length, sh = 1 + 0.1 * ch.uni(-1, 1); for (const v of t) { fp.push(pos[v]); fc.push(paint(pos[v]).map(x => Math.min(1, x * sh))); } ft.push([b, b + 1, b + 2]); } out.add(fp, ft, fc, 'stone'); }
+  /* each facet its own shade of the stone (a tenth either way, its own stream), so the faces read as chips and breaks of different ages, not one grey.
+     A facet is one big triangle, so moss on two or three of its corners would wash the whole face green: only its mossiest corner keeps its moss, which fades across the face from that corner as a patch */
+  const fp = [], ft = [], fc = [], ch = stream(seed, 'chip', key); for (const t of tris) { const b = fp.length, sh = 1 + 0.1 * ch.uni(-1, 1), mw = t.map(v => s.moss ? mossOf(pos[v], clamp((pos[v][2] - zb) / top, 0, 1)) : 0), best = mw.indexOf(Math.max(...mw));
+    t.forEach((v, j) => { fp.push(pos[v]); fc.push(paint(pos[v], j === best).map(x => Math.min(1, x * sh))); }); ft.push([b, b + 1, b + 2]); } out.add(fp, ft, fc, 'stone'); }
 
 /* the Round 2 meadow: the same ground, flow, flowers, rock, water and reeds as today's; the clearings, the strands, the blades and the pile are new */
 function meadow2(S, out, withEdge) {
@@ -1002,7 +1021,8 @@ function meadow2(S, out, withEdge) {
   /* the rock is wrapped at its own footprint, and gives way by two thirds, so the grass leans into it and its tips reach the foot */
   if (rock) wraps.push({ c: rock.c, axis: flow0.at(rock.c[0], rock.c[1]), hl: 0.91 * rock.r + 0.3, hw: 0.91 * rock.r + 0.3, give: 0.65 * Math.min(1, S.lap / 1.5) });
   /* Round 4 turns each heading the short way (its side per point, as the program does): a side settled per stretch turned a heading that already ran toward the edge the long way round, through 270 degrees across the rim's band, and every such stretch left a whorl and a cross-point in the grass. Turned the short way, the grass parts only where it heads straight in from an edge, as a parting at the edge (grass falling away both ways along it), and no whorl is left in the open */
-  const flow = makeFlow({ ...S, rimSides: S.rim > 0 && !r4 ? rimSides(flow0, W) : null }, W, ground, lenses, wraps, water, flow0.base), swath = makeSwaths(S.seed, W, flow0);
+  const swath = makeSwaths(S.seed, W, flow0), sw = r4 ? S.swaths4 || 0 : 0;
+  const flow = makeFlow({ ...S, rimSides: S.rim > 0 && !r4 ? rimSides(flow0, W) : null, turnAt: sw > 0 ? (x, y) => sw * swath.near(x, y).turn : null }, W, ground, lenses, wraps, water, flow0.base);
   const mudN = noise(S.seed, 'mud', G.MUD_SIGMA), mud = (x, y) => { if (!water || S.mud2 <= 0) return 0; const d = water.dist(x, y), wd = S.mud2 * Math.pow(clamp(mudN(x, y) * 0.5, 0, 1), 0.8); return d > 0 && wd > 0.2 ? s01(0.5 + (wd - d) / G.SOIL_EDGE) : 0; };
   const soil = (x, y) => Math.max(lensMask(lenses, x, y), mud(x, y));
   const gs = 0.25, gn = Math.round(W / gs) + 1, soilG = new Float32Array(gn * gn); for (let j = 0; j < gn; j++) for (let i = 0; i < gn; i++) soilG[j * gn + i] = soil(i * gs, j * gs);
@@ -1014,7 +1034,9 @@ function meadow2(S, out, withEdge) {
   /* the pile: a slow tussock field (two noises, features the Size range across) lifts the upper tiers; it thins to nothing toward bare earth and the water, is a little lower at the tile's edge, and banks up against the rock */
   const nT = Math.max(1, Math.round(S.tiers)), hA = S.cover > 0 ? S.hummocks : 0, hn1 = noise(S.seed, 'tussock', S.tussock[0] / 2.2), hn2 = noise(S.seed, 'tussock-broad', S.tussock[1] / 2.2), rG = new Float32Array(gn * gn);
   for (let j = 0; j < gn; j++) for (let i = 0; i < gn; i++) { if (hA <= 0) break; const x = i * gs, y = j * gs, fade = s01((at(soilDist, x, y) - 0.2) / G2.FADE), wf = water ? (wet(x, y) ? 0 : s01(water.dist(x, y) / 3)) : 1;
-    const hum = s01(0.5 + 0.5 * (0.6 * hn1(x, y) + 0.4 * hn2(x, y))), edge = 0.55 + 0.45 * s01(Math.min(x, W - x, y, W - y) / 3), bank = rock ? 0.4 * s01(1 + rockIn(x, y) / 3) : 0; rG[j * gn + i] = hA * Math.min(1, 0.15 + 0.85 * hum + bank) * fade * wf * edge; }
+    const hum = s01(0.5 + 0.5 * (0.6 * hn1(x, y) + 0.4 * hn2(x, y))), edge = 0.55 + 0.45 * s01(Math.min(x, W - x, y, W - y) / 3), bank = rock ? 0.4 * s01(1 + rockIn(x, y) / 3) : 0;
+    /* Swaths: the pile rolls with them, taller mid-swath and low along a seam */
+    const roll = sw > 0 ? (m => 1 + sw * (SW4.LIFT * m - SW4.DIP * (1 - m)))(swath.near(x, y).mid) : 1; rG[j * gn + i] = hA * Math.min(1, 0.15 + 0.85 * hum + bank) * fade * wf * edge * roll; }
   const lerpG = g => (x, y) => { const fx = clamp(x / gs, 0, gn - 1.001), fy = clamp(y / gs, 0, gn - 1.001), i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j, k = j * gn + i; return (g[k] * (1 - tx) + g[k + 1] * tx) * (1 - ty) + (g[k + gn] * (1 - tx) + g[k + gn + 1] * tx) * ty; }, rAt = lerpG(rG);
   /* the mound is solid (a thatch: raised ground the grass lies on), so whatever it lifts has solid under it and a gap between blades shows a dark mat, never a hole */
   /* the bank: on the muddy margin by the water the earth rises in a low lip where the grass ends (its roots hold the soil; LIP mm, falling over LIP_RUN, under 20 degrees) and is lumpy (BUMP mm of slow noise), so it falls gently to the waterline and is not a flat floor; a stand-in for the ground's relief, and nothing where there is no mud */
@@ -1113,9 +1135,9 @@ function meadow2(S, out, withEdge) {
   /* round the rock, two rings of the top tier's leaves as well, one rooted just under its foot and one 1.3 mm out, so the grass laps onto it on every side and its wake (where the flow leaves no strands) is covered, not a pit of bare dark mat */
   const skirts = !r4 ? [] : [].concat(rock ? skirt4(S, 'rock', rock.c, rock.r - 0.3, 0.82 * rock.r - 0.3, G4.SKIRT_LEN, flow) : [],
     rock && S.top4 > 0 ? skirt4(S, 'rock5', rock.c, rock.r - 0.2, 0.82 * rock.r - 0.2, [2.2, 3.2], flow, G5.TIER_H[0] * S.top4, 0.45) : [], rock && S.top4 > 0 ? skirt4(S, 'rock5b', rock.c, rock.r + 1.1, 0.82 * rock.r + 1.1, [2.2, 3.2], flow, G5.TIER_H[1] * S.top4, 0.5) : [], ...plants.filter(p => p.kind === 'tuft3').map((p, i) => skirt4(S, 'plant' + i, p.p, G4.PLANT_R - 0.2, G4.PLANT_R - 0.2, G4.PLANT_SKIRT, flow)), ...flowersAt.map((p, i) => skirt4(S, 'flower' + i, p, G4.FLOWER_R, G4.FLOWER_R, G4.PLANT_SKIRT, flow)));
-  const field = r4 ? mat4(blades.concat(skirts), S, W, solid, tint, lit, out) : null;
+  const field = r4 ? mat4(blades.concat(skirts), sw > 0 ? { ...S, swathAt: swath.near } : S, W, solid, tint, lit, out) : null;
   return { W, ground, solid, surface: solid, tint, field, soil, wet, lenses, flowers: flowersAt.length, reeds: reedN, water: withEdge, r2: { tierStrands, hA }, flow: flow.at, plants, stones, rock,
-    counts: { blades: field ? field.count : made, strands: strandN, tiers: nT, clearings: lenses.length, pebbles: pebbles.length, plants: plants.length, 'cut short': cut, 're-rooted': rerooted, dropped } }; }
+    counts: { blades: field ? field.count : made, 'covered, left out': out.hidden, strands: strandN, tiers: nT, clearings: lenses.length, pebbles: pebbles.length, plants: plants.length, 'cut short': cut, 're-rooted': rerooted, dropped } }; }
 
 // ---- Round 4: the grass is a combed mat, a height field over the thatch, each blade a pointed ridge pressed into it ----
 /* why: stacked whole-layer blades read as planks and shale close up, because every blade is a flat-topped strip with walls; a height field has no face that looks down, so every point of it prints,
@@ -1138,7 +1160,9 @@ function mat4(blades, S, W, solid, tint, lit, out) {
   let count = 0, Hmin = Infinity; const toneN = noise(S.seed, 'tone4', G4.TONE_SIGMA), bolds = [];
   /* with bold blades on top, the fine mat under them is pressed lower, so it reads as the shaded under-layer and the grooves between bold blades go deep */
   const under = 1 - G5.PRESS * (S.top4 || 0);
-  if (comb > 0) for (const b of blades) { const tone = clamp(0.9 * toneN(b.path[0][0], b.path[0][1]) + 0.25 * b.tone, -1, 1);
+  /* Swaths: a blade's tone also follows its swath, dark on a seam and straw where the swath stands tall toward its downstream end */
+  const swTone = (x, y) => { if (!S.swathAt) return 0; const q = S.swathAt(x, y); return S.swaths4 * SW4.TONE * (2 * q.mid * (0.35 + 0.65 * q.along) - 1); };
+  if (comb > 0) for (const b of blades) { const tone = clamp(0.9 * toneN(b.path[0][0], b.path[0][1]) + 0.25 * b.tone + swTone(b.path[0][0], b.path[0][1]), -1, 1);
     if (b.bold) { bolds.push([b, tone]); continue; }
     const L = b.length, hw0 = b.width / 2, uw = G4.WIDEST * L, H0 = b.layers * G.LAYER * under, tier = (+String(b.strand).split(':')[0] || 0) * under, lift = b.lift > 1 ? G4.LIFT * under : 0;
     /* the lance outline, never under one line across until its last 0.45 mm, where it closes to a point (as every Round 3 tip does) */
@@ -1168,6 +1192,7 @@ function mat4(blades, S, W, solid, tint, lit, out) {
   const curlWay = noise(S.seed, 'curl5-way', CURL.SIGMA);
   for (const [b0, tone] of bolds) { const b = S.curl5 > 0 ? curled(b0, S, curlWay) : b0;
     if (bold5(b, tone, comb, W, S.clean4 || 0, matZ, solid, lit, out, { brush: S.brush5 ?? 0, notch: S.notch5 ?? 0, deep: S.deep5 ?? 0, twist: S.twist5 ?? 0 })) { count++; (out.blades2 || (out.blades2 = [])).push({ L: b.length, w: b.width, H: b.bold, lift: 1 }); } }
+  hidden5(out, W);
   if (S.brush5 > 0) dry5(out, W, Z, n, g, S.brush5);
   /* the narrowest a ridge is drawn as a crest of its own is where its outline comes to one line; past that its point is a tongue that slopes into the mat */
   if (count) out.thinnest(G.LINE_W, Hmin, 'grass ridge');
@@ -1248,23 +1273,23 @@ function bold5(b, tone, comb, W, clean, matZ, solid, lit, out, look = {}) {
   for (const [k0, k1] of [[0, 1], [1, 3], [4, 6], [6, 7]]) { const idx = top.map((row, i) => { const r = []; for (let k = k0; k <= k1; k++) r.push(add(row[k], cols[i][k], ku[i] / L)); return r; });
     for (let i = 0; i + 1 < m; i++) for (let k = 0; k < k1 - k0; k++) quad(idx[i][k], idx[i][k + 1], idx[i + 1][k + 1], idx[i + 1][k], [0, 0, 1]); }
   const nTop = tris.length;   /* the top's triangles come first: the drybrush reads only them */
-  /* the walls, dark, and the buried floor */
+  /* the walls, dark */
   const wall = (k, sgn) => { const ids = top.map((row, i) => [add(row[k], mix(cols[i][k], P5.root, 0.55)), add(bot[i][k], P5.root)]);
     for (let i = 0; i + 1 < m; i++) { const [, nn] = spine(b.path, ku[i]); quad(ids[i][0], ids[i][1], ids[i + 1][1], ids[i + 1][0], [nn[0] * sgn, nn[1] * sgn, 0]); } };
+  /* no floor: it would lie 0.2 mm inside the thatch, under the mat, where nothing sees it (the program's union with the ground takes it away) */
   wall(0, -1); wall(7, 1);
-  { const ids = bot.map(r => [add(r[0], P5.root), add(r[7], P5.root)]); for (let i = 0; i + 1 < m; i++) quad(ids[i][0], ids[i][1], ids[i + 1][1], ids[i + 1][0], [0, 0, -1]); }
   /* the root's end: a wall across, from the floor up to the top's outline */
   { const [, nn] = spine(b.path, 0), back = [nn[1], -nn[0], 0], bi = add(bot[0][0], P5.root), bj = add(bot[0][7], P5.root), tk = XS.map((x, k) => add(top[0][k], P5.root));
     if (![bi, bj, ...tk].some(v => cut.has(v))) { for (let k = 0; k + 1 < XS.length; k++) tris.push([bi, tk[k], tk[k + 1]]);
     tris.push([bi, tk[XS.length - 1], bj]);
     for (let t = tris.length - XS.length; t < tris.length; t++) { const [a, c, d] = tris[t], P = pos[a], Q = pos[c], R = pos[d], nx = (Q[1] - P[1]) * (R[2] - P[2]) - (Q[2] - P[2]) * (R[1] - P[1]), ny = (Q[2] - P[2]) * (R[0] - P[0]) - (Q[0] - P[0]) * (R[2] - P[2]); if (nx * back[0] + ny * back[1] < 0) tris[t] = [a, d, c]; } } }
-  if (!tris.length) return false; out.add(pos, tris, col, 'bold blade'); if (look.brush > 0) (out.dry || (out.dry = [])).push({ part: { ...out.parts[out.parts.length - 1], nt: nTop }, ss }); return true; }
+  if (!tris.length) return false; out.add(pos, tris, col, 'bold blade'); (out.tops || (out.tops = [])).push({ at: out.parts.length - 1, part: { ...out.parts[out.parts.length - 1], nt: nTop }, ss }); return true; }
 /* the drybrush on the top leaves, laid after all of them as a painter's falls on the printed pile: a dry brush catches a face that looks up and stands over its neighbourhood, and a wash settles low, between leaves and under another leaf.
    Worked out per corner from what is there, with no blur: the top of all the leaves over each CELL (their faces drawn into a grid), the mean of that top (or the mat where no leaf is) over NEAR either way, and the corner's own normal.
    A corner within ON of the top is on top; one standing RISE over the mean is high. On top and high and looking up it takes CATCH; low or under a leaf it takes WASH (a near black blue-green); a leaf on top keeps a cool BODY and takes STRAW on its last third (from TIP of its length).
    amt: the Brush setting, 0 leaving the paint as it was */
 const DRY = { CELL: 0.3, NEAR: 3, ON: 0.08, RISE: 0.3, CATCH: [0.76, 0.78, 0.26], WASH: [0.02, 0.07, 0.06], BODY: [0.09, 0.23, 0.18], STRAW: [0.92, 0.85, 0.38], TIP: 0.66 };
-function dry5(out, W, Z, zn, zg, amt) { const list = out.dry; if (!list) return; const P = out.p, C = out.c, T = out.t, g = DRY.CELL, n = Math.ceil(W / g) + 1, top = new Float32Array(n * n).fill(-1e9);
+function dry5(out, W, Z, zn, zg, amt) { const list = out.tops; if (!list) return; const P = out.p, C = out.c, T = out.t, g = DRY.CELL, n = Math.ceil(W / g) + 1, top = new Float32Array(n * n).fill(-1e9);
   rasterTop(out, list.map(d => d.part), top, n, g, null);
   /* where no leaf lies the mat is the top; then the mean over NEAR cells either way, by running sums (two passes, linear in the cells) */
   const base = new Float32Array(n * n), tmp = new Float32Array(n * n), mean = new Float32Array(n * n), r = DRY.NEAR;
@@ -1279,6 +1304,25 @@ function dry5(out, W, Z, zn, zg, amt) { const list = out.dry; if (!list) return;
       const lift = on * s01((hi + 0.3) / 0.9) * s01((up - 0.55) / 0.4), wash = Math.max(1 - on, s01(-hi / 0.5)), q = 3 * v;
       /* four coats in turn, each laid amt times its share */
       coat(C, q, DRY.BODY, amt * 0.5 * on * (1 - lift) * s01((s - 0.15) / 0.2)); coat(C, q, DRY.WASH, amt * 0.75 * wash); coat(C, q, DRY.CATCH, amt * 0.7 * lift); coat(C, q, DRY.STRAW, amt * 0.8 * lift * s01((s - DRY.TIP) / 0.15)); } } }
+/* what of the top leaves lies under others is taken away: the top of all of them is drawn into a grid of CELL, and a corner more than HAIR under that top is covered.
+   A top triangle is kept where a corner of it shows or touches a triangle that does, so every shading normal that shows is as before; the rest of the top is left out, and a leaf with no top left goes whole.
+   A kept leaf keeps its walls: under the low lamp they cast the shadows in the grooves, even where a neighbour covers their top edge.
+   What goes lies under the leaves over it and does not show; it only cost triangles. The leaves are the last parts made so far, so the arrays are packed from the first of them */
+const HIDE = { CELL: 0.1, HAIR: 0.03 };
+function hidden5(out, W) { const list = out.tops; if (!list || !list.length) return; const P = out.p, C = out.c, T = out.t, g = HIDE.CELL, n = Math.ceil(W / g) + 1, top = new Float32Array(n * n).fill(-1e9);
+  rasterTop(out, list.map(d => d.part), top, n, g, null);
+  const v0 = list[0].part.from, t0 = list[0].part.tf, parts = out.parts.slice(0, list[0].at), keep = []; let vb = v0, tb = t0, gone = 0;
+  for (const d of list) { const q = out.parts[d.at], o = q.from, vis = new Uint8Array(q.n);
+    for (let i = 0; i < q.n; i++) { const v = 3 * (o + i), k = clamp(Math.floor(P[v + 1] / g), 0, n - 1) * n + clamp(Math.floor(P[v] / g), 0, n - 1); vis[i] = P[v + 2] >= top[k] - HIDE.HAIR ? 1 : 0; }
+    /* and one ring round what shows, so every corner of a triangle that shows keeps all its triangles and its shading normal is as before */
+    for (let f = 0; f < q.nt; f++) { const a = 3 * (q.tf + f), x = T[a] - o, y = T[a + 1] - o, z = T[a + 2] - o; if ((vis[x] | vis[y] | vis[z]) & 1) { vis[x] |= 2; vis[y] |= 2; vis[z] |= 2; } }
+    const dv = vb - o; let nt = 0, nTop = 0;
+    for (let f = 0; f < q.nt; f++) { const a = 3 * (q.tf + f); if (f < d.part.nt && !vis[T[a] - o] && !vis[T[a + 1] - o] && !vis[T[a + 2] - o]) continue;
+      const w = 3 * (tb + nt); T[w] = T[a] + dv; T[w + 1] = T[a + 1] + dv; T[w + 2] = T[a + 2] + dv; nt++; if (f < d.part.nt) nTop++; }
+    if (!nTop) { gone++; continue; }
+    for (let i = 3 * o; i < 3 * (o + q.n); i++) { P[i + 3 * dv] = P[i]; C[i + 3 * dv] = C[i]; }
+    q.from = vb; q.tf = tb; q.nt = nt; d.part.from = vb; d.part.tf = tb; d.part.nt = nTop; d.at = parts.length; parts.push(q); keep.push(d); vb += q.n; tb += nt; }
+  P.length = C.length = 3 * vb; T.length = 3 * tb; out.parts = parts; out.tops = keep; out.hidden = gone; }
 /* one coat: the colour at q moved a share w toward col, in place */
 const coat = (C, q, col, w) => { if (w <= 0) return; C[q] += (col[0] - C[q]) * w; C[q + 1] += (col[1] - C[q + 1]) * w; C[q + 2] += (col[2] - C[q + 2]) * w; };
 /* eases the relief within EDGE of each side into a line along it: the upper envelope there, blurred SMOOTH along the side; amt 0 leaves Z as it is */
@@ -1413,10 +1457,12 @@ STAGES.blade2 = [
   /* Round 4's rim turns each heading the short way, so its hint says so */
   const lead4 = lead.map(s => s.key === 'rim' ? { ...s, hint: 'near the edge blades run along or toward it, never away, each turned the short way; where the grass heads straight in from an edge it parts there, falling away both ways along it' } : s);
   /* listed in the order the build applies them: the ground, the flow, what stands before the grass, the flow round it, the pile, the blades, the mat, its cut, the top leaves laid on the cut mat */
-  const ORDER4 = ['relief', 'wander', 'meander', 'flowers2', 'clear2', 'plants3', 'wrap', 'rim', 'shore', 'mud2', 'hummocks', 'cover', 'herring', 'strays', 'lap', 'comb', 'clean4', 'top4', 'reedClumps'], in4 = list => ORDER4.map(k => list.find(s => s.key === k)).filter(Boolean);
-  STAGES.meadow4 = in4(lead4.concat(tail4));
+  const ORDER4 = ['relief', 'wander', 'meander', 'swaths4', 'flowers2', 'clear2', 'plants3', 'wrap', 'rim', 'shore', 'mud2', 'hummocks', 'cover', 'herring', 'strays', 'lap', 'comb', 'clean4', 'top4', 'reedClumps'], in4 = list => ORDER4.map(k => list.find(s => s.key === k)).filter(Boolean);
+  /* Swaths: broad swaths of grass, each lying its own way, with dark seams between them */
+  const swaths = { key: 'swaths4', name: 'Swaths', unit: '', min: 0, max: 1, step: 0.05, def: 1, hint: 'the grass lies in broad swaths, each turned its own way off the flow, taller in the middle and low at the seams between them; the paint follows, dark in a seam and straw where a swath rolls over', look: [] };
+  STAGES.meadow4 = in4(lead4.concat(tail4, [swaths]));
   const edgeMid = [{ key: 'mud2', name: 'Mud', unit: ' mm', min: 0, max: 8, step: 0.5, def: 3, hint: 'a bare strip along the shore, its width wandering up to this', look: [] }, STAGES.edge.find(s => s.key === 'shore')], reeds = { ...STAGES.edge.find(s => s.key === 'reedClumps'), look: [['rkind2', 'Reeds', ['r3', 'today', 'leaves']], ['rushStems', 'Rushes', 4, 60, 1, 40, ''], ['reedStems', 'Stems', 1, 14, 1, 7, ''], ['reedHeight', 'Height', 4, 16, 0.5, [8, 13], ' mm']] };
-  STAGES.edge2 = lead.concat(edgeMid, tail, [reeds]); STAGES.edge4 = in4(lead4.concat(edgeMid, tail4, [reeds])); }
+  STAGES.edge2 = lead.concat(edgeMid, tail, [reeds]); STAGES.edge4 = in4(lead4.concat(edgeMid, tail4, [reeds, swaths])); }
 const SHAPE = { blade2: [['b2len', 'Length', 3, 14, 0.5, 8, ' mm'], ['b2w', 'Width', 0.9, 1.8, 0.05, 1.35, ' mm'], ['b2h', 'Height', 0.6, 1.0, 0.2, 0.8, ' mm']], blade: [['bladeLen', 'Length', 1, 14, 0.5, 5, ' mm'], ['bladeH', 'Height', 0.4, 4, 0.1, 1.8, ' mm'], ['bladeHW', 'Half width', 0.3, 2, 0.05, 1.0, ' mm']],
   leaf: [['lsize', 'Size', 2, 16, 0.5, 12, ' mm'], ['lwidth', 'Width', 0.6, 6, 0.1, 2.0, ' mm'], ['thick', 'Thickness', 0.4, 1.5, 0.05, 0.45, ' mm']],
   cluster: [['kind', 'Plant', Object.entries(KINDS).map(([k, v]) => [k, v.label])], ['csize', 'Leaf size', 2, 14, 0.5, 7, ' mm'], ['cwidth', 'Leaf width', 0.6, 5, 0.1, 1.4, ' mm'], ['clean', 'Inner lean', 0, 85, 1, 30, '°'], ['carch', 'Arch', 0, 120, 1, 30, '°'], ['ccup', 'Cup', -60, 80, 1, 30, '%'],
