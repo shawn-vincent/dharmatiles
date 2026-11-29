@@ -94,7 +94,7 @@ code { font: 13px var(--f-code); }
   <h2>The plants</h2>
   <p class="note">The Round 3 plants are in One cluster, and in the meadow and the edge scene.</p>
   <ul class="note">
-    <li><b>Tuft</b>: a tussock of lying leaves combed with the meadow&rsquo;s flow over a low hump, with a few slim shoots rising from its heart.</li>
+    <li><b>Tuft</b>: a tussock of lying leaves combed with the meadow&rsquo;s flow over a low hump, with a few slim shoots rising from its heart. In the meadow the shoots arch over with the comb, so they read as its leaves and not as horns.</li>
     <li><b>Rosette</b>: a dandelion-like ring of broad lobed leaves on the ground (7 to 10 in the meadow), with a few young leaves standing in its heart.</li>
     <li><b>Flower</b>: a thin curving stem with leaves at its foot and one of three heads. A <b>daisy</b> is a scalloped button 1.7 to 2.2&nbsp;mm across whose petals are paint. A <b>buttercup</b> is a half-closed gold cup held by five sepals. A <b>spike</b> is small florets set in a spiral up a 2&nbsp;mm spike.</li>
     <li><b>Rushes</b>: a dense bed of round stems rising from a fused dark base in a mud mound, a few with cattail heads, some fallen, with a few strap leaves.</li>
@@ -362,15 +362,16 @@ function strand3(w, L, psi, hw, ht, paint, out, what, tip = P3.TIP, fold = 0, fr
 const LIE_DIP = 1.2;
 function pad3(c0, psi, curl, L, hw, top, ground, paint, out, what, floor = ground, minTop = 0.4, M = 13, step = 0.2) {
   /* M: points across; a narrow leaf needs fewer. step: how far apart its stations are (a lobed outline needs them closer) */
-  const us = [], N = Math.max(8, Math.ceil((L - P3.TIP) / step)); for (let i = 0; i <= N; i++) us.push((L - P3.TIP) * i / N); us.push(L - P3.TIP * 0.5, L);
+  /* its point closes over LEAF_TIP, as a standing leaf's does: closed over one line's length, the point of a lying leaf was as long as it was wide and read close up as a blunt chisel end */
+  const TIP = P3.LEAF_TIP, us = [], N = Math.max(8, Math.ceil((L - TIP) / step)); for (let i = 0; i <= N; i++) us.push((L - TIP) * i / N); us.push(L - TIP * 0.75, L - TIP * 0.5, L - TIP * 0.25, L);
   let c = [c0[0], c0[1]], pu = 0; const rings = [], col = [];
   for (const u of us) { const a = psi + curl * D2R * (u + pu) / (2 * L), d = [Math.cos(a), Math.sin(a)]; c = [c[0] + d[0] * (u - pu), c[1] + d[1] * (u - pu)]; pu = u;
-    const s = u / L, f = u > L - P3.TIP ? Math.max(0.02, (L - u) / P3.TIP) : 1, w = Math.max(P3.MINR, hw(s)) * f, bx = -d[1], by = d[0], tp = [], bt = [], dip = s01((L - u) / LIE_DIP);
+    const s = u / L, f = u > L - TIP ? Math.max(0.02, (L - u) / TIP) : 1, w = Math.max(P3.MINR, hw(s)) * f, bx = -d[1], by = d[0], tp = [], bt = [], dip = s01((L - u) / LIE_DIP);
     for (let k = 0; k < M; k++) { const x = -1 + 2 * k / (M - 1), q = [c[0] + bx * x * w, c[1] + by * x * w], g = ground(q[0], q[1]); tp.push([q[0], q[1], g + Math.max(minTop, top(s, x) * dip)]); col.push(paint(s, x)); bt.push([q[0], q[1], floor(q[0], q[1]) - 0.2]); }
     for (let k = 0; k < M; k++) col.push(C3.deep);
     rings.push(tp.concat(bt.reverse())); }
   const { pos, tris } = ringMesh(rings); col.push(C3.deep, paint(1, 0)); out.add(pos, tris, col, what);
-  out.thinnest(2 * Math.max(P3.MINR, hw((L - P3.TIP) / L)), Math.max(minTop, top((L - P3.TIP) / L, minTop < 0.4 ? 0 : 1) * s01(P3.TIP / LIE_DIP)), what); }
+  out.thinnest(2 * Math.max(P3.MINR, hw((L - TIP) / L)), Math.max(minTop, top((L - TIP) / L, minTop < 0.4 ? 0 : 1) * s01(TIP / LIE_DIP)), what); }
 /* a head turned about an upright axis: prof is [r, h] from the bottom up, closing on the axis */
 function revolve3(c, z, prof, paint, out, what) { const n = 16, rings = prof.map(([r, h]) => { const ring = []; for (let k = 0; k < n; k++) { const g = TAU * k / n; ring.push([c[0] + Math.max(0.01, r) * Math.cos(g), c[1] + Math.max(0.01, r) * Math.sin(g), z + h]); } return ring; });
   const { pos, tris } = ringMesh(rings); out.add(pos, tris, pos.map((q, i) => paint(Math.min(prof.length - 1, Math.floor(i / n)) / (prof.length - 1))), what); }
@@ -420,6 +421,7 @@ function cluster3(P, kind, c, ground, key, out) {
     const tuftPaint = (s, k = 1) => mix(P5.root, mix(mix(mix(P5.root, P5.body, s01(s / 0.25)), P5.crest, 0.85 * s01((s - 0.25) / 0.35)), P5.tip, 0.8 * s01((s - 0.6) / 0.35)), k);
     /* the lying leaves: 1.5 times the count, thin (about 0.55 mm), each lying on the hump, off the heading by a normal draw and bending back to run with the flow over its length; their tops are domed across to the
        surface at their edges (no wall) and come down to it toward the point, so each is a point on the mat; three tiers, each 0.12 mm higher, the lowest darker, so they shingle over one another as the mat's leaves do */
+    /* in the meadow their points stop short of the full straw (0.8 of the paint's way, not all of it): a tussock is the same grass as the mat round it, and painted to full straw it glowed as a yellow fan */
     const nl = Math.round(1.5 * n);
     for (let i = 0; i < nl; i++) { const v = stream(P.seed, 'tuft3-lie', key, i), dev = clamp(v.normal(0, 0.6 * spread), -1.3, 1.3), psi = hd + dev, tier = Math.floor(3 * v()), r0 = 0.25 + 0.55 * v(), back0 = v() < 0.4 ? v.uni(0.5, 1.3) : 0,
         L = v.range(P.len3) * (0.75 + 0.3 * Math.cos(dev)) * (0.65 + 0.7 * v()), W = Math.max(2 * P3.MINR + 0.08, 0.5 * P.wid3 * (1 + 0.1 * v.normal(0, 1))), at = [c[0] + r0 * Math.cos(psi) - back0 * ch, c[1] + r0 * Math.sin(psi) - back0 * sh];
@@ -428,7 +430,7 @@ function cluster3(P, kind, c, ground, key, out) {
       const flowAt = P.combFlow ? (d => Math.atan2(d[1], d[0]))(P.combFlow(at[0] + L * Math.cos(hd), at[1] + L * Math.sin(hd))) : hd, back = Math.atan2(Math.sin(flowAt - psi), Math.cos(flowAt - psi)) * 0.75;
       const Lt = onTile(at, psi, L, back / D2R); if (!Lt) continue;
       pad3(at, psi, back / D2R, Lt, s => W / 2 * (s < 0.2 ? 0.8 + 0.2 * s / 0.2 : 1 - 0.55 * ((s - 0.2) / 0.8) ** 1.2), (s, x) => (0.26 + 0.1 * tier) * (0.5 + 0.5 * s01((1 - s) / 0.45)) * (Math.pow(Math.max(0, 1 - x * x), 0.3) - 0.25 * Math.exp(-((x / 0.3) ** 2)) * (1 - s)),
-        mz, (s, x) => mix(tuftPaint(0.3 + 0.7 * s, 0.8 + 0.1 * tier), P5.body, 0.35 * Math.exp(-((x / 0.3) ** 2))), out, 'tuft leaf', ground, 0.03, 9); }
+        mz, (s, x) => mix(tuftPaint(P.combFlow ? 0.25 + 0.55 * s : 0.3 + 0.7 * s, 0.8 + 0.1 * tier), P5.body, 0.35 * Math.exp(-((x / 0.3) ** 2))), out, 'tuft leaf', ground, 0.03, 9); }
     /* the back of the tussock: alone, every leaf combed one way left its upstream end a dark cut wall under a sheaf of shoots, a broom and not a tussock. So 8 to 11 short leaves (1 to 1.9 mm, a little narrower) leave the crown backward and to the sides
        (within 75 degrees of straight upstream) and lie over the hump's upstream edge onto the ground, so the tussock is rounded at its root; darker, as the underside of a tussock is; their own stream */
     { const bk = stream(P.seed, 'tuft3-back', key), nb = 8 + Math.floor(4 * bk());
@@ -438,20 +440,21 @@ function cluster3(P, kind, c, ground, key, out) {
     /* the standing leaves: a loose sheaf of 3 to 6 grass shoots (more, and from across the table the tuft read as an agave of spikes on the lawn) rising out of the heart, each one line thick, 0.47 to 0.52 mm across and lightly folded down its midrib (narrowing to a long point), long for their width,
        of several heights (0.6 to 1 of the leaf length), each leaning out the way it stands from the heart (pulled a little toward the heading) 5 to 15 degrees at the root and 30 at its point. Why upright: a standing part reaches at most REACH from its foot, so one that leans far must be short,
        and a short blade one line thick reads as a horn or an agave's wedge; upright, it can be long and slim */
-    /* in the meadow only 2 or 3 (from the tuft's own stream): a shoot is a line thick however it is drawn, and close up four or more bright ones stood out of the lawn as horns */
+    /* in the meadow only 2 or 3 (from the tuft's own stream): a shoot is a line thick however it is drawn, and close up four or more bright ones stood out of the lawn as horns.
+       There they also arch over with the comb (18 to 28 degrees at the root, out to the most a part may lean, pulled three times harder toward the heading) and are painted a little darker than alone (a shoot's fold catches the lamp, and painted as the lying leaves are they shone as yellow sabres), so the standing rule keeps them short and they read as the tussock's leaves bending over, not dark horns standing up */
     const ns = P.combFlow ? 2 + Math.floor(2 * stream(P.seed, 'tuft3-shoots', key)()) : Math.round(clamp(0.12 * n, 3, 6));
     /* each leans out the way it stands from the heart, pulled toward the heading by a little more than that, so the sheaf leans with the comb: turned all about the heading, the sheaf lay in one plane and read from low as a dark flag */
-    for (let i = 0; i < ns; i++) { const v = stream(P.seed, 'tuft3-stand', key, i), jit = clamp(v.normal(0, 0.25), -0.6, 0.6), r = 0.4 * Math.sqrt(v()), a0 = TAU * (i + 0.5 * v()) / ns, psi = Math.atan2(Math.sin(a0) + 1.1 * Math.sin(hd), Math.cos(a0) + 1.1 * Math.cos(hd)) + jit, q = [c[0] + r * Math.cos(a0), c[1] + r * Math.sin(a0)], at = [q[0], q[1], low(q, 0.5) - P3.SINK],
-        l0 = 5 + 10 * v(), lf = s => l0 + (30 - l0) * s01(s / 0.9), LL0 = fit3(v.range(P.len3) * tall * v.uni(0.6, 1.0) + z - at[2], lf, 2 * P3.MINR), W = v.uni(0.47, 0.52), LL = Math.min(LL0, onTile(at, psi, 0.77 * LL0) / 0.77); /* a standing leaf leans at most 50 degrees, so it reaches out at most 0.77 of its length: cut to stay over the tile; and no further than REACH from its foot */
+    for (let i = 0; i < ns; i++) { const v = stream(P.seed, 'tuft3-stand', key, i), jit = clamp(v.normal(0, 0.25), -0.6, 0.6), r = 0.4 * Math.sqrt(v()), a0 = TAU * (i + 0.5 * v()) / ns, pull = P.combFlow ? 3 : 1.1, psi = Math.atan2(Math.sin(a0) + pull * Math.sin(hd), Math.cos(a0) + pull * Math.cos(hd)) + jit, q = [c[0] + r * Math.cos(a0), c[1] + r * Math.sin(a0)], at = [q[0], q[1], low(q, 0.5) - P3.SINK],
+        l0 = (P.combFlow ? 18 : 5) + 10 * v(), lf = s => l0 + ((P.combFlow ? P3.MAXLEAN : 30) - l0) * s01(s / 0.9), LL0 = fit3(v.range(P.len3) * tall * v.uni(0.6, 1.0) + z - at[2], lf, 2 * P3.MINR), W = v.uni(0.47, 0.52), LL = Math.min(LL0, onTile(at, psi, 0.77 * LL0) / 0.77); /* a standing leaf leans at most 50 degrees, so it reaches out at most 0.77 of its length: cut to stay over the tile; and no further than REACH from its foot */
       if (LL < 1.2) continue;
-      strand3(way3(at, psi, LL, lf), LL, psi, u => { const s = u / LL, e = 1 - P3.LEAF_TIP / LL; return W / 2 + (P3.MINR - W / 2) * clamp((s - 0.12) / Math.max(1e-6, e - 0.12), 0, 1) ** 0.8; }, () => P3.MINR, s => tuftPaint(0.1 + 0.65 * s, 0.8), out, 'tuft leaf', P3.LEAF_TIP, 0.3); } }
+      strand3(way3(at, psi, LL, lf), LL, psi, u => { const s = u / LL, e = 1 - P3.LEAF_TIP / LL; return W / 2 + (P3.MINR - W / 2) * clamp((s - 0.12) / Math.max(1e-6, e - 0.12), 0, 1) ** 0.8; }, () => P3.MINR, s => tuftPaint(0.1 + 0.65 * s, P.combFlow ? 0.7 : 0.8), out, 'tuft leaf', P3.LEAF_TIP, 0.3); } }
   if (kind === 'rosette3') {
     /* a dandelion or a plantain growing in the ground: a dark crown sunk a little, an outer whorl of broad leaves that rise from it and arch down to lie on the ground (every other one shorter), and an inner whorl of young leaves standing up out of the heart; lobes cut soft scallops (none: a plantain) */
     const lobes = Math.round(P.lobes), zl = low(c, 0.9);
     /* the crown: a low dark dome, lower than the leaves' roots round it, so the heart reads as a hollow the leaves grow out of */
     revolve3(c, zl - 0.2, [[0.9, 0], [0.85, 0.25 + z - zl], [0.6, 0.38 + z - zl], [0.01, 0.45 + z - zl]], s => mix(C3.deep, [0.13, 0.22, 0.06], s), out, 'rosette');
-    /* the leaf's colour: deep at the heart, a rich green body, a pale midrib, darker toward its edge */
-    const leafPaint = (s, x) => { let k = mix(C3.deep, [0.14, 0.32, 0.13], s01(s / 0.3)); k = mix(k, [0.46, 0.56, 0.16], 0.6 * s01((s - 0.35) / 0.5)); k = mix(k, [0.70, 0.72, 0.42], 0.75 * Math.exp(-((x / 0.13) ** 2)) * s01(s / 0.2) * (1 - 0.5 * s)); return mix(k, C3.deep, 0.45 * x * x); };
+    /* the leaf's colour: deep at the heart, a dark olive body warming to the grass's yellow-green toward the point, a faint pale midrib, darker toward its edge: in the grass's own range, so it reads as a weed in the lawn and not as a plastic succulent set on it */
+    const leafPaint = (s, x) => { let k = mix(C3.deep, [0.12, 0.27, 0.10], s01(s / 0.3)); k = mix(k, [0.50, 0.56, 0.17], 0.6 * s01((s - 0.35) / 0.5)); k = mix(k, [0.66, 0.66, 0.38], 0.45 * Math.exp(-((x / 0.13) ** 2)) * s01(s / 0.2) * (1 - 0.5 * s)); return mix(k, C3.deep, 0.5 * x * x); };
     for (let i = 0; i < n; i++) { const v = stream(P.seed, 'rosette3', key, i), psi = (fan >= TAU - 1e-6 ? head + TAU * i / n : turn(i, n)) + jit * v.normal(0, 0.12), L = v.range(P.len3) * (i % 2 ? 1 - 0.25 * fo : 1), W = P.wid3 * (1 + 0.12 * jit * v.normal(0, 1));
       /* lobes are soft scallops (a smooth wave in the outline, deepest a third of the way between two crowns), never saw teeth */
       const hw = s => { const o = W / 2 * (s < 0.6 ? 0.4 + 0.6 * Math.sin(Math.PI / 2 * s / 0.6) : Math.sqrt(Math.max(0, 1 - ((s - 0.6) / 0.4) ** 2))), f = s * lobes / 0.7, t = lobes > 0 ? s01((s - 0.1) / 0.08) * s01((0.85 - s) / 0.08) * (0.5 - 0.5 * Math.cos(TAU * f)) ** 0.6 : 1; return o * (lobes > 0 ? 0.55 + 0.45 * t : 1); };
@@ -474,7 +477,7 @@ function cluster3(P, kind, c, ground, key, out) {
     /* a buttercup's head is tilted at most FLOWER3.cup.tilt degrees (0: level), all of a meadow's the same way give or take 20 (toward the table's near side). Level, as now: tilted 8 to 13 toward the player its five-petal face was the loudest thing in the meadow. Its own stream.
        What holds it: a face under the head leans at most its own slope plus the tilt, so the bowl's slopes are drawn that much steeper. A daisy stays level: tilted, its cone had to be so much steeper that it read as a tulip */
     const tl = stream(P.seed, 'tilt3', key), tau = bloom === 'cup' ? tl.uni(0, 1) * FLOWER3.cup.tilt : 0, phi = Math.atan2(-1.25, -0.55) + tl.normal(0, 0.35), z1 = (HR - 0.3) / CONE;
-    const H = Math.max(bloom === 'daisy' ? 2 : 0, base.range(P.fl3) * B.tall), lean = Math.abs(6 * jit * base.normal(0, 1)), psi = base.uni(0, TAU), zl = low(c, 0.5), L = H - (bloom === 'spike' ? B.head : z1 + B.top) + z - zl + P3.SINK;
+    const H = Math.max(bloom === 'daisy' ? (P.headScale ? 1.6 : 2) : 0, base.range(P.fl3) * B.tall), lean = Math.abs(6 * jit * base.normal(0, 1)), psi = base.uni(0, TAU), zl = low(c, 0.5), L = H - (bloom === 'spike' ? B.head : z1 + B.top) + z - zl + P3.SINK;
     /* the stem curves: it leaves the ground leaning (6 to 20 degrees, from the plant's own stream) and comes up to the drawn lean under its head, so it reads as a growing stalk and not a post */
     const bow = jit * base.uni(6, 20), w = way3([c[0], c[1], zl - P3.SINK], psi, L, s => lean + bow * (1 - s01(s / 0.85)));
     /* the stem: 0.5 mm at its foot to 0.46 at the head, just over one line, the thinnest a free stem 3 to 5 mm tall holds upright; painted a lighter green than the leaves' roots, so in shade it still reads as a stem */
@@ -532,10 +535,11 @@ function cluster3(P, kind, c, ground, key, out) {
        leaving it at 15 to 35 degrees and bending out to 50, lance-shaped (narrow at the root, widest a third of the way, then a long point), so the foot is a loose spray of leaves of several lengths and not a collar of equal spikes; and one small leaf up the stem leaning out 35 to 50 degrees */
     const leafPaint = s => mix(mix(C3.deep, C3.leaf, s01(s / 0.35)), C3.light, 0.45 * s01((s - 0.5) / 0.5)), nfl = 3 + Math.floor(3 * stream(P.seed, 'flowerleaves3', key)());
     /* a daisy sits low in its own rosette, as a lawn daisy does: a ring of 6 to 8 leaves arching up out of its foot (12 to 22 degrees at the root, 46 by nine tenths of the way), each its own length so its point stands
-       just under the petals' rim (0.15 to 0.6 mm under it), so from the side the head's cone is hidden among leaves and the petals sit on them, not a lampshade on a post; and two or three short leaves lying between them */
-    if (bloom === 'daisy') { const T = w(L - 0.3).p, rim = T[2] + (HR - 0.3) / CONE, dv = stream(P.seed, 'daisyring3', key), nr = 6 + Math.floor(3 * dv()), a0 = dv.uni(0, TAU);
+       just under the petals' rim (0.15 to 0.6 mm under it), so from the side the head's cone is hidden among leaves and the petals sit on them, not a lampshade on a post; and two or three short leaves lying between them.
+       In the meadow (a head drawn smaller) the head stands at least 1.6 mm (not 2) so the grass hides its cone and stem, and the ring is only 3 or 4 leaves, their points a further 0.4 mm down: a full ring there stood round each head as a cabbage */
+    if (bloom === 'daisy') { const T = w(L - 0.3).p, rim = T[2] + (HR - 0.3) / CONE, dv = stream(P.seed, 'daisyring3', key), nr = (P.headScale ? 3 : 6) + Math.floor((P.headScale ? 2 : 3) * dv()), a0 = dv.uni(0, TAU);
       for (let i = 0; i < nr; i++) { const v = stream(P.seed, 'daisyleaf3', key, i), a = a0 + TAU * (i + 0.25 * jit * v.normal(0, 1)) / nr, l0 = v.uni(12, 22), q = [c[0] + 0.18 * Math.cos(a), c[1] + 0.18 * Math.sin(a)], at = [q[0], q[1], low(q, 0.3) - P3.SINK], lf = s => l0 + (46 - l0) * s01(s / 0.9);
-        let cs = 0; for (let k = 0; k < 20; k++) cs += Math.cos(lf((k + 0.5) / 20) * D2R) / 20; const Wl = v.uni(0.66, 0.84), LL = fit3((rim - at[2] - v.uni(0.15, 0.6)) / cs, lf, 2 * P3.MINR);
+        let cs = 0; for (let k = 0; k < 20; k++) cs += Math.cos(lf((k + 0.5) / 20) * D2R) / 20; const Wl = v.uni(0.66, 0.84), LL = fit3((rim - at[2] - v.uni(0.15, 0.6) - (P.headScale ? 0.4 : 0)) / cs, lf, 2 * P3.MINR);
         const Lr = Math.min(LL, onTile(at, a, 0.77 * LL) / 0.77); if (Lr < 1.2) continue;
         strand3(way3(at, a, Lr, lf), Lr, a, u => { const s = u / Lr; return Math.max(P3.MINR, Wl / 2 * (s < 0.3 ? 0.6 + 0.4 * Math.sin(Math.PI / 2 * s / 0.3) : 1 - 0.55 * ((s - 0.3) / 0.7) ** 1.1)); }, () => P3.MINR, leafPaint, out, 'flower leaf', P3.LEAF_TIP, 0.9); } }
     for (let i = 0; i < (bloom === 'daisy' ? Math.min(nfl, 3) : nfl); i++) { const v = stream(P.seed, 'flowerleaf3', key, i), a = psi + TAU * (i + 0.3 * jit * v.normal(0, 1)) / nfl, lies = v() < 0.5, Ll = v.uni(1.6, 2.8), Wl = v.uni(0.6, 0.8), l0 = v.uni(15, 35), cu = v.normal(0, 25) * jit, q = [c[0] + 0.15 * Math.cos(a), c[1] + 0.15 * Math.sin(a)], at = [q[0], q[1], low(q, 0.3) - P3.SINK], lf = s => l0 + (P3.MAXLEAN - l0) * s01(s / 0.9), LL = fit3(Ll + z - at[2], lf, 2 * P3.MINR);
@@ -545,12 +549,12 @@ function cluster3(P, kind, c, ground, key, out) {
       strand3(way3(w(us).p, a, Ls, s => 35 + 15 * s), Ls, a, strap3(0.55, Ls, 0.3), () => P3.MINR, s => leafPaint(0.4 + 0.6 * s), out, 'flower leaf', P3.LEAF_TIP); } }
   if (kind === 'fern3') {
     /* a fern seen from above, as a tabletop is: fronds that lie, since a frond that stands must hold its pinnae up at 40 degrees and reads as a fir twig. Each frond rises from a dark crown to 0.7 mm a quarter of the way out and arches down to the ground at its point,
-       domed across to the ground at its edge (no wall) with a dark crease down its rachis; its outline is cut into pinnae 1.1 mm apart, each a lobe with a narrow notch either side (one line of rachis left between), longest a third of the way out and shorter to the tip,
+       domed across to the ground at its edge (no wall) with a dark crease down its rachis; its outline is cut into pinnae 1.1 mm apart, each a rounded lobe (an ellipse's end, so the edge reads as a row of leaflets and not as saw teeth) with a narrow notch either side (one line of rachis left between), longest a third of the way out and shorter to the tip,
        so it reads as a fern's feather lying on the grass. Fronds turn round the crown and curl a little, each its own length and curl from its own stream */
     const zl = low(c, 0.6);
     revolve3(c, zl - 0.2, [[0.6, 0], [0.55, 0.25 + z - zl], [0.35, 0.4 + z - zl], [0.01, 0.45 + z - zl]], s => mix(C3.deep, [0.10, 0.20, 0.06], s), out, 'frond');
     for (let i = 0; i < n; i++) { const v = stream(P.seed, 'frond3', key, i), psi = turn(i, n) + jit * v.normal(0, 0.15), L = v.range(P.len3) * (0.6 + 0.4 * v()), W = v.uni(1.7, 2.2), cu = jit * v.normal(0, 30), ph = v();
-      const env = s => W / 2 * (s < 0.3 ? 0.55 + 0.45 * s / 0.3 : 1 - 0.8 * (s - 0.3) / 0.7), lobe = s => { if (s < 0.1) return 0; const f = ((s * L / 1.1 + ph) % 1 + 1) % 1; return Math.sqrt(clamp(1 - Math.abs(f - 0.5) / 0.45, 0, 1)); };
+      const env = s => W / 2 * (s < 0.3 ? 0.55 + 0.45 * s / 0.3 : 1 - 0.8 * (s - 0.3) / 0.7), lobe = s => { if (s < 0.1) return 0; const f = ((s * L / 1.1 + ph) % 1 + 1) % 1; return Math.sqrt(clamp(1 - ((f - 0.5) / 0.45) ** 2, 0, 1)); };
       const arch = s => s < 0.25 ? 0.5 + 0.5 * Math.sin(Math.PI / 2 * s / 0.25) : 1 - Math.pow((s - 0.25) / 0.75, 1.3);
       const hw = s => P3.MINR + Math.max(0, env(s) - P3.MINR) * lobe(s);
       /* the top is the whole frond's dome, cut by the lobes' outline (x measured against the frond's full width, not the lobe's), so the pinnae are one surface notched, not a string of beads */
@@ -568,8 +572,8 @@ function cluster3(P, kind, c, ground, key, out) {
     revolve3(c, crownZ - P3.SINK, [[RC0, 0], [RC0, z - crownZ + P3.SINK], [0.5 * (RC0 + RC1), z - crownZ + P3.SINK + 0.5 * HB], [RC1, zt - crownZ + P3.SINK], [0.01, zt - crownZ + P3.SINK + 0.3]], s => mix(C3.rushCrown, [0.30, 0.22, 0.11], s01(s / 0.8)), out, 'rush');
     const squash = 0.8;
     for (let i = 0; i < nOwn; i++) { const v = stream(P.seed, 'rush3', key, i), rr = RS * Math.sqrt(v()), a0 = v.uni(0, TAU), lx = rr * Math.cos(a0), ly = squash * rr * Math.sin(a0), q = [c[0] + lx * Math.cos(head) - ly * Math.sin(head), c[1] + lx * Math.sin(head) + ly * Math.cos(head)], zb = low(q, 0.4), at = [q[0], q[1], zb - P3.SINK], psi = Math.atan2(q[1] - c[1], q[0] - c[0]) + jit * v.normal(0, 0.3);
-      /* in the base it rises straight, easing into its lean over the base's last 0.8 mm (so it moves out at most 0.07 mm, still in the base); from the base's top it leans a little more the further out it stands (to 16 degrees) and bends 3 to 10 further out as it rises, and the whole clump leans by tilt; every draw is made whatever the stem becomes */
-      const out1 = rr / RS, l0 = Math.max(0, 2 + 22 * fo * out1 ** 1.2 + 2 * jit * v.normal(0, 1) + tilt * Math.cos(psi - tdir)), bendU = v.uni(3, 10) * fo, tall = 0.35 + 0.8 * Math.pow(v(), 1.5), stout = v() < 0.15, r0 = stout ? v.uni(0.29, 0.31) : v.uni(0.25, 0.27), dead = v() < 0.2, headU = v(), hl = v.uni(2.5, 3.5), RH = v.uni(0.5, 0.55), spikeL = v.uni(1.0, 1.6);
+      /* in the base it rises straight, easing into its lean over the base's last 0.8 mm (so it moves out at most 0.07 mm, still in the base); from the base's top it leans a little more the further out it stands (to 15 degrees) and bends 2 to 6 further out as it rises (a rush bed stands upright as a sheaf: fanned wider, to 24 degrees and 10 more, it read from across the table as an agave's rosette of spikes), and the whole clump leans by tilt; every draw is made whatever the stem becomes */
+      const out1 = rr / RS, l0 = Math.max(0, 2 + 13 * fo * out1 ** 1.2 + 2 * jit * v.normal(0, 1) + tilt * Math.cos(psi - tdir)), bendU = v.uni(2, 6) * fo, tall = 0.35 + 0.8 * Math.pow(v(), 1.5), stout = v() < 0.15, r0 = stout ? v.uni(0.29, 0.31) : v.uni(0.25, 0.27), dead = v() < 0.2, headU = v(), hl = v.uni(2.5, 3.5), RH = v.uni(0.5, 0.55), spikeL = v.uni(1.0, 1.6);
       const l1 = Math.min(P3.MAXLEAN, l0 + bendU * (0.4 + out1)), lfree = s => l0 * (0.3 + 0.7 * s01(s / 0.15)) + (l1 - l0) * s * s, ub = zt - at[2], Lf = fit3(v.range(P.reedHeight) * hScale * tall - HB, lfree, 2 * r0);
       if (Lf < 1) continue; const L = ub + Lf, lf = s => s * L < ub ? 0.3 * l0 * s01((s * L - ub + 0.8) / 0.8) : lfree((s * L - ub) / Lf);
       /* thin: r0 (0.5 to 0.54 mm, the stoutest 0.6) through the base and the lower half of what stands free (what holds it up), down to one line by 0.8 of its height and one line on to its point, which closes over 1.3 mm, long and fine */
@@ -607,14 +611,14 @@ function cluster3(P, kind, c, ground, key, out) {
     const mz = (x, y) => { const dx = x - c[0], dy = y - c[1], t = Math.atan2(dy, dx), r = Math.hypot(dx, dy) / MR / (1 + 0.15 * Math.sin(3 * t + rag[0]) + 0.1 * Math.sin(5 * t + rag[1])); return ground(x, y) + (r < 1 ? MH * s01(1 - r) ** 0.7 : 0); };
     const sedgePaint = (s, k = 1) => mix(C3.deep, mix(mix(C3.deep, [0.44, 0.58, 0.18], s01(s / 0.25)), [0.80, 0.76, 0.40], 0.8 * s01((s - 0.5) / 0.45)), k);
     /* the lying leaves: as many as the plant's count, rooted round the heart, 0.7 to 0.85 mm wide and 0.6 to 1.1 of the drawn length (a leaf not on the flopped side three quarters of that), curling as they go, their tops domed across to the ground at the edge and coming down to it at the point; three tiers, the lower darker */
-    const nl = n, ns = Math.round(0.4 * n);
+    const nl = n, ns = Math.round(0.25 * n);
     /* a tussock flops: two thirds of the lying leaves fall toward one side (its own, drawn), and all of them sweep the same way round as they go (by 20 to 60 degrees), so it reads as a mop of leaves that have fallen over, not a star */
     const flop = hab.uni(0, TAU), sweep = hab() < 0.5 ? -1 : 1;
     for (let i = 0; i < nl; i++) { const v = stream(P.seed, 'sedge3-lie', key, i), toFlop = v() < 0.67, psi = toFlop ? flop + v.normal(0, 0.9) : head + i * 2.399963 + jit * v.normal(0, 0.25), tier = Math.floor(3 * v()), r0 = 0.2 + 0.5 * v(), L = v.range(P.len3) * sScale * v.uni(0.6, 1.1) * (toFlop ? 1 : 0.75), W = v.uni(0.7, 0.85), cu = sweep * v.uni(20, 60) * jit * 2, at = [c[0] + r0 * Math.cos(psi), c[1] + r0 * Math.sin(psi)];
       const Lt = onTile(at, psi, L, cu); if (!Lt) continue;
       pad3(at, psi, cu, Lt, s => W / 2 * (s < 0.15 ? 0.8 + 0.2 * s / 0.15 : 1 - 0.55 * ((s - 0.15) / 0.85) ** 1.1), (s, x) => (0.3 + 0.1 * tier) * (0.3 + 0.7 * s01((1 - s) / 0.35)) * (Math.pow(Math.max(0, 1 - x * x), 0.3) - 0.25 * Math.exp(-((x / 0.3) ** 2)) * (1 - s)),
         mz, (s, x) => mix(sedgePaint(0.25 + 0.75 * s, 0.75 + 0.12 * tier), C3.deep, 0.3 * Math.exp(-((x / 0.3) ** 2))), out, 'sedge leaf', ground, 0.03, 9); }
-    /* the fountain: 0.4 of the count, slim leaves lightly keeled down the midrib (0.5 to 0.58 mm across, one line thick, narrowing the whole way to a long point), from 0.45 to 0.9 of the drawn length so the tussock is ragged; the inner ones rise at about 6 degrees and the outer 20, each leaning on to 32 by half to nine tenths of its length.
+    /* the fountain: a quarter of the count (with more, from across the table the upright keeled leaves read as an agave's spikes), slim leaves lightly keeled down the midrib (0.5 to 0.58 mm across, one line thick, narrowing the whole way to a long point), from 0.45 to 0.9 of the drawn length so the tussock is ragged; the inner ones rise at about 6 degrees and the outer 20, each leaning on to 32 by half to nine tenths of its length.
        Why so upright: a standing part reaches at most REACH from its foot, so leaves that arched to 50 degrees were cut short, and short wide keeled leaves read as an agave; upright they stay long and slim, and the skirt does the spreading */
     /* the fountain leans with the flop too (each pulled toward that side by nine tenths of its own way out of the heart), so it reads as a tussock blown over and not as a star of spikes round its heart, an agave */
     for (let i = 0; i < ns; i++) { const v = stream(P.seed, 'sedge3', key, i), rel = Math.sqrt((i + 0.5) / ns), a0 = head + i * 2.399963, psi = Math.atan2(Math.sin(a0) + 0.9 * Math.sin(flop), Math.cos(a0) + 0.9 * Math.cos(flop)) + jit * v.normal(0, 0.2), r = 0.6 * rel * sScale, q = [c[0] + r * Math.cos(psi), c[1] + r * Math.sin(psi)], zb = low(q, 0.5), at = [q[0], q[1], zb - P3.SINK];
@@ -1018,9 +1022,9 @@ function meadow2(S, out, withEdge) {
     const cs = []; for (const p of cand) { if (cs.length >= S.reedClumps) break; if (cs.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) >= R.SEP)) cs.push(p); }
     const rk = { r3: 'reeds3', leaves: 'reeds', today: 'treeds' }[S.rkind2]; cs.forEach((p, i) => rk === 'reeds3' && i % 2 === 1 ? cluster({ ...S, ...KIND_LOOK.sedge3, tileW: W }, 'sedge3', p, ground, 2000 + i, out) : cluster(rk === 'reeds3' ? { ...S, ...KIND_LOOK.reeds3, count: S.rushStems, tileW: W } : { ...S, count: S.reedStems, fan: 360, fountain: 1, jitter: 1, leaf: REED_LEAF(S) }, rk, p, ground, 2000 + i, out)); reedN = cs.length; }
   /* the ground as drawn: earth, mud by the water, and the thatch's dark mat where the pile rises */
-  /* bare earth is painted as a painter does soil, in the reference's ochre (its median under the lights about #7D6138, its grit a pale tan): a mottle of darker and lighter earth, a fine speckle of pale grit, and a damp shade under the grass's edge, so it reads as soil and not as a smooth brown floor */
+  /* bare earth is painted as a painter does soil, in the reference's ochre (its median under the lights about #7D6138, its grit a pale tan): a mottle of darker and lighter earth, a sparse, soft speckle of pale grit (denser and brighter, the speckles read close up as a camouflage of pale blotches), and a damp shade under the grass's edge, so it reads as soil and not as a smooth brown floor */
   const mottle = noise(S.seed, 'earth-mottle', 1.1), speck = noise(S.seed, 'earth-speck', 0.22);
-  const earth = (x, y) => { let k = mix([0.53, 0.41, 0.25], [0.38, 0.28, 0.16], s01(0.5 + 0.3 * mottle(x, y))); const sp = speck(x, y); k = sp > 0.6 ? mix(k, [0.70, 0.62, 0.45], 0.8 * s01((sp - 0.6) / 0.7)) : sp < -1.1 ? mix(k, [0.26, 0.19, 0.12], 0.8 * s01((-1.1 - sp) / 0.7)) : k;
+  const earth = (x, y) => { let k = mix([0.53, 0.41, 0.25], [0.38, 0.28, 0.16], s01(0.5 + 0.3 * mottle(x, y))); const sp = speck(x, y); k = sp > 1.0 ? mix(k, [0.66, 0.58, 0.42], 0.6 * s01((sp - 1.0) / 0.6)) : sp < -1.1 ? mix(k, [0.26, 0.19, 0.12], 0.8 * s01((-1.1 - sp) / 0.7)) : k;
     return mix(k, [0.27, 0.20, 0.12], 0.6 * s01(1 - at(soilDepth, x, y) / 1.2)); };
   const tint = (x, y) => { const th = thatch(x, y), base = mix(earth(x, y), PAINT.mud, wet(x, y) ? 0.6 : 0); return th > 0.02 ? mix(base, P2.thatch, s01(th / 0.25)) : base; };
   /* Round 4: the blades are combed into the mat (a height field over the thatch) instead of laid as separate solids */
@@ -1368,7 +1372,9 @@ function groundObjects(info) { const F = info.field, W = info.W, st = F ? F.g : 
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(n * n > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : idx); g.computeVertexNormals();
   const out = [new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }))];
   /* the tile's sides, down to the bed */
-  const side = []; for (let i = 0; i + 1 < n; i++) for (const [ax, fixed] of [[0, 0], [0, W], [1, 0], [1, W]]) { const p = t => ax === 0 ? [t, fixed] : [fixed, t], a = p(i * st), b = p((i + 1) * st), za = surf(...a), zb = surf(...b); side.push(...a, 0, ...b, 0, ...b, zb, ...a, 0, ...b, zb, ...a, za); }
+  /* where the water stands over the ground the side rises to the water's level, so the water ends flush with a clean cut side as a poured tile's does, not as a sheet hanging over the edge in a glass box */
+  const sideZ = info.water ? (x, y) => Math.max(surf(x, y), STANDIN.calm) : surf;
+  const side = []; for (let i = 0; i + 1 < n; i++) for (const [ax, fixed] of [[0, 0], [0, W], [1, 0], [1, W]]) { const p = t => ax === 0 ? [t, fixed] : [fixed, t], a = p(i * st), b = p((i + 1) * st), za = sideZ(...a), zb = sideZ(...b); side.push(...a, 0, ...b, 0, ...b, zb, ...a, 0, ...b, zb, ...a, za); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(side, 3)); sg.computeVertexNormals(); out.push(new THREE.Mesh(sg, new THREE.MeshLambertMaterial({ color: 0x2a2c2e, side: THREE.DoubleSide })));
   if (info.water) { const wg = new THREE.PlaneGeometry(W, W); wg.translate(W / 2, W / 2, STANDIN.calm); out.push(new THREE.Mesh(wg, new THREE.MeshPhongMaterial({ color: 0x3d7f95, transparent: true, opacity: 0.72, shininess: 60 }))); out[out.length - 1].userData.flat = true; }
   return out; }
