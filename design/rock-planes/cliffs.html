@@ -2334,8 +2334,10 @@ function surfaceWall(w, seed) {
         const uv = ids.map(i => [dot(sub(P[i], o), e1), dot(sub(P[i], o), e2)]); let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity; for (const [u, v] of uv) { u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
         const inPoly2 = (u, v) => { for (let q = 0; q < uv.length; q++) { const a = uv[q], b = uv[(q + 1) % uv.length], c = (b[0] - a[0]) * (v - a[1]) - (b[1] - a[1]) * (u - a[0]), l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (c < 0.1 * l) return false; } return true; };
         const r0 = j => rnd(si, 77713, li, j), su = r0(0) * gS, sv = r0(1) * gS;
-        for (let u = u0 + su; u <= u1; u += gS) for (let v = v0 + sv; v <= v1; v += gS) { if (!inPoly2(u, v)) continue; const p = add(o, add(mul(e1, u), mul(e2, v))); if (inCut(p)) continue; { const R_ = FLAKE.room; if (inCut(add(p, mul(e1, R_))) || inCut(sub(p, mul(e1, R_))) || inCut(add(p, mul(e2, R_))) || inCut(sub(p, mul(e2, R_)))) continue; }   /* a pit where a patch is bare, not at a scar's edge */
+        for (let u = u0 + su; u <= u1; u += gS) for (let v = v0 + sv; v <= v1; v += gS) { if (!inPoly2(u, v)) continue; const p = add(o, add(mul(e1, u), mul(e2, v))); if (inCut(p)) continue;
+          /* (seen, asked before the patch's room: it is the cheaper to ask, and either alone refuses the place) */
           const q = add(p, mul(n, 2 * OFF)); if (q[2] < OFF) continue; let hid = false; for (let q2 = 0; q2 < nbF.length; q2++) if (hidden(k, nbF[q2], q)) { hid = true; break; } if (hid) continue;
+          { const R_ = FLAKE.room; if (inCut(add(p, mul(e1, R_))) || inCut(sub(p, mul(e1, R_))) || inCut(add(p, mul(e2, R_))) || inCut(sub(p, mul(e2, R_)))) continue; }   /* a pit where a patch is bare, not at a scar's edge */
           nTried++; const r = j => rnd(si, 77717, li, Math.round(u * 1000), Math.round(v * 1000), j), a = TWO_PI * r(50), dir = add(mul(e1, Math.cos(a)), mul(e2, Math.sin(a)));
           { const C = strike(p, dir, k, [0, 0, 0], r, FLAKE.pit, null, true); if (C) { keepScar(C); nScars++; nPits++; } } } });
     }
@@ -2401,7 +2403,7 @@ function surfaceWall(w, seed) {
     /* the corners, welded by place too: where four planes meet (two cutters of a crack share a plane, and their sides meet it on one line) two
        triples name one corner */
     /* (the corners by place: a table of chains, a corner joining the end of its cell's chain; two cells that fall on one chain only make it longer) */
-    const V = [], WT = 2e-5, WQ = 1 / WT, WSIZE = 32768, WMASK = WSIZE - 1, whead = new Int32Array(WSIZE).fill(-1), wtail = new Int32Array(WSIZE), wnext = [], weld = x => { const H = WQ / 2, x0 = x[0], x1 = x[1], x2 = x[2], qx = Math.floor(x0 * H), qy = Math.floor(x1 * H), qz = Math.floor(x2 * H);   /* cells of 2 WT: the box x +- WT reaches at most two each way */
+    const V = [], WT = 2e-5, WQ = 1 / WT, WSIZE = (() => { let n = 1024; const want = 4 * (P.length + 12 * cutters.length); while (n < want && n < 65536) n *= 2; return n; })(), WMASK = WSIZE - 1, whead = new Int32Array(WSIZE).fill(-1), wtail = new Int32Array(WSIZE), wnext = [], weld = x => { const H = WQ / 2, x0 = x[0], x1 = x[1], x2 = x[2], qx = Math.floor(x0 * H), qy = Math.floor(x1 * H), qz = Math.floor(x2 * H);   /* cells of 2 WT: the box x +- WT reaches at most two each way */
       const ax = Math.floor((x0 - WT) * H) - qx, bx = Math.floor((x0 + WT) * H) - qx, ay = Math.floor((x1 - WT) * H) - qy, by = Math.floor((x1 + WT) * H) - qy, az = Math.floor((x2 - WT) * H) - qz, bz = Math.floor((x2 + WT) * H) - qz;
       for (let a = ax; a <= bx; a++) for (let b = ay; b <= by; b++) for (let c = az; c <= bz; c++) { for (let i = whead[(Math.imul(qx + a, 73856093) ^ Math.imul(qy + b, 19349663) ^ Math.imul(qz + c, 83492791)) & WMASK]; i >= 0; i = wnext[i]) { const y = V[i]; if (Math.abs(y[0] - x0) < WT && Math.abs(y[1] - x1) < WT && Math.abs(y[2] - x2) < WT) return i; } }
       const n_ = V.length, k_ = (Math.imul(qx, 73856093) ^ Math.imul(qy, 19349663) ^ Math.imul(qz, 83492791)) & WMASK; V.push(x); wnext.push(-1); if (whead[k_] < 0) whead[k_] = n_; else wnext[wtail[k_]] = n_; wtail[k_] = n_; return n_; };
@@ -2494,7 +2496,7 @@ function surfaceWall(w, seed) {
           if (i < 0) { i = weld(x); wxs.push(x); wis.push(i); } if (ids[ids.length - 1] !== i) ids.push(i); } if (ids.length > 1 && ids[0] === ids[ids.length - 1]) ids.pop(); if (ids.length < 3) continue;
         if (areaOf(ids, N) < 0) ids.reverse();
         for (let q = 0; q < ids.length; q++) { const a = V[ids[q]], b = V[ids[(q + 1) % ids.length]]; let lab = [-1, 0];
-          { let bd = 6e-5; for (const [cn, cb, gi] of cand) { if (gi[0] === f) continue; const d_ = Math.max(Math.abs(dot(cn, a) - cb), Math.abs(dot(cn, b) - cb)); if (d_ < bd) { bd = d_; lab = gi; } } } e.push(lab); }
+          { let bd = 6e-5; for (let c_ = 0; c_ < cand.length; c_++) { const K_ = cand[c_], gi = K_[2]; if (gi[0] === f) continue; const cn = K_[0], cb = K_[1], da = Math.abs(cn[0] * a[0] + cn[1] * a[1] + cn[2] * a[2] - cb); if (da >= bd) continue; const db = Math.abs(cn[0] * b[0] + cn[1] * b[1] + cn[2] * b[2] - cb), d_ = da > db ? da : db; if (d_ < bd) { bd = d_; lab = gi; } } } e.push(lab); }
         /* each corner where its two edges' planes meet the facet's, as every other crossing is made */
         const v2 = [], e2 = []; for (let q = 0; q < ids.length; q++) { const ep = e[(q + ids.length - 1) % ids.length][0], eq = e[q][0]; let x = ep >= 0 && eq >= 0 && ep !== eq ? tri(f, ep, eq) : -1; if (x < 0 || len(sub(V[x], V[ids[q]])) > 1e-4) x = ids[q]; if (v2[v2.length - 1] === x) { e2[e2.length - 1] = e[q]; continue; } v2.push(x); e2.push(e[q]); }
         if (v2.length > 1 && v2[0] === v2[v2.length - 1]) { v2.pop(); e2.pop(); } if (v2.length < 3) continue;
@@ -2517,10 +2519,11 @@ function surfaceWall(w, seed) {
     const lnStamp = new Int32Array(V.length), lnOf = new Float64Array(V.length), slStamp = new Int32Array(V.length), slIdx = new Int32Array(V.length), tArr = new Float64Array(V.length); let fstamp = 0, lstamp = 0;
     const regOf = k => { let reg = lineVerts.get(k); if (!reg) lineVerts.set(k, reg = new Map()); return reg; };
     (() => {   /* (a function of its own: the one around it is past the size the engine's compiler will make fast) */
-    for (const F of FAC) { const byLine = new Map(), raw = [], runs = [];
+    for (const F of FAC) { const runs = [];
       if (F.pieces.length === 1) { const pc = F.pieces[0], v = pc.v, e = pc.e, m = v.length; let n3 = 0; for (let i = 0; i < m; i++) if (v[i] !== v[(i + 1) % m]) n3++;   /* one piece: its edges are the outline */
         if (n3 >= 3) for (let i = 0; i < m; i++) { const a = v[i], b = v[(i + 1) % m]; if (a === b) continue; const g = e[i][0]; if (g < 0 || g === F.f) { runs.push(a, b, -1); nRaw++; continue; } const k = lkey(F.f, g), reg = regOf(k); reg.set(a, 0); reg.set(b, 0); runs.push(a, b, k); }
         runsOf.push(runs); continue; }
+      const byLine = new Map(), raw = [];
       for (const pc of F.pieces) { const v = pc.v, e = pc.e, m = v.length; if (new Set(v).size < 3) continue;   /* a piece with two corners is no piece */
         for (let i = 0; i < m; i++) { const a = v[i], b = v[(i + 1) % m]; if (a === b) continue; const g = e[i][0];
           if (g < 0 || g === F.f) { raw.push(a, b); continue; } const k = lkey(F.f, g); let L = byLine.get(k); if (!L) byLine.set(k, L = { g, E: [] }); L.E.push(a, b); } }
