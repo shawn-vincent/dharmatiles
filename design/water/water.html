@@ -33,7 +33,7 @@ h2 { font: 600 24px/1.1 var(--f-display); text-transform: uppercase; margin: 34p
 @media (max-width: 900px) { .bench { grid-template-columns: 1fr; } }
 .view { position: relative; background: var(--plate); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
 .view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.tag { position: absolute; left: 10px; top: 10px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r); padding: 3px 8px; font: 600 12px var(--f-code); }
+.tag { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 190px);   /* wraps under the camera buttons on a phone rather than running beneath them */ background: var(--raised); border: 1px solid var(--line); border-radius: var(--r); padding: 3px 8px; font: 600 12px var(--f-code); }
 .cams { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
 button, select { font: 500 13px var(--f-body); color: var(--ink); background: var(--raised); border: 1px solid var(--line-2); border-radius: var(--r); padding: 6px 10px; min-height: 34px; cursor: pointer; }
 button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -48,10 +48,12 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent)
 .stats { font: 12px/1.7 var(--f-code); color: var(--muted); margin-top: 10px; } .stats b { color: var(--ink); font-weight: 600; }
 ol.how { max-width: 78ch; padding-left: 20px; } ol.how li { margin: 6px 0; }
 .note { color: var(--muted); font-size: 13px; max-width: 78ch; }
+.help { color: var(--muted); font-size: 13px; margin: 2px 0 4px; min-height: 3em; }
+.row[hidden] { display: none; }
 </style>
 <main>
   <h1>Water on the Bench</h1>
-  <p class="lede">The tile water, in a page of its own: today&rsquo;s swells and chaos as the program makes them, on any shape of water, with the changes under trial as stages beside them. Every stage at zero is today&rsquo;s water. Heights are true: nothing is exaggerated.</p>
+  <p class="lede">The tile water, in a page of its own: today&rsquo;s swells and chaos as the program makes them, on any shape of water, with looks under trial beside them. Every look at zero is today&rsquo;s water. Heights are true: nothing is exaggerated.</p>
   <div class="bench">
     <div>
       <div class="view" id="view"><canvas id="cv"></canvas><div class="tag" id="tag"></div>
@@ -62,11 +64,20 @@ ol.how { max-width: 78ch; padding-left: 20px; } ol.how li { margin: 6px 0; }
   </div>
 
   <h2>What is under trial</h2>
+  <p class="note">The <b>Look</b> chooser picks how the ripples behave. Each new look starts from today&rsquo;s water: open water (wider than 32 mm, and any water past the tile&rsquo;s edge) keeps today&rsquo;s corner swells and their chaos, tight water (10 mm wide or less, and in between in part) is calmed and given the look&rsquo;s own ripples, in true millimetres, and the water near a thing is calmer and finer than away from it. At <b>Amount</b> 0 a look is today&rsquo;s water exactly. The shore calm, the lip, the rim and the edge&rsquo;s shape are today&rsquo;s in every look.</p>
   <ol class="how">
-    <li><b>Room.</b> Today a bank sends swells 5 to 16 mm long whatever water it faces, and the longest is the tallest, so a channel 12 mm wide holds one hump along each bank. With Room, a wave is as long, and as high, as the water it is in is wide: the width of the water at a place is the widest circle of water that covers it, and where that is under <b>Full at</b> the bank&rsquo;s and the corners&rsquo; waves shrink with it, so that a channel 12 mm wide holds <b>Across</b> of its longest waves from bank to bank (no wave is made shorter than <span id="c-min"></span> mm, the least that prints as one). Open water has the room, so it is as it was; a channel holds several crests.</li>
-    <li><b>Rings.</b> Today a rock beside a bank is out-shouted by the bank: its own short rings rule only where no land is near. Rings raises a thing&rsquo;s voice, so its rings hold round it in a channel too.</li>
-    <li><b>Run</b> (needs Room). Waves that only follow the banks read as lines drawn along a channel, not as water. With Run, tight water also carries ripples that travel through it from one place where it leaves the tile, wrapping its bends, their crests lying from bank to bank, bowed and a little uneven; the bank&rsquo;s own waves then reach less far from it. It fades out as the water widens, and water that touches no edge has none.</li>
-    <li><b>Height in tight water.</b> How far a wave&rsquo;s height follows its length when Room shortens it: at 1 a wave keeps its steepness, at 0 it keeps today&rsquo;s height and only crowds closer.</li>
+    <li><b>Still pond.</b> Tight water goes nearly calm: one broad soft swell about 10 mm across, lapping a crest or two wide just off each bank, broken along it, and a few wide rings round each thing (<b>Rings</b> sets how strong).</li>
+    <li><b>Flowing stream.</b> The current enters at the narrowest place the water leaves the tile (the one nearest a rock) and runs through the water to the others. Faint streaks follow it round every bend; standing ripples about 3 mm apart lie across it, their middles ahead of their ends, in short trains that come and go about 24 mm apart with smooth glides between; each rock has a cushion on its upstream face and a V of ripples trailing it at 20&deg;. <b>Current</b> sets the ripples&rsquo; and wakes&rsquo; height. Water that leaves the tile by one place runs weakly; water that leaves it nowhere is only calmed.</li>
+    <li><b>Wind ripples.</b> A breeze from <b>From</b> lays wavelets 1.7 to 4 mm long across the water within 20&deg; of one way, their crests wavy and sharp; they grow longer the farther the wind has blown over water, leave calm in the lee of banks and rocks, and come in patches (<b>Patches</b> sets how much). In open water they are a third as tall, over today&rsquo;s swells.</li>
+    <li><b>Raindrops.</b> <b>Drops</b> per square, each a packet of rings: young drops small, sharp rings, old drops wide faint ones, crossing one another. A ring does not cross land.</li>
+    <li><b>Hammered.</b> Tight water breaks into soft cells about <b>Cell</b> mm across, low rounded ridges between shallow dips, finer near things: no crest runs far, so nothing reads as a line.</li>
+    <li><b>Trial</b> is today&rsquo;s water with its three stages, below the water&rsquo;s controls, set as follows; they can be moved under any look.
+      <ul>
+        <li><b>Room.</b> Today a bank sends swells 5 to 16 mm long whatever water it faces, and the longest is the tallest, so a channel 12 mm wide holds one hump along each bank. With Room, a wave is as long, and as high, as the water it is in is wide: the width of the water at a place is the widest circle of water that covers it, and where that is under <b>Full at</b> the bank&rsquo;s and the corners&rsquo; waves shrink with it, so that a channel 12 mm wide holds <b>Across</b> of its longest waves from bank to bank (no wave is made shorter than <span id="c-min"></span> mm, the least that prints as one).</li>
+        <li><b>Rings.</b> Raises a thing&rsquo;s voice, so its rings hold round it beside a bank too.</li>
+        <li><b>Run</b> (needs Room). Tight water also carries ripples that travel through it from one place where it leaves the tile, their crests from bank to bank; the bank&rsquo;s own waves then reach less far from it.</li>
+        <li><b>Height.</b> How far a wave&rsquo;s height follows its length when Room shortens it: at 1 a wave keeps its steepness, at 0 it keeps today&rsquo;s height.</li>
+      </ul></li>
   </ol>
 
   <h2>Today&rsquo;s water, as the page makes it</h2>
@@ -89,6 +100,7 @@ const K = {   /* the program's constants (water.rs), mm at the 35 mm square */
   BAND_LAND: [5, 16, 0.012, 4], BAND_THING: [2, 4.5, 0.035, 3], BAND_CORNER: [5, 14, 0, 3], BAND_RUN: [6, 16, 0, 3], RUN_NOISE: 3, RUN_WOBBLE: 0.4, RUN_BOW: 0.8,   /* the Run's crests: wobbling by this share of a wavelength over RUN_NOISE mm, and leading at the banks by RUN_BOW of the distance from them */ AMP_EXP: 1.4, LONG_SHARP: 0.15, SHORT_SHARP: 0.9, AMP: 0.8, THING_GAIN: 1.15, WAKE: 0.9, TROUGH: 1.1,
   ENCLOSE_FREE: 0.4, ENCLOSE_CUT: 0.75, ROUND_K: 0.45, ROUND_SIGMAS: [2, 4, 8, 16], GRID_WEIGHT: 1.25,
   ROOM_MIN: 1.6, ROOM_REF: 12,   /* the shortest wave Room leaves, mm; the width of the channel Across is said of */
+  TIGHT: [10, 32], NEAR: 5,   /* the looks: water this many mm wide is wholly tight, and this wide wholly open; how far a thing's calm reaches, mm */
 };
 const hash2 = (a, b) => { let h = Math.imul(a ^ 0x9E3779B9, 0x85EBCA6B) ^ Math.imul(b + 0x7F4A7C15, 0xC2B2AE35); h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 12; h = Math.imul(h, 0x297A2D39); h ^= h >>> 15; return h >>> 0; };
 const rngOf = (seed, key) => { let i = 0; const k = hash2(seed, key); return (lo = 0, hi = 1) => lo + (hi - lo) * hash2(k, i++) / 4294967296; };
@@ -148,6 +160,128 @@ const SCENES = {
   pond:    { label: 'Pond', land: (x, y, P, W) => Math.hypot(x - W / 2, y - W / 2) - W * 0.38 },
   bay:     { label: 'Bay', land: (x, y, P, W) => Math.max(8 - y, 8 - x, x - (W - 8)) },
 };
+/* the places where the water leaves the tile: runs of wet nodes round the edge, a run through the first corner joined into one */
+function mouthsOf(F, water) { const { nx, ny } = F, per = []; for (let i = 0; i < nx; i++) per.push(i); for (let j = 1; j < ny; j++) per.push(j * nx + nx - 1); for (let i = nx - 2; i >= 0; i--) per.push((ny - 1) * nx + i); for (let j = ny - 2; j >= 1; j--) per.push(j * nx);
+  const mouths = []; let cur = null; for (const k of per) { if (water[k]) { if (!cur) mouths.push(cur = []); cur.push(k); } else cur = null; } if (mouths.length > 1 && water[per[0]] && water[per[per.length - 1]]) mouths[0].push(...mouths.pop());
+  return mouths; }
+/* smooth gradient noise of about unit spread at one lattice step per unit, read at any point: a looks' pattern is a function of place in mm, not of the grid, so it is the same at every size and has no seam between squares */
+function perlin(seed) { const r = rngOf(seed, 5), p = new Uint16Array(512), gx = new Float64Array(256), gy = new Float64Array(256);
+  for (let i = 0; i < 256; i++) { p[i] = i; const a = r(0, TAU); gx[i] = Math.cos(a); gy[i] = Math.sin(a); }
+  for (let i = 255; i > 0; i--) { const j = Math.floor(r(0, i + 1 - 1e-9)); const t = p[i]; p[i] = p[j]; p[j] = t; }
+  for (let i = 0; i < 256; i++) p[256 + i] = p[i];
+  return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, a = xi & 255, b = yi & 255, h00 = p[p[a] + b], h10 = p[p[a + 1] + b], h01 = p[p[a] + b + 1], h11 = p[p[a + 1] + b + 1];
+    const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10), v = yf * yf * yf * (yf * (yf * 6 - 15) + 10), n00 = gx[h00] * xf + gy[h00] * yf, n10 = gx[h10] * (xf - 1) + gy[h10] * yf, n01 = gx[h01] * xf + gy[h01] * (yf - 1), n11 = gx[h11] * (xf - 1) + gy[h11] * (yf - 1);
+    return 2.2 * ((n00 + (n10 - n00) * u) * (1 - v) + (n01 + (n11 - n01) * u) * v); }; }
+/* a field smeared along a flow (line integral convolution): each node the mean of the field along the flow's line through it, so a pattern of spots becomes streaks that follow every bend */
+function smear(F, fx, fy, water, src, steps, stepMm) { const { nx, ny, nn } = F, out = new Float64Array(nn), h = stepMm / CELL;
+  for (let k = 0; k < nn; k++) { if (!water[k]) continue; let s = src[k], n = 1;
+    for (const dir of [1, -1]) { let px = k % nx, py = (k - px) / nx;
+      for (let t = 0; t < steps; t++) { const q0 = Math.round(py) * nx + Math.round(px); px += dir * fx[q0] * h; py += dir * fy[q0] * h; const i = Math.round(px), j = Math.round(py); if (i < 0 || j < 0 || i >= nx || j >= ny) break; const q = j * nx + i; if (!water[q]) break; s += src[q]; n++; } }
+    out[k] = s / n; }
+  return out; }
+/* unit spread over the water */
+function unitIn(a, water) { const wet = []; for (let k = 0; k < a.length; k++) if (water[k]) wet.push(a[k]); const [m, sd] = meanStd(wet); for (let k = 0; k < a.length; k++) a[k] = (a[k] - m) / (sd + 1e-12); return a; }
+
+/* what every look reads, each made the first time a look asks for it */
+function lookCtx(c) { const { F } = c, { nn } = F, ts = c.sources.find(s => s.kind === 'thing'); let width, tight, near, flow;
+  return { ...c,   /* an object literal, not Object.assign, so that the getters stay lazy */
+    /* how wide the water is at each node, mm (the widest circle of water over it) */
+    get width() { if (!width) { if (!c.anyObst) width = new Float64Array(nn).fill(1e3); else {   /* measured on the field padded by 12 mm of the edge's own distances, as if the water ran on past the tile; unpadded, water reads narrower toward every edge and the looks' calm stops in straight lines short of it */
+      const m = Math.round(12 / CELL), px = F.nx + 2 * m, py = F.ny + 2 * m, G = { nx: px, ny: py, nn: px * py }, pd = new Float64Array(G.nn);
+      for (let j = 0; j < py; j++) for (let i = 0; i < px; i++) pd[j * px + i] = c.rawD[Math.min(F.ny - 1, Math.max(0, j - m)) * F.nx + Math.min(F.nx - 1, Math.max(0, i - m))];
+      const wp = widthOf(G, pd); width = new Float64Array(nn); for (let j = 0; j < F.ny; j++) for (let i = 0; i < F.nx; i++) width[j * F.nx + i] = wp[(j + m) * px + i + m]; } } return width; },
+    /* how tight the water is: 1 in water K.TIGHT[0] mm wide or less, 0 in water K.TIGHT[1] wide or more; the open water the owner likes is left as it is */
+    get tight() { if (!tight) { tight = new Float64Array(nn); const Wd = this.width; for (let k = 0; k < nn; k++) tight[k] = 1 - smooth((Wd[k] - K.TIGHT[0]) / (K.TIGHT[1] - K.TIGHT[0])); } return tight; },
+    /* the distance through the water to the nearest thing standing in it, and how near that is: 1 at it, falling over K.NEAR mm */
+    thingD: ts ? ts.d : new Float64Array(nn).fill(200),
+    get near() { if (!near) { near = new Float64Array(nn); if (ts) for (let k = 0; k < nn; k++) near[k] = Math.exp(-ts.d[k] / K.NEAR); } return near; },
+    /* the current (smoothed over 2.5 mm, so that its way bends with no crease where it turns a corner): the distance through the water from the narrowest place where it leaves the tile (G), the way it runs (fx, fy, unit) and by how many places it leaves; null when it touches no edge */
+    get flow() { if (flow !== undefined) return flow; const M = mouthsOf(F, c.water); if (!M.length) return (flow = null);
+      /* of the narrowest places (within half as wide again as the narrowest), the one nearest the first rock, so that its wake trails across the tile (the seed chooses when there is no rock) */
+      const rr = rngOf(c.seed, 51), least = Math.min(...M.map(m => m.length)), narrow = M.filter(m => m.length <= 1.5 * least), r0 = c.rocks[0], from = new Uint8Array(nn);
+      const gap = m => { let g = Infinity; for (const k of m) g = Math.min(g, Math.hypot(c.X(k) - r0.x, c.Y(k) - r0.y)); return g; };
+      const pick = r0 ? narrow.reduce((p, m) => (gap(m) < gap(p) ? m : p)) : narrow[Math.floor(rr(0, narrow.length - 1e-9))]; for (const k of pick) from[k] = 1;
+      const G = c.smoothIn(geodesic(F, from, c.water), 2.5), [gx, gy] = gradient(F, G); for (let k = 0; k < nn; k++) { const m = Math.hypot(gx[k], gy[k]); if (m > 1e-9 && c.water[k]) { gx[k] /= m; gy[k] /= m; } else { gx[k] = 0; gy[k] = 0; } }
+      return (flow = { G, fx: gx, fy: gy, n: M.length }); },
+    /* fine rings round each thing, added into e: 2 mm apart, gone within about 6 mm, so tight water is calmer and finer near things than away from them */
+    ringsNear(e, amp) { const td = this.thingD, T = this.tight, pr = perlin(hash2(c.seed, 99)); for (let k = 0; k < nn; k++) if (c.water[k] && td[k] < 12) e[k] += c.A * amp * T[k] * Math.exp(-td[k] / 2.5) * Math.cos(TAU * (td[k] + 0.25 * pr(c.X(k) / 2.5, c.Y(k) / 2.5)) / 2); },
+    /* today's relief kept whole in open water, and in tight water calmed by this share of it; near things too unless the look makes its own water there */
+    calmed(share, nearToo) { const T = this.tight, N = this.near, b = new Float64Array(nn); for (let k = 0; k < nn; k++) b[k] = 1 - c.A * share * T[k] * (nearToo ? 1 : 1 - N[k]); return b; },
+  }; }
+
+/* The looks. Each is today's water with its relief calmed where the water is tight (base) and a pattern of its own laid over it in true mm (extra), times its Amount; at Amount 0 the look is not made at all. Open water keeps today's corner swells and chaos, and every look keeps calmer, finer water near things. */
+const LOOKS = {
+  today: { label: 'Today', help: 'The program’s water as it is: swells from banks, things and corners, interfering into chaos far from all of them.' },
+  trial: { label: 'Trial', help: 'Today with the three stages below at their trial settings: waves sized to the water’s width, louder rings round things, and ripples running through tight water.', stages: { room: 1, rings: 0.5, run: 1 } },
+  still: { label: 'Still pond', amount: 'stillAmt', help: 'Tight water goes nearly calm: one broad soft swell, broken lapping just off each bank, and a few wide rings round each thing.',
+    controls: [{ key: 'stillAmt', label: 'Amount', min: 0, max: 1, step: 0.05, def: 1 }, { key: 'stillRings', label: 'Rings', min: 0, max: 1, step: 0.05, def: 0.6 }],
+    make(c) { const { F, A, P, water, X, Y } = c, T = c.tight, td = c.thingD, base = c.calmed(0.85, true), e = new Float64Array(F.nn), pn = perlin(hash2(c.seed, 61)), pb = perlin(hash2(c.seed, 62));
+      for (let k = 0; k < F.nn; k++) { if (!water[k]) continue; const x = X(k), y = Y(k), dl = c.dl[k];
+        const swell = 0.14 * pn(x / 10, y / 10),
+          lap = 0.2 * Math.exp(-dl / 1.8) * Math.cos(TAU * (dl + 0.6 * pn(x / 3 + 7, y / 3)) / 1.9) * smooth(0.5 + 0.9 * pb(x / 4.5, y / 4.5)),   /* lapping a crest or two wide, broken along the bank so it never reads as a contour line */
+          ring = P.stillRings * 0.4 * Math.exp(-td[k] / 6) * Math.cos(TAU * (td[k] + 0.35 * pb(x / 3, y / 3 + 5)) / 2.6);
+        e[k] = A * (T[k] * swell + lap + (0.3 + 0.7 * T[k]) * ring); }
+      return { base, extra: e }; } },
+  stream: { label: 'Flowing stream', amount: 'streamAmt', help: 'Tight water runs from where it enters the tile: soft streaks along the current, short trains of standing ripples bowed downstream between smooth glides, and a V of ripples trailing each rock.',
+    controls: [{ key: 'streamAmt', label: 'Amount', min: 0, max: 1, step: 0.05, def: 1 }, { key: 'streamCur', label: 'Current', min: 0, max: 1, step: 0.05, def: 0.7 }],
+    make(c) { const { F, A, P, water, X, Y, d } = c, { nx, nn } = F, T = c.tight, fl = c.flow, e = new Float64Array(nn);
+      if (!fl) return { base: c.calmed(0.6), extra: e };   /* water that leaves the tile nowhere has no current: it is only calmed */
+      const Wd = c.width, cur = P.streamCur, C = new Float64Array(nn); for (let k = 0; k < nn; k++) C[k] = T[k] * (fl.n >= 2 ? 1 : 0.4);   /* water that leaves by one place only (a bay) runs weakly */
+      const spots = noise(F, hash2(c.seed, 71), 0.45), streak = unitIn(smear(F, fl.fx, fl.fy, water, spots, 16, 0.4), water), pg = perlin(hash2(c.seed, 72)), pw = perlin(hash2(c.seed, 73));
+      for (let k = 0; k < nn; k++) { if (!water[k]) continue; const x = X(k), y = Y(k), half = Math.max(1, 0.5 * Wd[k]), mid = smooth(d[k] / Math.min(half, 4));
+        /* the standing ripples: crests across the current, the middle ahead of the banks by 0.5 of the distance from them, in trains about 24 mm apart that come and go along the current; crests broken where the streaks are low, so they never read as a washboard */
+        const s = fl.G[k] - 0.5 * Math.min(d[k], half) + 0.6 * pw(x / 6, y / 6), ph = TAU * s / 3.2, v = Math.cos(ph), crest = v + 0.35 * (v * v - 0.5),
+          g = 0.5 + 0.5 * Math.cos(TAU * fl.G[k] / 24 + 2.5 * pg(x / 14, y / 14)), train = g * g * g;
+        e[k] = A * C[k] * (0.09 * streak[k] + cur * 0.34 * train * mid * crest * smooth(0.45 + 0.35 * streak[k])); }
+      /* each rock: a cushion on its upstream face, two arms of ripples spreading downstream at 20 degrees, and short curved ripples between them, over about 12 mm */
+      const ta = Math.tan(20 * Math.PI / 180);
+      for (const r of c.rocks) { let ux = 0, uy = 0, rc = (r.a + r.b) / 2; const i0 = Math.round(r.x / CELL), j0 = Math.round(r.y / CELL), rn = Math.ceil((rc + 3) / CELL);
+        for (let j = j0 - rn; j <= j0 + rn; j++) for (let i = i0 - rn; i <= i0 + rn; i++) { if (i < 0 || j < 0 || i >= nx || j >= F.ny) continue; const k = j * nx + i; if (water[k]) { ux += fl.fx[k]; uy += fl.fy[k]; } }
+        const m = Math.hypot(ux, uy); if (m < 1e-6) continue; ux /= m; uy /= m;
+        const ck = Math.min(nn - 1, Math.max(0, j0 * nx + i0)), here = cur * (fl.n >= 2 ? 1 : 0.4) * Math.max(T[ck], 0.5 * T[Math.min(nn - 1, Math.max(0, Math.round((r.y + uy * (rc + 3)) / CELL) * nx + Math.round((r.x + ux * (rc + 3)) / CELL)))]), R = rc + 16;
+        if (here < 0.02) continue;
+        for (let j = Math.max(0, Math.floor((r.y - R) / CELL)); j <= Math.min(F.ny - 1, Math.ceil((r.y + R) / CELL)); j++) for (let i = Math.max(0, Math.floor((r.x - R) / CELL)); i <= Math.min(nx - 1, Math.ceil((r.x + R) / CELL)); i++) { const k = j * nx + i; if (!water[k]) continue;
+          const dx = i * CELL - r.x, dy = j * CELL - r.y, u = dx * ux + dy * uy, w = Math.abs(-dx * uy + dy * ux), up = Math.max(u, 0), fade = smooth((R - Math.hypot(dx, dy)) / 4);
+          const band = w - 0.8 * rc - up * ta, arm = Math.exp(-((band / (0.6 + 0.1 * up)) ** 2)) * Math.exp(-up / 10) * smooth((u + rc) / rc) * Math.cos(TAU * (band + 0.3 * up) / 1.8),
+            inside = smooth(-band / 1.2) * Math.exp(-up / 7) * smooth((u - 0.8 * rc) / 1.5) * Math.cos(TAU * (u - 0.25 * w * w / (rc + 1)) / 2.4),
+            cushion = u < 0 ? Math.exp(-(((-u - rc) / 1.1) ** 2)) * Math.exp(-((w / rc) ** 2)) : 0;
+          e[k] += A * here * fade * (0.45 * arm + 0.3 * inside + 0.3 * cushion); } }
+      return { base: c.calmed(0.85, true), extra: e }; } },
+  wind: { label: 'Wind ripples', amount: 'windAmt', help: 'A breeze from one side lays short choppy wavelets across the water in patches, longer the farther they have run over open water, and leaves calm in the lee of banks and rocks.',
+    controls: [{ key: 'windAmt', label: 'Amount', min: 0, max: 1, step: 0.05, def: 1 }, { key: 'windFrom', label: 'From', min: 0, max: 345, step: 15, def: 210, unit: '°' }, { key: 'windGust', label: 'Patches', min: 0, max: 1, step: 0.05, def: 0.6 }],
+    make(c) { const { F, A, P, water, X, Y, W } = c, { nx, ny, nn } = F, th = P.windFrom * Math.PI / 180, cx = Math.cos(th), cy = Math.sin(th), MAXF = 30, st = 0.4, e = new Float64Array(nn), N = c.near, T = c.tight;
+      /* the fetch: how far the wind has blown over water to reach each node, marched upwind until land, a rock or MAXF mm (water beyond the tile counts as open) */
+      const fetch = new Float64Array(nn); for (let k = 0; k < nn; k++) { if (!water[k]) continue; let px = X(k), py = Y(k), f = 0; for (; f < MAXF; f += st) { px += cx * st; py += cy * st; if (px < 0 || py < 0 || px > W || py > W) { f = MAXF; break; } if (!water[Math.round(py / CELL) * nx + Math.round(px / CELL)]) break; } fetch[k] = f; }
+      const fs = c.smoothIn(fetch, 1.5), rr = rngOf(c.seed, 81), waves = [];
+      for (const [lo, hi, grp] of [[1.7, 2.5, 0], [2.6, 4.0, 1]]) for (let q = 0; q < 5; q++) { const l = lo * Math.pow(hi / lo, rr(0, 1)), a = th + Math.PI + rr(-0.35, 0.35); waves.push({ kx: TAU * Math.cos(a) / l, ky: TAU * Math.sin(a) / l, ph: rr(0, TAU), grp }); }
+      const pw = perlin(hash2(c.seed, 82)), pg = perlin(hash2(c.seed, 83)), gust = P.windGust;
+      for (let k = 0; k < nn; k++) { if (!water[k]) continue; const x = X(k), y = Y(k), warp = 1.1 * pw(x / 5, y / 5), sum = [0, 0];
+        for (const w of waves) sum[w.grp] += Math.cos(w.kx * x + w.ky * y + w.ph + warp);
+        const far = smooth(fs[k] / MAXF), v = (sum[0] * (1 - far) + sum[1] * far) / Math.sqrt(2.5), chop = v + 0.3 * (v * v - 1),   /* the crests sharpened, the troughs broad */
+          lee = smooth((fs[k] - 0.8) / 12), patch = 1 - gust + gust * smooth(0.45 + 0.9 * pg(x / 9, y / 9));
+        e[k] = A * 0.26 * lee * patch * (1 - 0.7 * N[k]) * (0.35 + 0.65 * T[k]) * chop; }   /* in open water the wavelets are a third as tall, so the corner swells and their chaos still lead there */
+      c.ringsNear(e, 0.12); return { base: c.calmed(0.75, true), extra: e }; } },
+  rain: { label: 'Raindrops', amount: 'rainAmt', help: 'Scattered drops each send out a packet of rings, young ones small and sharp, old ones wide and faint, crossing one another.',
+    controls: [{ key: 'rainAmt', label: 'Amount', min: 0, max: 1, step: 0.05, def: 1 }, { key: 'rainDrops', label: 'Drops', min: 2, max: 30, step: 1, def: 12, unit: '/sq' }],
+    make(c) { const { F, A, P, water, W } = c, { nx, ny, nn } = F, T = c.tight, e = new Float64Array(nn), rr = rngOf(c.seed, 41), n = Math.round(P.rainDrops * P.size * P.size);
+      const wet = (x, y) => water[Math.min(ny - 1, Math.max(0, Math.round(y / CELL))) * nx + Math.min(nx - 1, Math.max(0, Math.round(x / CELL)))];
+      for (let q = 0; q < n; q++) { let x = 0, y = 0, ok = false; for (let t = 0; t < 30 && !ok; t++) { x = rr(0, W); y = rr(0, W); const k = Math.round(y / CELL) * nx + Math.round(x / CELL); ok = water[k] && c.rawD[k] > 1.5; } if (!ok) continue;
+        const age = rr(0, 1), r0 = 0.6 + 9 * age, lam = 1.7 + 0.6 * age, amp = 0.42 * (1 - 0.7 * age) / Math.sqrt(1 + r0 / 3), w = 0.9 + 0.22 * r0, R = r0 + 2.2 * w;
+        for (let j = Math.max(0, Math.floor((y - R) / CELL)); j <= Math.min(ny - 1, Math.ceil((y + R) / CELL)); j++) for (let i = Math.max(0, Math.floor((x - R) / CELL)); i <= Math.min(nx - 1, Math.ceil((x + R) / CELL)); i++) { const k = j * nx + i; if (!water[k]) continue;
+          const dx = i * CELL - x, dy = j * CELL - y, r = Math.sqrt(dx * dx + dy * dy + 0.09); if (r > R) continue;   /* 0.3 mm added under the root so the centre is round, not a point */
+          if (r > 2 && (!wet(x + dx / 3, y + dy / 3) || !wet(x + 2 * dx / 3, y + 2 * dy / 3))) continue;   /* a ring does not cross land */
+          e[k] += A * amp * (0.6 + 0.4 * T[k]) * Math.exp(-(((r - r0) / w) ** 2)) * Math.cos(TAU * (r - r0) / lam) * smooth((R - r) / 1.5); } }   /* lower in open water, where the chaos leads */
+      c.ringsNear(e, 0.12); return { base: c.calmed(0.7, true), extra: e }; } },
+  hammer: { label: 'Hammered', amount: 'hammerAmt', help: 'Tight water breaks into small soft cells, shallow dips with low ridges between them, as a light breeze leaves a surface catching the light: no crest runs far, so nothing reads as a line.',
+    controls: [{ key: 'hammerAmt', label: 'Amount', min: 0, max: 1, step: 0.05, def: 1 }, { key: 'hammerSize', label: 'Cell', min: 2, max: 6, step: 0.25, def: 3.5, unit: ' mm' }],
+    make(c) { const { F, A, P, water, X, Y } = c, { nn } = F, T = c.tight, N = c.near, e = new Float64Array(nn), w1 = perlin(hash2(c.seed, 91)), w2 = perlin(hash2(c.seed, 92)), key = hash2(c.seed, 95);
+      const jit = (i, j, q) => hash2(hash2(key, i * 7919 + q), j) / 4294967296;
+      for (let k = 0; k < nn; k++) { if (!water[k]) continue; const sc = P.hammerSize * (1 - 0.25 * N[k]), x = X(k), y = Y(k), u = (x + 0.3 * sc * w1(x / sc, y / sc)) / sc, v = (y + 0.3 * sc * w2(x / sc, y / sc)) / sc, ci = Math.floor(u), cj = Math.floor(v);   /* cells finer near things; their outlines bent at their own size, so they are rounded, not polygons */
+        let f1 = 9, f2 = 9; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const px = ci + a + 0.1 + 0.8 * jit(ci + a, cj + b, 1), py = cj + b + 0.1 + 0.8 * jit(ci + a, cj + b, 2), dd = Math.hypot(u - px, v - py); if (dd < f1) { f2 = f1; f1 = dd; } else if (dd < f2) f2 = dd; }
+        e[k] = Math.exp(-(((f2 - f1) / 0.5) ** 2)); }   /* a soft ridge where two cells meet (f2 - f1 is zero there and grows both ways, so its square has no crease), a flat dip inside each */
+      unitIn(e, water); for (let k = 0; k < nn; k++) e[k] *= A * (0.05 + 0.13 * T[k]) * (1 - 0.5 * N[k]);
+      c.ringsNear(e, 0.1); return { base: c.calmed(0.75, true), extra: e }; } },
+};
 function build(P) {
   const t0 = performance.now(), W = P.size * SQ, nx = Math.round(W / CELL) + 1, ny = nx, nn = nx * ny, F = { nx, ny, nn, W }, S = SCENES[P.scene], seed = P.seed | 0, rng = rngOf(seed, 1);
   const X = k => (k % nx) * CELL, Y = k => Math.floor(k / nx) * CELL;
@@ -155,7 +289,8 @@ function build(P) {
   const wob = noise(F, hash2(seed, 11), 5), sd = new Float64Array(nn); for (let k = 0; k < nn; k++) sd[k] = S.land(X(k), Y(k), P, W) + (P.scene === 'open' ? 0 : 0.6 * wob[k]);
   const landMask = new Uint8Array(nn), thing = new Uint8Array(nn), thingH = new Float64Array(nn); for (let k = 0; k < nn; k++) landMask[k] = sd[k] > 0 ? 1 : 0;
   /* the rocks: each set where the water is widest among a few tries, clear of the rocks before it */
-  { const dl = distance(F, landMask), anyLand = landMask.some(x => x), rr = rngOf(seed, 7), placed = [];
+  const dl = distance(F, landMask), placed = [];   /* the distance to land alone, and the rocks: both read again by the looks */
+  { const anyLand = landMask.some(x => x), rr = rngOf(seed, 7);
     for (let r = 0; r < P.rocks; r++) { let best = null; for (let t = 0; t < 40; t++) { const x = rr(4, W - 4), y = rr(4, W - 4), k = Math.round(y / CELL) * nx + Math.round(x / CELL); if (landMask[k]) continue; const room = anyLand ? dl[k] : 99, a = Math.min(rr(2.2, 4.5), room * 0.7); if (a < 1.2) continue; if (placed.some(p => Math.hypot(p.x - x, p.y - y) < p.a + a + 3)) continue; const sc = Math.min(room, 12) + rr(0, 3); if (!best || sc > best.sc) best = { x, y, a, b: a * rr(0.55, 0.85), th: rr(0, Math.PI), sc }; }
       if (!best) continue; placed.push(best); const c = Math.cos(best.th), s = Math.sin(best.th);
       for (let k = 0; k < nn; k++) { const dx = X(k) - best.x, dy = Y(k) - best.y, u = (dx * c + dy * s) / best.a, v = (-dx * s + dy * c) / best.b, q = u * u + v * v; if (q < 1.6) { const h = 0.9 * best.b * (1 - q) + 0.3; if (h > thingH[k]) thingH[k] = h; if (q < 1 && !landMask[k]) thing[k] = 1; } } } }
@@ -181,9 +316,11 @@ function build(P) {
   if (corners.length < 2) for (let q = 0; q < K.FAR_N; q++) { const th = rng(0, TAU), cx = W / 2 + K.FAR_MM * Math.cos(th), cy = W / 2 + K.FAR_MM * Math.sin(th), dd = new Float64Array(nn); for (let k = 0; k < nn; k++) dd[k] = Math.max(0, Math.hypot(X(k) - cx, Y(k) - cy) - (K.FAR_MM - 45)); corners.push({ strength: K.CORNER[0] * rng(0.8, 1.2), decay: 1e9, d: dd, kind: 'corner' }); }
   sources.push(...corners);
   /* the Run: in tight water, ripples that travel through the water from one place where it leaves the tile, their crests from bank to bank */
-  if (P.run > 0 && room) { const per = []; for (let i = 0; i < nx; i++) per.push(i); for (let j = 1; j < ny; j++) per.push(j * nx + nx - 1); for (let i = nx - 2; i >= 0; i--) per.push((ny - 1) * nx + i); for (let j = ny - 2; j >= 1; j--) per.push(j * nx);
-    const mouths = []; let cur = null; for (const k of per) { if (water[k]) { if (!cur) mouths.push(cur = []); cur.push(k); } else cur = null; } if (mouths.length > 1 && water[per[0]] && water[per[per.length - 1]]) mouths[0].push(...mouths.pop());
+  if (P.run > 0 && room) { const mouths = mouthsOf(F, water);
     if (mouths.length) { const rr = rngOf(seed, 31), M = mouths[Math.floor(rr(0, mouths.length - 1e-9))], from = new Uint8Array(nn); for (const k of M) from[k] = 1; sources.push({ strength: 0.9 * P.run, decay: 1e9, d: smoothIn(geodesic(F, from, water), 1.2), kind: 'run' }); } }
+  /* the look: a field the relief is multiplied by and one added to it, in mm; none when the look is Today or Trial or its amount is zero, so that zero is today's water to the last digit */
+  const look = LOOKS[P.look], lookA = look && look.amount ? P[look.amount] : 0;
+  const lk = lookA > 0 ? look.make(lookCtx({ F, P, A: lookA, seed, water, landMask, d, rawD, dl, X, Y, W, rocks: placed, sources, smoothIn, anyObst })) : null;
   /* each emitter's train: long round swells and sharpened short riders, of unit spread */
   const train = (src, si) => { const [lo, hi, g, n] = src.kind === 'land' ? K.BAND_LAND : src.kind === 'thing' ? K.BAND_THING : src.kind === 'run' ? K.BAND_RUN : K.BAND_CORNER, grow = src.kind === 'corner' || src.kind === 'run' ? 0.5 * K.WOBBLE_GROW : K.WOBBLE_GROW, split = Math.sqrt(lo * hi), long = new Float64Array(nn), short = new Float64Array(nn), D = src.d, R = src.kind === 'thing' ? null : room;
     for (let c = 0; c < n; c++) { const t = n > 1 ? c / (n - 1) : 0, l = Math.exp(Math.log(lo) + t * (Math.log(hi) - Math.log(lo))) * Math.exp(rng(-0.1, 0.1)), run = src.kind === 'run', nz = noise(F, hash2(hash2(seed, 100 + si), c), run ? K.RUN_NOISE : Math.max(1.2 * l, 2.5)), a = Math.pow(l / hi, K.AMP_EXP), ph0 = rng(0, TAU), wl = Math.pow(l / hi, -0.3), out = l >= split ? long : short;
@@ -198,7 +335,7 @@ function build(P) {
     if (src.kind === 'thing') { for (let k = 0; k < nn; k++) wt[k] *= K.THING_GAIN; if (lg) { const rg = gradient(F, src.d); for (let k = 0; k < nn; k++) { const down = Math.min(1, Math.max(0, lg[0][k] * rg[0][k] + lg[1][k] * rg[1][k])); wt[k] *= 1 + K.WAKE * down * Math.exp(-src.d[k] / (2.5 * src.decay)); } } }
     const tr = train(src, si); for (let k = 0; k < nn; k++) { const wk = wt[k], p = Math.pow(wk, K.EMIT_SHARP); num[k] += p * tr[k]; den[k] += p; lin[k] += wk * tr[k]; w2[k] += wk * wk; if (src.kind !== 'corner') order[k] = Math.max(order[k], Math.min(wk, 1)); } });
   const z = new Float64Array(nn); { const wet = []; for (let k = 0; k < nn; k++) { const dom = num[k] / Math.max(den[k], 1e-12), chaos = lin[k] / Math.max(Math.sqrt(w2[k]), 1e-9), c = smooth((order[k] - K.ORDER[0]) / (K.ORDER[1] - K.ORDER[0])); z[k] = (c * dom + (1 - c) * chaos) * (K.FAR_AMP + (1 - K.FAR_AMP) * c); if (water[k]) wet.push(z[k]); }
-    const m = meanStd(wet)[0], fl = -K.TROUGH, kk = 0.25; for (let k = 0; k < nn; k++) { const a = (z[k] - m) * K.AMP, soft = fl + kk * Math.log1p(Math.exp((a - fl) / kk)), lip = K.LIP * Math.exp(-(((d[k] - K.LIP_D) / 0.5) ** 2)); z[k] = (water[k] ? soft : 0) + lip; } }
+    const m = meanStd(wet)[0], fl = -K.TROUGH, kk = 0.25; for (let k = 0; k < nn; k++) { const a = lk ? (z[k] - m) * K.AMP * lk.base[k] + lk.extra[k] : (z[k] - m) * K.AMP, soft = fl + kk * Math.log1p(Math.exp((a - fl) / kk)), lip = K.LIP * Math.exp(-(((d[k] - K.LIP_D) / 0.5) ** 2)); z[k] = (water[k] ? soft : 0) + lip; } }
   /* the tide, the calm toward a shore and the tile's edge, and the edge's own shape */
   const tideN = noise(F, hash2(seed, 21), K.TIDE_SIGMA), top = new Float64Array(nn), shown = new Float64Array(nn), lam = SQ / 2, org = SQ * 0.5 - lam * 0.25, open = []; let zmin = Infinity, zmax = -Infinity;
   for (let k = 0; k < nn; k++) { const x = X(k), y = Y(k), e = Math.min(x, W - x, y, W - y), rimF = smooth(e / K.RIM_FADE), b = smooth(1 - e / K.TIDE_EDGE_FADE), fade = smooth(rawD[k] / K.SHORE_FADE), along = Math.min(x, W - x) < Math.min(y, W - y) ? y : x, pin = 0.6 * Math.sin(TAU * (along - org) / lam) * smooth(1 - e / K.RIM_FADE);
@@ -218,7 +355,7 @@ const SETTINGS = [
   { key: 'rocks', label: 'Rocks', min: 0, max: 4, step: 1, def: 1 },
   { key: 'size', label: 'Squares', min: 1, max: 3, step: 1, def: 1 },
   { key: 'seed', label: 'Seed', min: 1, max: 99, step: 1, def: 62 },
-  { group: 'Under trial (0 is today)' },
+  { group: 'The trial\u2019s stages (0 is today)' },
   { key: 'room', label: 'Room', min: 0, max: 1, step: 0.05, def: 0 },
   { key: 'full', label: 'Full at', min: 15, max: 60, step: 1, def: 30, unit: ' mm' },
   { key: 'across', label: 'Across', min: 2, max: 8, step: 0.5, def: 5 },
@@ -226,17 +363,25 @@ const SETTINGS = [
   { key: 'rings', label: 'Rings', min: 0, max: 1, step: 0.05, def: 0 },
   { key: 'run', label: 'Run', min: 0, max: 1, step: 0.05, def: 0 },
 ];
-const TRIAL = { room: 1, rings: 0.5, run: 1 }, state = { paint: 'water' }; for (const s of SETTINGS) if (s.key) state[s.key] = s.def;
+/* every control: the look first, its own sliders shown only while it is chosen, then the water, then the trial's stages */
+const CONTROLS = [{ group: 'Look' }, { key: 'look', label: 'Look', choices: Object.entries(LOOKS).map(([k, v]) => [k, v.label]), def: 'today' },
+  ...Object.entries(LOOKS).flatMap(([name, l]) => (l.controls || []).map(c => ({ ...c, look: name }))), ...SETTINGS];
+const state = { paint: 'water' }; for (const s of CONTROLS) if (s.key) state[s.key] = s.def;
 const $ = id => document.getElementById(id); $('c-min').textContent = K.ROOM_MIN;
 { const panel = $('panel'); let html = '';
-  for (const s of SETTINGS) { if (s.group) { html += `<h3>${s.group}</h3>`; if (s.group.startsWith('Under')) html += `<div class="seg"><button id="b-today">Today</button><button id="b-trial">Trial</button></div>`; continue; }
-    html += s.choices ? `<div class="row"><label for="i-${s.key}">${s.label}</label><select id="i-${s.key}">${s.choices.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`
-      : `<div class="row"><label for="i-${s.key}">${s.label}</label><input type="range" id="i-${s.key}" min="${s.min}" max="${s.max}" step="${s.step}"><output id="o-${s.key}"></output></div>`; }
+  for (const s of CONTROLS) { if (s.group) { html += `<h3>${s.group}</h3>`; continue; }
+    const at = s.look ? ` data-look="${s.look}"` : '';
+    html += s.choices ? `<div class="row"${at}><label for="i-${s.key}">${s.label}</label><select id="i-${s.key}">${s.choices.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`
+      : `<div class="row"${at}><label for="i-${s.key}">${s.label}</label><input type="range" id="i-${s.key}" min="${s.min}" max="${s.max}" step="${s.step}"><output id="o-${s.key}"></output></div>`;
+    if (s.key === 'look') html += `<p class="help" id="look-help"></p>`; }
   html += `<h3>Paint</h3><div class="seg"><button data-paint="water">Water</button><button data-paint="plain">Plain grey</button></div>`;
   panel.innerHTML = html; }
-const sync = () => { for (const s of SETTINGS) { if (!s.key) continue; $('i-' + s.key).value = state[s.key]; const o = $('o-' + s.key); if (o) o.textContent = state[s.key] + (s.unit || ''); }
-  for (const b of document.querySelectorAll('[data-paint]')) b.setAttribute('aria-pressed', b.dataset.paint === state.paint ? 'true' : 'false');
-  $('b-today').setAttribute('aria-pressed', state.room === 0 && state.rings === 0 && state.run === 0 ? 'true' : 'false'); $('b-trial').setAttribute('aria-pressed', state.room === TRIAL.room && state.rings === TRIAL.rings && state.run === TRIAL.run ? 'true' : 'false'); };
+const sync = () => { for (const s of CONTROLS) { if (!s.key) continue; $('i-' + s.key).value = state[s.key]; const o = $('o-' + s.key); if (o) o.textContent = state[s.key] + (s.unit || ''); }
+  for (const r of document.querySelectorAll('[data-look]')) r.hidden = r.dataset.look !== state.look;
+  $('look-help').textContent = LOOKS[state.look].help;
+  for (const b of document.querySelectorAll('[data-paint]')) b.setAttribute('aria-pressed', b.dataset.paint === state.paint ? 'true' : 'false'); };
+/* choosing a look sets the trial's stages to its own (zero for every look but Trial); its sliders keep where they were */
+const setLook = name => { state.look = name; Object.assign(state, { room: 0, rings: 0, run: 0 }, LOOKS[name].stages || {}); update(); };
 // drawing
 const renderer = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: true, preserveDrawingBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 4 / 3, 1, 2000), controls = new THREE.OrbitControls(camera, $('cv'));
 scene.background = new THREE.Color(0xD9E0EB); scene.add(new THREE.HemisphereLight(0xffffff, 0x8892a0, 0.55)); const sun = new THREE.DirectionalLight(0xffffff, 0.95); scene.add(sun);
@@ -253,12 +398,12 @@ function show(w) { const { F, shown, top, water, thing } = w, { nx, ny, nn } = F
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
   if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); } mesh = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: plain ? 8 : 38, specular: plain ? 0x222222 : 0x55666a })); scene.add(mesh);
   if (F.W !== curW) { curW = F.W; cam('low'); } draw();
-  const s = w.stats; $('tag').textContent = `${SCENES[state.scene].label.toLowerCase()} · seed ${state.seed}` + (state.room || state.rings || state.run ? ' · trial' : ' · today');
+  const s = w.stats; $('tag').textContent = `${SCENES[state.scene].label.toLowerCase()} · seed ${state.seed}` + ` · ${LOOKS[state.look].label.toLowerCase()}` + (state.look !== 'trial' && (state.room || state.rings || state.run) ? ' + stages' : '');
   $('stats').innerHTML = s.anyWater ? `Relief <b>${s.min.toFixed(2)} to ${s.max.toFixed(2)} mm</b> about calm, spread <b>${s.rms.toFixed(2)} mm</b> &nbsp; Steepest water <b>${s.slope.toFixed(0)}&deg;</b> &nbsp; Made in <b>${s.ms.toFixed(0)} ms</b>` : 'No water in this shape.'; }
 let pending = 0; const update = () => { sync(); clearTimeout(pending); pending = setTimeout(() => { last = build(state); show(last); }, 30); };
-for (const s of SETTINGS) if (s.key) $('i-' + s.key).addEventListener('input', e => { state[s.key] = s.choices ? e.target.value : +e.target.value; update(); });
+for (const s of CONTROLS) if (s.key && s.key !== 'look') $('i-' + s.key).addEventListener('input', e => { state[s.key] = s.choices ? e.target.value : +e.target.value; update(); });
+$('i-look').addEventListener('input', e => setLook(e.target.value));
 for (const b of document.querySelectorAll('[data-paint]')) b.addEventListener('click', () => { state.paint = b.dataset.paint; sync(); if (last) show(last); });
 for (const b of document.querySelectorAll('[data-cam]')) b.addEventListener('click', () => cam(b.dataset.cam));
-$('b-today').addEventListener('click', () => { state.room = 0; state.rings = 0; state.run = 0; update(); }); $('b-trial').addEventListener('click', () => { Object.assign(state, TRIAL); update(); });
 fit(); cam('low'); update();
 </script>
