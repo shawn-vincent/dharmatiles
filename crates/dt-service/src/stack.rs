@@ -149,8 +149,8 @@ use dt_eval::doc::{Entry, Named, Origin, Tile};
 use dt_eval::solve::{SolveReport, SolvedTop};
 use dt_eval::unwritten::{Unwritten, library_name, unwritten};
 
-/// The documentation site with its trailing slash.  It is derived from the repository address in `Cargo.toml`
-/// ([`dt_lang::codes::site_base`]), the one place the address is written.
+/// The documentation site with its trailing slash: the `homepage` in `Cargo.toml` ([`dt_lang::codes::site_base`]), the
+/// one place the address is written.
 #[must_use]
 pub fn docs() -> String {
     format!("{}/", dt_lang::codes::site_base())

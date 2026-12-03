@@ -6,6 +6,7 @@ edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 repository.workspace = true
+homepage.workspace = true
 publish.workspace = true
 
 # Nothing but the derives of the few typed values that cross a wire (`System`): the tables are

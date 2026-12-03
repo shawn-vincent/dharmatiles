@@ -4,7 +4,7 @@
 
 # dharmatiles
 
-<p align="center"><strong><a href="https://shawn-vincent.github.io/dharmatiles/">shawn-vincent.github.io/dharmatiles</a></strong>: the website, with the guide, every element and live tiles</p>
+<p align="center"><strong><a href="https://dharmatiles.healtoletgo.com/">dharmatiles.healtoletgo.com</a></strong>: the website, with the guide, every element and live tiles</p>
 
 3D-printable tabletop terrain tiles from a few lines of text.
 
@@ -42,7 +42,7 @@ Every tile passes a printability gate before it is written: watertight, nothing 
 You need [Rust](https://rustup.rs) and git:
 
 ```bash
-git clone https://github.com/shawn-vincent/dharmatiles.git
+git clone https://github.com/healtoletgo/dharmatiles.git
 cd dharmatiles
 cargo build --release
 ./target/release/dharmatiles          # opens the preview: your tiles and the library

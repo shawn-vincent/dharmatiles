@@ -1,8 +1,9 @@
 # The documentation site: how it is built and published to GitHub Pages.
 #
-# Live: Pages takes its source from this workflow (switched 14 Nov 2026).  Nothing else publishes the site, so the
-# live site changes only on a release tag or a run by hand ("Run workflow" on the Actions tab, or
-# `gh workflow run site.yml`).  CI stays off for the workspace tests (rust.yml is disabled and left alone); this
+# Live at https://dharmatiles.healtoletgo.com: Pages takes its source from this workflow.  Nothing else publishes the
+# site, so the live site changes only on a release tag or a run by hand ("Run workflow" on the Actions tab, or
+# `gh workflow run site.yml`), which publishes main as it stands.  The design benches (design/water, design/plants)
+# go out with it at benches/: a bench round is published by committing it and running this workflow by hand.  CI stays off for the workspace tests (rust.yml is disabled and left alone); this
 # workflow is only the site.
 #
 # What it does, on a release tag (v1.4.0) or by hand:
@@ -210,6 +211,10 @@ jobs:
           # `editor/vendor`) and the pages' "Open in the editor" links open it (`editor/index.html`, which reads the engine
           # from the site's own `engine/`, put beside the pages by the deploy job); the site keeps no copy of them
           cargo xtask editor --page out/site-pages/editor
+          # the design benches, as they stand on this commit: design pages, not the site's reference, so not in docs/
+          mkdir -p out/site-pages/benches
+          cp design/benches.html out/site-pages/benches/index.html
+          cp design/water/water.html design/plants/plants.html out/site-pages/benches/
           echo "${{ steps.sha.outputs.sha }}" > out/site-pages/COMMIT
       - uses: actions/upload-artifact@v4
         with:

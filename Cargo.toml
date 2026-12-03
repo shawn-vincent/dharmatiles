@@ -26,7 +26,8 @@ version = "1.0.0"
 edition = "2024"
 rust-version = "1.99"
 license-file = "LICENSE"
-repository = "https://github.com/shawn-vincent/dharmatiles"
+repository = "https://github.com/healtoletgo/dharmatiles"
+homepage = "https://dharmatiles.healtoletgo.com"
 publish = false
 
 # Every external version is stated once, here.

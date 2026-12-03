@@ -1,10 +1,10 @@
 class Dharmatiles < Formula
   desc "Build printable DungeonBlocks and OpenLOCK terrain tiles from KDL"
-  homepage "https://github.com/shawn-vincent/dharmatiles"
+  homepage "https://github.com/healtoletgo/dharmatiles"
   version "@VERSION@"
   depends_on arch: :arm64
   on_macos do
-    url "https://github.com/shawn-vincent/dharmatiles/releases/download/v@VERSION@/@NAME@.tar.gz"
+    url "https://github.com/healtoletgo/dharmatiles/releases/download/v@VERSION@/@NAME@.tar.gz"
     sha256 "@SHA@"
   end
   def install

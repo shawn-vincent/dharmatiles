@@ -636,18 +636,10 @@ pub fn anchor(id: &str) -> String {
     format!("dt-{}", slug(id))
 }
 
-/// Where the site is served from, derived from the repository address in `Cargo.toml` (the one place it is
-/// written): `https://github.com/<owner>/<repo>` is served at `https://<owner>.github.io/<repo>`.
+/// Where the site is served from: the `homepage` in `Cargo.toml`, the one place it is written, with no trailing slash.
 #[must_use]
 pub fn site_base() -> String {
-    let repo = env!("CARGO_PKG_REPOSITORY").trim_end_matches('/');
-    match repo
-        .strip_prefix("https://github.com/")
-        .and_then(|r| r.split_once('/'))
-    {
-        Some((owner, name)) => format!("https://{owner}.github.io/{name}"),
-        None => repo.to_owned(),
-    }
+    env!("CARGO_PKG_HOMEPAGE").trim_end_matches('/').to_owned()
 }
 
 /// The short address of a code's error page: `<site>/e/type`.

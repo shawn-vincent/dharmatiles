@@ -9,7 +9,7 @@
 use crate::message::Message;
 
 /// Where the issue is filed.
-const ISSUES: &str = "https://github.com/shawn-vincent/dharmatiles/issues/new";
+const ISSUES: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/new");
 /// The longest URL put in a browser: past it the short body is used.
 pub const URL_LIMIT: usize = 8000;
 

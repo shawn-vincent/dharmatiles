@@ -18,7 +18,7 @@ use dt_doc::wire::{ControlJson, ElementJson, ElementList, SeamsJson};
 
 const OPEN: &str = "<!-- gen:reference ";
 const CLOSE: &str = "<!-- /gen:reference -->";
-const SOURCE: &str = "https://github.com/shawn-vincent/dharmatiles/blob/main/";
+const SOURCE: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/blob/main/");
 
 /// Fill every page under `docs/elements/`; with `check`, change nothing
 /// and fail if any page is stale.

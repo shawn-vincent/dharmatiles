@@ -2411,7 +2411,7 @@ fn a_failure_of_the_server_and_one_the_page_reports_are_messages_too() {
     let rep: dt_service::report::Report = read(&body);
     assert!(
         rep.url
-            .starts_with("https://github.com/shawn-vincent/dharmatiles/issues/new?title="),
+            .starts_with(concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/new?title=")),
         "{rep:?}"
     );
     assert_eq!(rep.labels[0], "defect");
